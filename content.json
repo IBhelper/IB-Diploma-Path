@@ -49,13 +49,11 @@
 ]
 }
 ],
-
 “settings”: {
 “favourites”: {
 “enabled”: true,
 “storageKey”: “ibDiplomaPathFavourites”,
-“showInSidebar”: true,
-“allowStarAfterLevelSelection”: true
+“showInSidebar”: true
 },
 “categories”: {
 “shared”: [
@@ -92,7 +90,6 @@
 ]
 }
 },
-
 “boxSets”: {
 “literature”: [
 {“id”: “toolkit”, “title”: “Literary Techniques & Terminology”},
@@ -167,7 +164,6 @@
 {“id”: “skills”, “title”: “Performance & Production”}
 ]
 },
-
 “subjects”: {
 “Language A: Literature”: {
 “name”: “Language A: Literature”,

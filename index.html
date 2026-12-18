@@ -13,12 +13,12 @@ header{position:fixed;top:0;left:0;right:0;height:44px;display:flex;gap:8px;alig
 header b{font-size:1.3rem}
 button{font:inherit;color:#2b2b3a;background:#fff;border:2px solid #d9d0f5;border-radius:12px;padding:5px 12px;cursor:pointer}
 button:disabled{opacity:.65;cursor:default}
-aside{position:fixed;top:44px;bottom:0;left:0;width:175px;background:#fdf0b8;border-right:2px solid #e8c862;padding:8px;transform:translateX(-100%);transition:.15s;z-index:4;overflow:auto}
+aside{position:fixed;top:44px;bottom:0;left:0;width:190px;background:#fdf0b8;border-right:2px solid #e8c862;padding:8px;transform:translateX(-100%);transition:.15s;z-index:4;overflow:auto}
 aside.open{transform:none}
 aside a{display:block;padding:6px;border-radius:10px;cursor:pointer}
 aside a:hover{background:#fff}
-main{padding:56px 10px 20px;max-width:650px;margin:auto}
-@media(min-width:760px){aside{transform:none}main{margin-left:185px}#mb{display:none}}
+main{padding:56px 10px 20px;max-width:850px;margin:auto}
+@media(min-width:760px){aside{transform:none}main{margin-left:200px}#mb{display:none}}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .g button,.big{padding:14px 6px;font-weight:bold;text-align:center;width:100%;margin:4px 0;border-radius:14px}
 h2{font-size:1.3rem;margin:12px 0 6px;display:inline-block;background:linear-gradient(transparent 55%,#fbeab5 55%)}
@@ -34,6 +34,11 @@ summary{cursor:pointer;font-weight:bold}
 .panel{background:#fff;border:2px solid #d9d0f5;border-radius:14px;padding:12px;margin:10px 0}
 .fine{text-align:center;margin-top:24px}
 .error{background:#fff0f0;border:2px solid #e59ab0;border-radius:12px;padding:12px}
+.category{min-height:110px;padding:14px 8px;font-weight:bold;text-align:center;width:100%;border-radius:14px}
+.star{font-size:1.5rem;padding:3px 10px;border:0;background:transparent}
+.starred{color:#e5a900}
+.side-heading{font-weight:bold;margin:14px 4px 4px;border-bottom:1px solid #e8c862;padding-bottom:4px}
+.muted{color:#777}
 </style>
 </head>
 
@@ -53,11 +58,14 @@ summary{cursor:pointer;font-weight:bold}
 </main>
 
 <script>
-/* GENERAL WEBSITE DATA */
+/* WEBSITE DATA */
+
 let DIRECTORY;
 let SUBJECT=null;
-let SUBJECT_DATA=null;
 let LEVEL=null;
+let CATEGORY=null;
+let CATEGORY_DATA=null;
+let QUIZ=null;
 
 const $=s=>document.querySelector(s);
 
@@ -71,11 +79,17 @@ const pal=[
 
 const col=i=>`background:${pal[i%5][0]};border:2px solid ${pal[i%5][1]}`;
 
-let P={saved:[],progress:{}};
+let P={
+ saved:[],
+ progress:{},
+ favourites:[]
+};
 
 try{
-P=JSON.parse(localStorage.getItem('ibhub'))||P;
+P={...P,...JSON.parse(localStorage.getItem('ibhub'))};
 }catch(e){}
+
+if(!Array.isArray(P.favourites))P.favourites=[];
 
 function saveProgress(){
 try{
@@ -84,11 +98,12 @@ localStorage.setItem('ibhub',JSON.stringify(P));
 }
 
 let PAGE='home';
+let CURRENT_GROUP=0;
 let SELECTED_UNIT=0;
 let SELECTED_ITEM=0;
-let QUIZ=null;
 let CARD_INDEX=0;
 let CARD_FLIPPED=false;
+let ERROR_MESSAGE='Unknown loading error';
 
 /* NAVIGATION */
 
@@ -101,18 +116,16 @@ draw();
 function back(){
 if(QUIZ){
 QUIZ=null;
-}else if(PAGE==='groups'){
-PAGE='home';
 }else if(PAGE==='subjects'){
-PAGE='groups';
+PAGE='home';
 }else if(PAGE==='levels'){
 PAGE='subjects';
 }else if(PAGE==='subject'){
 PAGE='levels';
-}else if(PAGE==='path'){
+}else if(PAGE==='category'){
 PAGE='subject';
 }else if(PAGE==='item'){
-PAGE='path';
+PAGE='category';
 }else{
 PAGE='subject';
 }
@@ -120,17 +133,14 @@ draw();
 }
 
 function closeMenu(){
-document.querySelector('aside').classList.remove('open');
+$('#side').classList.remove('open');
 }
 
 function chooseGroup(index){
-DIRECTORY.groups[index].subjects.length;
-PAGE='subjects';
 CURRENT_GROUP=index;
+PAGE='subjects';
 draw();
 }
-
-let CURRENT_GROUP=0;
 
 function chooseSubject(key){
 SUBJECT=key;
@@ -138,11 +148,12 @@ PAGE='levels';
 draw();
 }
 
-async function chooseLevel(level){
+function chooseLevel(level){
 LEVEL=level;
-PAGE='loading';
+CATEGORY=null;
+CATEGORY_DATA=null;
+PAGE='subject';
 draw();
-await loadSubject();
 }
 
 function subjectInfo(){
@@ -156,19 +167,96 @@ return SUBJECT+'|'+LEVEL;
 function progress(){
 const key=progressKey();
 if(!P.progress[key]){
-P.progress[key]={completed:[],quizScores:{},answers:0,correct:0,missed:[]};
+P.progress[key]={
+completed:[],
+quizScores:{},
+answers:0,
+correct:0,
+missed:[]
+};
 }
 return P.progress[key];
 }
 
-/* CONTENT LOADING */
+/* STARRED SUBJECTS */
 
-async function loadSubject(){
+function favouriteKey(subject,level){
+return subject+'|'+level;
+}
+
+function isFavourite(subject,level){
+return P.favourites.includes(favouriteKey(subject,level));
+}
+
+function toggleFavourite(){
+const key=favouriteKey(SUBJECT,LEVEL);
+
+if(isFavourite(SUBJECT,LEVEL)){
+P.favourites=P.favourites.filter(x=>x!==key);
+}else{
+P.favourites.push(key);
+}
+
+saveProgress();
+draw();
+}
+
+function openFavourite(key){
+const parts=key.split('|');
+const subject=parts.slice(0,-1).join('|');
+const level=parts[parts.length-1];
+
+if(!DIRECTORY.subjects[subject])return;
+
+SUBJECT=subject;
+LEVEL=level;
+CATEGORY=null;
+CATEGORY_DATA=null;
+PAGE='subject';
+closeMenu();
+draw();
+}
+
+/* SUBJECT CATEGORIES */
+
+function categories(){
+const info=subjectInfo();
+const shared=DIRECTORY.settings?.categories?.shared||[];
+const extra=DIRECTORY.boxSets?.[info.boxSet]||[];
+
+return [...shared,...extra];
+}
+
+function categoryTitle(id){
+return categories().find(x=>x.id===id)?.title||id;
+}
+
+function openCategory(id){
+CATEGORY=id;
+CATEGORY_DATA=null;
+PAGE='loading';
+draw();
+loadCategory();
+}
+
+/* LOAD INDIVIDUAL CATEGORY FILES */
+
+async function loadCategory(){
 try{
 const info=subjectInfo();
-const path=info.files[LEVEL];
+const files=info.files||{};
+let path=files[LEVEL]?.[CATEGORY];
 
-if(!path)throw new Error('No content file has been registered for this level yet.');
+// Backwards compatibility with the earlier one-file-per-level structure.
+if(!path&&typeof files[LEVEL]==='string'&&CATEGORY==='pathway'){
+path=files[LEVEL];
+}
+
+if(!path){
+throw new Error(
+'The '+categoryTitle(CATEGORY)+' file has not been registered yet. Add its file path under files > '+LEVEL+' > '+CATEGORY+' in content.json.'
+);
+}
 
 const response=await fetch(path);
 
@@ -176,35 +264,27 @@ if(!response.ok){
 throw new Error('Could not load '+path+' (HTTP '+response.status+').');
 }
 
-const data=await response.json();
+CATEGORY_DATA=await response.json();
 
-if(!Array.isArray(data.units)){
-throw new Error('The subject file needs a units array.');
+if(typeof CATEGORY_DATA!=='object'||CATEGORY_DATA===null){
+throw new Error('The category file must contain a JSON object.');
 }
 
-SUBJECT_DATA=data;
-PAGE='subject';
+PAGE='category';
 draw();
 
 }catch(e){
 console.error(e);
 PAGE='error';
-draw(e.message);
+ERROR_MESSAGE=e.message;
+draw();
 }
 }
 
-/* SUBJECT CONTENT HELPERS */
-
-function units(){
-return SUBJECT_DATA?.units||[];
-}
-
-function items(){
-return units()[SELECTED_UNIT]?.items||[];
-}
+/* PROGRESS */
 
 function itemKey(unitIndex,itemIndex){
-return unitIndex+'.'+itemIndex;
+return CATEGORY+'.'+unitIndex+'.'+itemIndex;
 }
 
 function isComplete(unitIndex,itemIndex){
@@ -214,9 +294,13 @@ return progress().completed.includes(itemKey(unitIndex,itemIndex));
 function markComplete(){
 const key=itemKey(SELECTED_UNIT,SELECTED_ITEM);
 const p=progress();
-if(!p.completed.includes(key))p.completed.push(key);
+
+if(!p.completed.includes(key)){
+p.completed.push(key);
+}
+
 saveProgress();
-PAGE='path';
+PAGE='category';
 draw();
 }
 
@@ -227,14 +311,16 @@ if(!questions||!questions.length){
 alert('No questions have been added to this quiz yet.');
 return;
 }
+
 QUIZ={
-questions:questions,
-title:title,
-key:key,
+questions,
+title,
+key,
 index:0,
 score:0,
 answer:null
 };
+
 PAGE='quiz';
 draw();
 }
@@ -249,8 +335,8 @@ p.answers++;
 if(index===q.answer){
 QUIZ.score++;
 p.correct++;
-}else{
-if(!p.missed.includes(q.id))p.missed.push(q.id);
+}else if(q.id&&!p.missed.includes(q.id)){
+p.missed.push(q.id);
 }
 
 saveProgress();
@@ -267,21 +353,26 @@ function quizView(){
 if(QUIZ.index>=QUIZ.questions.length){
 const percent=Math.round(100*QUIZ.score/QUIZ.questions.length);
 const p=progress();
-p.quizScores[QUIZ.key]=Math.max(p.quizScores[QUIZ.key]||0,percent);
+
+p.quizScores[QUIZ.key]=Math.max(
+p.quizScores[QUIZ.key]||0,
+percent
+);
+
 saveProgress();
 
-return `<button onclick="QUIZ=null;PAGE='path';draw()">← Back</button>
+return `<button onclick="QUIZ=null;PAGE='category';draw()">← Back</button>
 <h2>${QUIZ.title}</h2>
 <div class="panel">
 <p style="font-size:2.4rem"><b>${percent}%</b> ♥</p>
 <p>${QUIZ.score} of ${QUIZ.questions.length} correct</p>
 </div>
-<button style="${col(2)}" onclick="QUIZ=null;PAGE='path';draw()">Done</button>`;
+<button style="${col(2)}" onclick="QUIZ=null;PAGE='category';draw()">Done</button>`;
 }
 
 const q=QUIZ.questions[QUIZ.index];
 
-return `<button onclick="QUIZ=null;PAGE='path';draw()">← Exit quiz</button>
+return `<button onclick="QUIZ=null;PAGE='category';draw()">← Exit quiz</button>
 <h2>${QUIZ.title}</h2>
 <small>Question ${QUIZ.index+1} of ${QUIZ.questions.length}</small>
 <p><b>${q.question}</b></p>
@@ -300,19 +391,25 @@ ${QUIZ.answer!==null?`
 `:''}`;
 }
 
-/* ITEM DISPLAY */
+/* CATEGORY CONTENT HELPERS */
+
+function units(){
+return CATEGORY_DATA?.units||[];
+}
+
+function itemsFor(unitIndex){
+return units()[unitIndex]?.items||[];
+}
 
 function openItem(unitIndex,itemIndex){
 SELECTED_UNIT=unitIndex;
 SELECTED_ITEM=itemIndex;
+
 const item=itemsFor(unitIndex)[itemIndex];
 
-if(item.type==='quiz'){
-startQuiz(item.questions,item.title,itemKey(unitIndex,itemIndex));
-return;
-}
+if(!item)return;
 
-if(item.type==='activity'&&item.questions){
+if(item.type==='quiz'||(item.type==='activity'&&item.questions)){
 startQuiz(item.questions,item.title,itemKey(unitIndex,itemIndex));
 return;
 }
@@ -321,19 +418,17 @@ PAGE='item';
 draw();
 }
 
-function itemsFor(unitIndex){
-return units()[unitIndex]?.items||[];
-}
-
 function renderItem(){
-const item=items()[SELECTED_ITEM];
+const item=itemsFor(SELECTED_UNIT)[SELECTED_ITEM];
+
 if(!item)return '<p>Item not found.</p>';
 
-let html=`<button onclick="PAGE='path';draw()">← Back to pathway</button>
+let html=`<button onclick="PAGE='category';draw()">← Back</button>
 <br><h2>${item.title}</h2>`;
 
 if(item.type==='lesson'||item.type==='guide'){
 html+=`<div class="panel">${item.content||''}</div>`;
+
 if(item.sections){
 html+=item.sections.map(section=>`
 <div class="panel">
@@ -341,29 +436,29 @@ html+=item.sections.map(section=>`
 <p>${section.content}</p>
 </div>`).join('');
 }
-html+=`<button style="${col(2)}" onclick="markComplete()">Mark as complete ♥</button>`;
-return html;
-}
-
-if(item.type==='activity'){
+}else{
 html+=`<div class="panel">${item.content||'Activity details coming soon.'}</div>`;
-html+=`<button style="${col(2)}" onclick="markComplete()">Mark as complete ♥</button>`;
-return html;
 }
 
-return html+'<p>This item type has not been configured yet.</p>';
+html+=`<button style="${col(2)}" onclick="markComplete()">Mark as complete ♥</button>`;
+
+return html;
 }
 
 /* FLASHCARDS */
 
 function renderCards(){
-const cards=SUBJECT_DATA.flashcards||[];
-if(!cards.length)return '<p>No flashcards have been added yet.</p>';
+const cards=CATEGORY_DATA.flashcards||CATEGORY_DATA.cards||[];
+
+if(!cards.length){
+return '<p>No flashcards have been added yet.</p>';
+}
+
+if(CARD_INDEX>=cards.length)CARD_INDEX=0;
 
 const card=cards[CARD_INDEX];
 
-return `<button onclick="PAGE='subject';draw()">← Back</button>
-<h2>Flashcards (${CARD_INDEX+1} of ${cards.length})</h2>
+return `<h2>Flashcards (${CARD_INDEX+1} of ${cards.length})</h2>
 <div class="card" onclick="CARD_FLIPPED=!CARD_FLIPPED;draw()">
 ${CARD_FLIPPED?card.back:card.front}
 </div>
@@ -371,19 +466,149 @@ ${CARD_FLIPPED?card.back:card.front}
 <button onclick="CARD_INDEX=(CARD_INDEX+1)%cards.length;CARD_FLIPPED=false;draw()">Next</button>`;
 }
 
-/* GENERAL RESOURCES */
+/* GENERAL CATEGORY RENDERING */
 
-function renderList(title,list){
-return `<button onclick="PAGE='subject';draw()">← Back</button>
-<br><h2>${title}</h2>`+
-(list||[]).map(x=>`
-<details>
-<summary>${x.title}</summary>
-<p>${x.content}</p>
-</details>`).join('');
+function renderAssessments(){
+let tests=[];
+
+if(CATEGORY_DATA.questions){
+tests.push({
+title:CATEGORY_DATA.title||'Assessment',
+questions:CATEGORY_DATA.questions
+});
 }
 
-/* MAIN VIEWS */
+for(const unit of units()){
+if(unit.questions){
+tests.push({title:unit.title,questions:unit.questions});
+}
+
+for(const item of unit.items||[]){
+if(item.type==='quiz'||item.type==='assessment'){
+tests.push({
+title:item.title,
+questions:item.questions||[]
+});
+}
+}
+}
+
+return tests.map((test,i)=>`
+<button class="big" style="${col(i)}"
+onclick='startQuiz(${JSON.stringify(test.questions).replace(/'/g,"&#39;")},${JSON.stringify(test.title)},${JSON.stringify(CATEGORY+"."+i)})'>
+${test.title}
+</button>`).join('')||'<p>No assessments have been added yet.</p>';
+}
+
+function renderGeneric(){
+let html='';
+
+if(CATEGORY_DATA.description){
+html+=`<p>${CATEGORY_DATA.description}</p>`;
+}
+
+const sections=[
+...(CATEGORY_DATA.sections||[]),
+...(CATEGORY_DATA.resources||[]),
+...(CATEGORY_DATA.tips||[]),
+...(CATEGORY_DATA.entries||[])
+];
+
+if(CATEGORY_DATA.units){
+CATEGORY_DATA.units.forEach((unit,i)=>{
+html+=`<h3>${unit.title||'Unit '+(i+1)}</h3>`;
+
+if(unit.content){
+html+=`<div class="panel">${unit.content}</div>`;
+}
+
+(unit.items||[]).forEach(item=>{
+html+=`<details>
+<summary>${item.title||'Open item'}</summary>
+<p>${item.content||item.description||''}</p>
+</details>`;
+});
+
+if(unit.questions){
+html+=`<button class="big" onclick='startQuiz(${JSON.stringify(unit.questions).replace(/'/g,"&#39;")},${JSON.stringify(unit.title||'Unit assessment')},${JSON.stringify(CATEGORY+"."+i)})'>Start questions</button>`;
+}
+});
+}
+
+sections.forEach(section=>{
+html+=`<details>
+<summary>${section.title||'Open section'}</summary>
+<p>${section.content||section.description||''}</p>
+</details>`;
+});
+
+if(CATEGORY_DATA.content){
+html+=`<div class="panel">${CATEGORY_DATA.content}</div>`;
+}
+
+if(!html){
+html='<p>Content for this section will be added soon.</p>';
+}
+
+return html;
+}
+
+function renderCategory(){
+let html=`<button onclick="PAGE='subject';draw()">← Back to subject</button>
+<br><h2>${categoryTitle(CATEGORY)}</h2>`;
+
+if(CATEGORY==='pathway'){
+html+=`<p>${CATEGORY_DATA.description||'Follow your learning pathway.'}</p>`;
+
+if(!units().length){
+return html+'<p>No pathway units have been added yet.</p>';
+}
+
+html+=units().map((unit,ui)=>`
+<br><h2>Unit ${ui+1}: ${unit.title}</h2>
+<div class="p">
+${(unit.items||[]).map((item,ii)=>`
+<button class="c ${isComplete(ui,ii)?'ok':''}"
+style="${col(ii)}"
+onclick="openItem(${ui},${ii})">
+${item.icon||({'lesson':'📖','guide':'💡','quiz':'?','activity':'✏️'}[item.type]||'•')}
+</button>
+<small>${item.title}</small>
+`).join('')}
+</div>`).join('');
+
+return html;
+}
+
+if(CATEGORY==='flashcards'){
+return html+renderCards();
+}
+
+if(CATEGORY==='assessments'||CATEGORY==='final-exam'){
+return html+renderAssessments();
+}
+
+if(CATEGORY==='mistakes'){
+const p=progress();
+html+=`<div class="panel">
+<p>Questions answered: <b>${p.answers}</b></p>
+<p>Correct answers: <b>${p.correct}</b></p>
+<p>Questions to revisit: <b>${p.missed.length}</b></p>
+</div>`;
+
+if(CATEGORY_DATA.mistakes){
+html+=renderGeneric();
+}else{
+html+='<p>Your missed quiz questions are recorded here. More mistake-review features can be added later.</p>';
+}
+
+return html;
+}
+
+return html+renderGeneric();
+}
+
+/* MAIN WEBSITE VIEWS */
 
 function view(){
 if(QUIZ)return quizView();
@@ -395,12 +620,13 @@ DIRECTORY.groups.map((group,i)=>`
 `).join('');
 }
 
-if(PAGE==='groups'||PAGE==='subjects'){
+if(PAGE==='subjects'){
 const group=DIRECTORY.groups[CURRENT_GROUP];
+
 return `<button onclick="PAGE='home';draw()">← Back</button>
 <br><h2>${group.name}</h2>`+
-group.subjects.map(key=>`
-<button class="big" style="${col(group.subjects.indexOf(key))}" onclick="chooseSubject('${key}')">${DIRECTORY.subjects[key].name}</button>
+group.subjects.map((key,i)=>`
+<button class="big" style="${col(i)}" onclick='chooseSubject(${JSON.stringify(key)})'>${DIRECTORY.subjects[key].name}</button>
 `).join('');
 }
 
@@ -414,74 +640,51 @@ subjectInfo().levels.map((level,i)=>`
 }
 
 if(PAGE==='loading'){
-return '<h2>Loading subject...</h2><p>Please wait a moment. ♥</p>';
+return '<h2>Loading...</h2><p>Please wait a moment. ♥</p>';
 }
 
 if(PAGE==='error'){
 return `<div class="error">
-<h2>We couldn't load this subject!</h2>
+<h2>We couldn't load this section!</h2>
 <p>${ERROR_MESSAGE}</p>
-<button onclick="chooseLevel(LEVEL)">Try again</button>
-<button onclick="PAGE='levels';draw()">Back to levels</button>
+<button onclick="openCategory(CATEGORY)">Try again</button>
+<button onclick="PAGE='subject';draw()">Back to subject</button>
 </div>`;
 }
 
-if(!SUBJECT_DATA)return '<p>No subject selected.</p>';
+if(!SUBJECT||!LEVEL){
+return '<p>No subject selected.</p>';
+}
 
 if(PAGE==='subject'){
-const p=progress();
-return `<button onclick="PAGE='levels';draw()">← Back</button>
-<br><h2>${subjectInfo().name} · ${LEVEL}</h2>
-<p>${SUBJECT_DATA.description||'Choose an area to begin learning.'}</p>
+const favourite=isFavourite(SUBJECT,LEVEL);
+
+return `<button onclick="PAGE='levels';draw()">← Back to levels</button>
+<button class="star ${favourite?'starred':''}" onclick="toggleFavourite()" title="${favourite?'Remove from favourites':'Add to favourites'}">
+${favourite?'★':'☆'}
+</button>
+<h2>${subjectInfo().name} · ${LEVEL}</h2>
+<p>Choose an area to begin learning.</p>
 <div class="g">
-<button onclick="PAGE='path';draw()">Learning pathway</button>
-<button onclick="PAGE='assessments';draw()">Assessments</button>
-<button onclick="PAGE='flashcards';draw()">Flashcards</button>
-<button onclick="PAGE='tips';draw()">Exam preparation</button>
-<button onclick="PAGE='resources';draw()">Resources</button>
-<button onclick="PAGE='progress';draw()">My progress</button>
+${categories().map((category,i)=>`
+<button class="category" style="${col(i)}" onclick="openCategory('${category.id}')">
+${category.title}
+</button>
+`).join('')}
 </div>`;
 }
 
-if(PAGE==='path'){
-return `<button onclick="PAGE='subject';draw()">← Back</button>
-<br><h2>Learning pathway</h2>`+
-units().map((unit,ui)=>`
-<br><h2>Unit ${ui+1}: ${unit.title}</h2>
-<div class="p">
-${unit.items.map((item,ii)=>`
-<button class="c ${isComplete(ui,ii)?'ok':''}"
-style="${col(ii)}"
-onclick="openItem(${ui},${ii})">
-${item.icon||({'lesson':'📖','guide':'💡','quiz':'?','activity':'✏️'}[item.type]||'•')}
-</button>
-<small>${item.title}</small>
-`).join('')}
-</div>
-`).join('');
+if(PAGE==='category'){
+return renderCategory();
 }
 
-if(PAGE==='item')return renderItem();
-
-if(PAGE==='assessments'){
-const tests=units().flatMap((unit,ui)=>
-unit.items.map((item,ii)=>({item,ui,ii})).filter(x=>x.item.type==='quiz')
-);
-return `<button onclick="PAGE='subject';draw()">← Back</button>
-<br><h2>Assessments</h2>`+
-(tests.map(x=>`
-<button class="big" onclick="openItem(${x.ui},${x.ii})">${x.item.title}</button>
-`).join('')||'<p>No assessments have been added yet.</p>');
+if(PAGE==='item'){
+return renderItem();
 }
-
-if(PAGE==='flashcards')return renderCards();
-
-if(PAGE==='tips')return renderList('Exam preparation',SUBJECT_DATA.tips);
-
-if(PAGE==='resources')return renderList('Resources',SUBJECT_DATA.resources);
 
 if(PAGE==='progress'){
 const p=progress();
+
 return `<button onclick="PAGE='subject';draw()">← Back</button>
 <br><h2>My progress</h2>
 <div class="panel">
@@ -497,38 +700,78 @@ Object.entries(p.quizScores).map(x=>`<p>${x[0]}: ${x[1]}%</p>`).join('');
 return '<p>Page not found.</p>';
 }
 
-/* SIDEBAR AND DRAWING */
+/* SIDEBAR */
 
-function draw(error){
-if(error)ERROR_MESSAGE=error;
-$('#app').innerHTML=view();
+function drawSidebar(){
+let html='<b>Navigation</b>';
 
+html+=`<a onclick="nav('home');closeMenu()">⌂ Home</a>`;
+
+html+='<div class="side-heading">★ Starred subjects</div>';
+
+const favourites=P.favourites||[];
+
+if(!favourites.length){
+html+='<small class="muted">No starred subjects yet. Select a subject and level, then tap ☆.</small>';
+}else{
+favourites.forEach(key=>{
+const parts=key.split('|');
+const level=parts[parts.length-1];
+const subject=parts.slice(0,-1).join('|');
+
+if(!DIRECTORY.subjects[subject])return;
+
+html+=`<a onclick='openFavourite(${JSON.stringify(key)})'>
+★ ${subject} <small>(${level})</small>
+</a>`;
+});
+}
+
+html+='<div class="side-heading">Subject groups</div>';
+
+DIRECTORY.groups.forEach((group,i)=>{
+html+=`<a onclick="chooseGroup(${i});closeMenu()">${group.name}</a>`;
+});
+
+$('#side').innerHTML=html;
+}
+
+/* DRAWING */
+
+function draw(){
 if(!DIRECTORY)return;
 
-$('#side').innerHTML='<b>Subjects</b>'+
-DIRECTORY.groups.map((group,i)=>`
-<a onclick="chooseGroup(${i});closeMenu()">${group.name}</a>
-`).join('');
+$('#app').innerHTML=view();
+drawSidebar();
 
 window.scrollTo(0,0);
 }
-
-let ERROR_MESSAGE='Unknown loading error';
 
 /* LOAD GENERAL DIRECTORY */
 
 async function startWebsite(){
 try{
 const response=await fetch('./content.json');
-if(!response.ok)throw new Error('Could not load content.json');
+
+if(!response.ok){
+throw new Error('Could not load content.json');
+}
+
 DIRECTORY=await response.json();
 
-if(!DIRECTORY.groups||!DIRECTORY.subjects)
+if(!DIRECTORY.groups||!DIRECTORY.subjects){
 throw new Error('content.json needs groups and subjects sections.');
+}
+
+if(!DIRECTORY.settings?.categories?.shared||!DIRECTORY.boxSets){
+throw new Error('content.json needs settings.categories.shared and boxSets.');
+}
 
 draw();
+
 }catch(e){
 console.error(e);
+
 $('#app').innerHTML=`<div class="error">
 <h2>Website loading error</h2>
 <p>${e.message}</p>

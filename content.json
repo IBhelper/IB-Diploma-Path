@@ -1,162 +1,281 @@
 {
-  "groups": [
-    {
-      "name": "Language and literature",
-      "subjects": [
-        "Language A: Literature",
-        "Language A: Language and literature"
-      ]
-    },
-    {
-      "name": "Language acquisition",
-      "subjects": [
-        "Language B",
-        "Language ab initio"
-      ]
-    },
-    {
-      "name": "Individuals and societies",
-      "subjects": [
-        "Economics",
-        "History",
-        "Psychology",
-        "Business management",
-        "Geography"
-      ]
-    },
-    {
-      "name": "Sciences",
-      "subjects": [
-        "Biology",
-        "Chemistry",
-        "Physics",
-        "Computer science"
-      ]
-    },
-    {
-      "name": "Mathematics",
-      "subjects": [
-        "Mathematics: Analysis and Approaches",
-        "Mathematics: Applications and Interpretation"
-      ]
-    },
-    {
-      "name": "The arts",
-      "subjects": [
-        "Visual arts",
-        "Music",
-        "Theatre"
-      ]
-    }
-  ],
+“groups”: [
+{
+“name”: “Language and literature”,
+“subjects”: [
+“Language A: Literature”,
+“Language A: Language and literature”
+]
+},
+{
+“name”: “Language acquisition”,
+“subjects”: [
+“Language B”,
+“Language ab initio”
+]
+},
+{
+“name”: “Individuals and societies”,
+“subjects”: [
+“Economics”,
+“History”,
+“Psychology”,
+“Business management”,
+“Geography”
+]
+},
+{
+“name”: “Sciences”,
+“subjects”: [
+“Biology”,
+“Chemistry”,
+“Physics”,
+“Computer science”
+]
+},
+{
+“name”: “Mathematics”,
+“subjects”: [
+“Mathematics: Analysis and Approaches”,
+“Mathematics: Applications and Interpretation”
+]
+},
+{
+“name”: “The arts”,
+“subjects”: [
+“Visual arts”,
+“Music”,
+“Theatre”
+]
+}
+],
 
-  "subjects": {
-    "Language A: Literature": {
-      "name": "Language A: Literature",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
+“settings”: {
+“favourites”: {
+“enabled”: true,
+“storageKey”: “ibDiplomaPathFavourites”,
+“showInSidebar”: true,
+“allowStarAfterLevelSelection”: true
+},
+“categories”: {
+“shared”: [
+{
+“id”: “pathway”,
+“title”: “Learning Pathway”,
+“description”: “Work through the syllabus topic by topic.”
+},
+{
+“id”: “assessments”,
+“title”: “End-of-Unit Assessments”,
+“description”: “Test your understanding after each unit.”
+},
+{
+“id”: “flashcards”,
+“title”: “Flashcards”,
+“description”: “Practise important facts and concepts.”
+},
+{
+“id”: “final-exam”,
+“title”: “Final Exam Preparation”,
+“description”: “Prepare for your final examinations.”
+},
+{
+“id”: “mistakes”,
+“title”: “Mistakes & Improvements”,
+“description”: “Review mistakes and strengthen weaker areas.”
+},
+{
+“id”: “revision”,
+“title”: “Revision Notes & Summaries”,
+“description”: “Access concise notes and topic summaries.”
+}
+]
+}
+},
 
-    "Language A: Language and literature": {
-      "name": "Language A: Language and literature",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
+“boxSets”: {
+“literature”: [
+{“id”: “toolkit”, “title”: “Literary Techniques & Terminology”},
+{“id”: “skills”, “title”: “Essay Writing & Textual Analysis”}
+],
+“language-literature”: [
+{“id”: “toolkit”, “title”: “Text Types & Terminology”},
+{“id”: “skills”, “title”: “Textual Analysis & Writing”}
+],
+“language-b”: [
+{“id”: “toolkit”, “title”: “Vocabulary & Grammar”},
+{“id”: “skills”, “title”: “Language Skills & Communication”}
+],
+“ab-initio”: [
+{“id”: “toolkit”, “title”: “Essential Vocabulary & Grammar”},
+{“id”: “skills”, “title”: “Everyday Communication”}
+],
+“economics”: [
+{“id”: “toolkit”, “title”: “Diagrams & Economic Models”},
+{“id”: “skills”, “title”: “Real-World Case Studies”}
+],
+“history”: [
+{“id”: “toolkit”, “title”: “Timelines & Historical Sources”},
+{“id”: “skills”, “title”: “Source Analysis & Essay Writing”}
+],
+“psychology”: [
+{“id”: “toolkit”, “title”: “Studies & Key Theories”},
+{“id”: “skills”, “title”: “Research Methods & Evaluation”}
+],
+“business”: [
+{“id”: “toolkit”, “title”: “Business Tools & Models”},
+{“id”: “skills”, “title”: “Case Study Application”}
+],
+“geography”: [
+{“id”: “toolkit”, “title”: “Maps & Case Studies”},
+{“id”: “skills”, “title”: “Fieldwork & Data Analysis”}
+],
+“biology”: [
+{“id”: “toolkit”, “title”: “Diagrams & Terminology”},
+{“id”: “skills”, “title”: “Data Analysis & Experiments”}
+],
+“chemistry”: [
+{“id”: “toolkit”, “title”: “Formulae & Chemical Reactions”},
+{“id”: “skills”, “title”: “Practical Investigations”}
+],
+“physics”: [
+{“id”: “toolkit”, “title”: “Formulae & Equations”},
+{“id”: “skills”, “title”: “Experimental Skills”}
+],
+“computer-science”: [
+{“id”: “toolkit”, “title”: “Programming Reference”},
+{“id”: “skills”, “title”: “Coding Challenges & Projects”}
+],
+“mathematics-aa”: [
+{“id”: “toolkit”, “title”: “Formulae & Methods”},
+{“id”: “skills”, “title”: “Problem-Solving”}
+],
+“mathematics-ai”: [
+{“id”: “toolkit”, “title”: “Formulae & Technology”},
+{“id”: “skills”, “title”: “Mathematical Modelling & Applications”}
+],
+“visual-arts”: [
+{“id”: “toolkit”, “title”: “Techniques & Artist References”},
+{“id”: “skills”, “title”: “Portfolio & Exhibition Development”}
+],
+“music”: [
+{“id”: “toolkit”, “title”: “Music Theory & Terminology”},
+{“id”: “skills”, “title”: “Composition & Performance”}
+],
+“theatre”: [
+{“id”: “toolkit”, “title”: “Theatre Terminology & Practitioners”},
+{“id”: “skills”, “title”: “Performance & Production”}
+]
+},
 
-    "Language B": {
-      "name": "Language B",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "Language ab initio": {
-      "name": "Language ab initio",
-      "levels": ["SL"],
-      "files": {}
-    },
-
-    "Economics": {
-      "name": "Economics",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "History": {
-      "name": "History",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "Psychology": {
-      "name": "Psychology",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "Business management": {
-      "name": "Business management",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "Geography": {
-      "name": "Geography",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "Biology": {
-      "name": "Biology",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "Chemistry": {
-      "name": "Chemistry",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "Physics": {
-      "name": "Physics",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "Computer science": {
-      "name": "Computer science",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "Mathematics: Analysis and Approaches": {
-      "name": "Mathematics: Analysis and Approaches",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "Mathematics: Applications and Interpretation": {
-      "name": "Mathematics: Applications and Interpretation",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "Visual arts": {
-      "name": "Visual arts",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "Music": {
-      "name": "Music",
-      "levels": ["SL", "HL"],
-      "files": {}
-    },
-
-    "Theatre": {
-      "name": "Theatre",
-      "levels": ["SL", "HL"],
-      "files": {}
-    }
-  }
+“subjects”: {
+“Language A: Literature”: {
+“name”: “Language A: Literature”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “literature”,
+“files”: {}
+},
+“Language A: Language and literature”: {
+“name”: “Language A: Language and literature”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “language-literature”,
+“files”: {}
+},
+“Language B”: {
+“name”: “Language B”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “language-b”,
+“files”: {}
+},
+“Language ab initio”: {
+“name”: “Language ab initio”,
+“levels”: [“SL”],
+“boxSet”: “ab-initio”,
+“files”: {}
+},
+“Economics”: {
+“name”: “Economics”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “economics”,
+“files”: {}
+},
+“History”: {
+“name”: “History”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “history”,
+“files”: {}
+},
+“Psychology”: {
+“name”: “Psychology”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “psychology”,
+“files”: {}
+},
+“Business management”: {
+“name”: “Business management”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “business”,
+“files”: {}
+},
+“Geography”: {
+“name”: “Geography”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “geography”,
+“files”: {}
+},
+“Biology”: {
+“name”: “Biology”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “biology”,
+“files”: {}
+},
+“Chemistry”: {
+“name”: “Chemistry”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “chemistry”,
+“files”: {}
+},
+“Physics”: {
+“name”: “Physics”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “physics”,
+“files”: {}
+},
+“Computer science”: {
+“name”: “Computer science”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “computer-science”,
+“files”: {}
+},
+“Mathematics: Analysis and Approaches”: {
+“name”: “Mathematics: Analysis and Approaches”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “mathematics-aa”,
+“files”: {}
+},
+“Mathematics: Applications and Interpretation”: {
+“name”: “Mathematics: Applications and Interpretation”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “mathematics-ai”,
+“files”: {}
+},
+“Visual arts”: {
+“name”: “Visual arts”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “visual-arts”,
+“files”: {}
+},
+“Music”: {
+“name”: “Music”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “music”,
+“files”: {}
+},
+“Theatre”: {
+“name”: “Theatre”,
+“levels”: [“SL”, “HL”],
+“boxSet”: “theatre”,
+“files”: {}
+}
+}
 }

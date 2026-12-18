@@ -1,988 +1,484 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7eef4">
 <title>IB Diploma Path</title>
-<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{--ink:#383447;--muted:#777286;--line:#eee7ed;--shadow:0 8px 26px rgba(66,48,75,.08)}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font:18px/1.4 'Patrick Hand','Comic Sans MS',cursive,sans-serif;
-  color:#2b2b3a;
-  background:#fdf6f0
+body{margin:0;background:#fbf8fc;color:var(--ink);font-family:Nunito,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font:32px 'Patrick Hand',cursive;line-height:1.05;margin:0 0 6px}
+.brand span{color:#bd83a5}
+.tagline{font-size:13px;color:var(--muted);margin:0 0 24px}
+.navbtn{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:13px;color:var(--ink);font-weight:800;margin:3px 0}
+.navbtn:hover,.navbtn.active{background:#f7edf4}
+.sideheading{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#9a91a1;margin:24px 10px 8px}
+.favitem{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:13px;border-radius:10px;cursor:pointer}
+.favitem:hover{background:#faf4f8}
+.favitem span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{padding:34px clamp(18px,4vw,56px);max-width:1400px;width:100%;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}
+.eyebrow{color:#a27c9b;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font:clamp(34px,5vw,52px) 'Patrick Hand',cursive;margin:4px 0}
+h2{font:30px 'Patrick Hand',cursive;margin:0 0 8px}
+h3{margin:0 0 7px;font-size:18px}
+.subtle{color:var(--muted);line-height:1.6}
+.pill{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:999px;color:var(--ink);font-weight:800}
+.hero{background:linear-gradient(120deg,#f8e8f0,#eee9fa 55%,#e6f2f5);padding:28px 30px;border-radius:24px;margin-bottom:30px;box-shadow:var(--shadow)}
+.hero p{max-width:650px;margin:6px 0 0;color:#6e6679;line-height:1.65}
+.group{margin:28px 0}
+.grouphead{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.grouphead h2{margin:0}
+.count{font-size:12px;color:var(--muted);background:#fff;padding:5px 9px;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;box-shadow:0 3px 14px rgba(50,40,60,.035);transition:.18s;min-height:112px;color:var(--ink)}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#e4cddd}
+.card .emoji{font-size:23px;display:block;margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.subjectcard{position:relative;padding-right:42px}
+.star{position:absolute;right:13px;top:13px;border:0;background:#fff3d8;border-radius:50%;width:30px;height:30px;font-size:17px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.primary{border:0;background:#876b91;color:#fff;border-radius:999px;padding:10px 17px;font-weight:800}
+.secondary{border:1px solid #e8dce8;background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800}
+.levels{display:flex;gap:12px;margin:20px 0}
+.level{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 26px;min-width:120px;text-align:center;font:26px 'Patrick Hand',cursive}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:15px}
+.breadcrumb button{border:0;background:none;color:#9b7191;font-weight:800;padding:0}
+.contentpanel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;line-height:1.7;box-shadow:var(--shadow);margin-top:20px}
+.notice{background:#fff8e9;border:1px solid #f1e4c8;padding:14px 16px;border-radius:13px;color:#756447;margin-top:16px}
+.section{padding:14px 0;border-bottom:1px solid var(--line)}
+.section:last-child{border:0}
+.section h3{font-family:'Patrick Hand',cursive;font-size:23px}
+.empty{padding:28px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #e6dce7;border-radius:18px}
+footer{text-align:center;color:#aaa2af;font-size:12px;padding:38px 0 12px}
+#status{padding:12px 15px;border-radius:12px;background:#fff1f0;color:#8b4d4d;display:none;margin:16px 0}
+@media(max-width:760px){
+ .app{display:block}
+ .sidebar{height:auto;position:relative;padding:16px;border-right:0;border-bottom:1px solid var(--line)}
+ .brand{font-size:27px}
+ .tagline{margin-bottom:10px}
+ .sidebar nav{display:flex;gap:6px;overflow:auto}
+ .navbtn{white-space:nowrap;width:auto;margin:0}
+ .sideheading,.favorites{display:none}
+ main{padding:22px 16px}
+ .hero{padding:22px}
+ .topline{align-items:flex-start}
 }
-header{
-  position:fixed;top:0;left:0;right:0;height:48px;
-  display:flex;gap:8px;align-items:center;padding:0 10px;
-  background:#cfe4f7;border-bottom:2px solid #8fbde8;z-index:5
-}
-header b{font-size:1.3rem}
-button{
-  font:inherit;color:#2b2b3a;background:#fff;
-  border:2px solid #d9d0f5;border-radius:12px;
-  padding:6px 12px;cursor:pointer
-}
-button:disabled{opacity:.6;cursor:default}
-aside{
-  position:fixed;top:48px;bottom:0;left:0;width:220px;
-  background:#fdf0b8;border-right:2px solid #e8c862;
-  padding:10px;transform:translateX(-100%);
-  transition:.15s;z-index:4;overflow:auto
-}
-aside.open{transform:none}
-aside a{
-  display:block;padding:6px 8px;border-radius:10px;cursor:pointer
-}
-aside a:hover{background:#fff}
-main{padding:60px 12px 24px;max-width:850px;margin:auto}
-@media(min-width:760px){
-  aside{transform:none}
-  main{margin-left:230px}
-  #mb{display:none}
-}
-.g{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px
-}
-.g button,.big{
-  padding:14px 8px;font-weight:bold;text-align:center;
-  width:100%;margin:4px 0;border-radius:14px
-}
-h2{
-  font-size:1.35rem;margin:14px 0 7px;display:inline-block;
-  background:linear-gradient(transparent 55%,#fbeab5 55%)
-}
-h3{margin:12px 0 5px}
-small{color:#6b6880}
-.o{display:block;width:100%;text-align:left;margin:6px 0}
-.card{
-  background:#d9d0f5;border:2px solid #b3a3ea;
-  border-radius:16px;padding:34px 12px;text-align:center;
-  font-size:1.3rem;cursor:pointer;margin:12px 0
-}
-.panel{
-  background:#fff;border:2px solid #d9d0f5;
-  border-radius:14px;padding:12px;margin:10px 0
-}
-.error{
-  background:#fff0f0;border:2px solid #e59ab0;
-  border-radius:12px;padding:12px
-}
-.fine{text-align:center;margin-top:24px}
-.star{font-size:1.4rem;padding:3px 9px}
-.category-description{margin:3px 0 10px;color:#6b6880}
-.item-button{width:100%;text-align:left;margin:5px 0}
-.unit{background:#fff;border:2px dashed #d9d0f5;border-radius:12px;padding:10px;margin:12px 0}
-.progress-bar{height:10px;background:#eee;border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;background:#8fcba2}
 </style>
 </head>
-
 <body>
-<header>
-  <button id="mb" onclick="toggleMenu()">☰</button>
-  <b>IB Diploma Path</b>
-  <span style="flex:1"></span>
-  <button onclick="goHome()">Home</button>
-</header>
-
-<aside id="side"></aside>
-
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">IB <span>Diploma Path</span></div>
+  <p class="tagline">A calmer way to organise your IB learning.</p>
+  <nav>
+    <button class="navbtn active" id="homeNav" onclick="goHome()">⌂ &nbsp; Home</button>
+    <button class="navbtn" onclick="showFavourites()">☆ &nbsp; Favourites</button>
+  </nav>
+  <div class="favorites">
+    <div class="sideheading">Your favourites</div>
+    <div id="sidebarFavourites"><p class="subtle" style="font-size:12px;padding:0 10px">No favourites yet.</p></div>
+  </div>
+</aside>
 <main>
-  <div id="app"><p>Loading IB Diploma Path...</p></div>
-  <p class="fine"><small>Independent study site, not affiliated with or endorsed by the International Baccalaureate.</small></p>
+  <div class="topline">
+    <div>
+      <div class="eyebrow">Your study space</div>
+      <h1 id="pageTitle">Welcome to IB Diploma Path</h1>
+      <div class="subtle" id="pageSubtitle">Choose a subject to get started.</div>
+    </div>
+    <button class="pill" onclick="showFavourites()">☆ Favourites</button>
+  </div>
+  <div id="status" role="alert"></div>
+  <div id="appContent"><div class="empty">Loading your subjects…</div></div>
+  <footer>IB Diploma Path · Your progress is saved on this device.</footer>
 </main>
+</div>
 
 <script>
-/* --------------------------------------------------
-   WEBSITE STATE
--------------------------------------------------- */
+"use strict";
 
-let DIRECTORY = null;
-let SUBJECT = null;
-let LEVEL = null;
-let CATEGORY = null;
-let CATEGORY_DATA = null;
+const CONFIG_URL = "./content.json";
+let config = null;
+let selectedSubject = null;
+let selectedLevel = null;
+let currentCategory = null;
 
-let PAGE = "home";
-let CURRENT_GROUP = 0;
-let CURRENT_SUBJECT_INDEX = 0;
-
-let SELECTED_UNIT = 0;
-let SELECTED_ITEM = 0;
-
-let CARD_INDEX = 0;
-let CARD_FLIPPED = false;
-
-let QUIZ = null;
-let ERROR_MESSAGE = "";
-
-const $ = selector => document.querySelector(selector);
-
-const palette = [
-  ["#f9c9d4","#e59ab0"],
-  ["#d9d0f5","#b3a3ea"],
-  ["#cdebd5","#8fcba2"],
-  ["#fbeab5","#e8c862"],
-  ["#cfe4f7","#8fbde8"]
-];
-
-function colour(index){
-  const c = palette[index % palette.length];
-  return `background:${c[0]};border:2px solid ${c[1]}`;
-}
-
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
-
-/* --------------------------------------------------
-   SAVED PROGRESS AND FAVOURITES
--------------------------------------------------- */
-
-let P = {progress:{}};
-
-try{
-  const saved = JSON.parse(localStorage.getItem("ibhub"));
-  if(saved && typeof saved === "object") P = saved;
-}catch(error){
-  console.warn("Could not read saved progress.",error);
-}
-
-if(!P.progress) P.progress = {};
-
-function saveProgress(){
-  try{
-    localStorage.setItem("ibhub",JSON.stringify(P));
-  }catch(error){
-    console.warn("Could not save progress.",error);
+function readStore(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
   }
 }
 
-function favouriteStorageKey(){
-  return DIRECTORY?.settings?.favourites?.storageKey || "ibDiplomaPathFavourites";
-}
-
-function getFavourites(){
-  try{
-    const saved = JSON.parse(localStorage.getItem(favouriteStorageKey()));
-    return Array.isArray(saved) ? saved : [];
-  }catch(error){
-    return [];
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) {
+    showStatus("Your browser could not save this change. Check that local storage is enabled.");
   }
 }
 
-function saveFavourites(list){
-  try{
-    localStorage.setItem(favouriteStorageKey(),JSON.stringify(list));
-  }catch(error){
-    console.warn("Could not save favourites.",error);
-  }
+function favKey() {
+  return config?.settings?.favourites?.storageKey || "ibDiplomaPathFavourites";
 }
 
-function favouriteKey(subject,level){
-  return subject + "|" + level;
+function progressKey() {
+  return config?.settings?.progressStorageKey || "ibDiplomaPathProgress";
 }
 
-function isFavourite(subject,level){
-  return getFavourites().includes(favouriteKey(subject,level));
+function favourites() {
+  return readStore(favKey(), []);
 }
 
-function toggleFavourite(){
-  if(!DIRECTORY.settings?.favourites?.enabled) return;
-
-  const key = favouriteKey(SUBJECT,LEVEL);
-  let favourites = getFavourites();
-
-  if(favourites.includes(key)){
-    favourites = favourites.filter(item => item !== key);
-  }else{
-    favourites.push(key);
-  }
-
-  saveFavourites(favourites);
-  draw();
+function progress() {
+  return readStore(progressKey(), {});
 }
 
-function openFavourite(index){
-  const favourites = getFavourites();
-  const key = favourites[index];
-  if(!key) return;
-
-  const split = key.lastIndexOf("|");
-  const subject = key.slice(0,split);
-  const level = key.slice(split+1);
-
-  if(!DIRECTORY.subjects[subject]) return;
-
-  SUBJECT = subject;
-  LEVEL = level;
-  openSubjectDashboard();
-  closeMenu();
+function showStatus(message) {
+  const el = document.getElementById("status");
+  el.textContent = message;
+  el.style.display = "block";
 }
 
-/* --------------------------------------------------
-   NAVIGATION
--------------------------------------------------- */
-
-function toggleMenu(){
-  $("#side").classList.toggle("open");
+function clearStatus() {
+  const el = document.getElementById("status");
+  el.textContent = "";
+  el.style.display = "none";
 }
 
-function closeMenu(){
-  $("#side").classList.remove("open");
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
 }
 
-function goHome(){
-  PAGE = "home";
-  SUBJECT = null;
-  LEVEL = null;
-  CATEGORY = null;
-  CATEGORY_DATA = null;
-  QUIZ = null;
-  closeMenu();
-  draw();
+function slugForName(name) {
+  return Object.keys(config.subjects).find(k => config.subjects[k].name === name);
 }
 
-function chooseGroup(index){
-  CURRENT_GROUP = index;
-  PAGE = "subjects";
-  closeMenu();
-  draw();
+function setHeading(title, subtitle = "") {
+  document.getElementById("pageTitle").textContent = title;
+  document.getElementById("pageSubtitle").textContent = subtitle;
 }
 
-function chooseSubject(index){
-  const group = DIRECTORY.groups[CURRENT_GROUP];
-  SUBJECT = group.subjects[index];
-  CURRENT_SUBJECT_INDEX = index;
-  PAGE = "levels";
-  closeMenu();
-  draw();
+function goHome() {
+  selectedSubject = null;
+  selectedLevel = null;
+  currentCategory = null;
+  clearStatus();
+  setHeading("Welcome to IB Diploma Path", "Choose a subject to get started.");
+  renderHome();
+  document.getElementById("homeNav").classList.add("active");
 }
 
-function chooseLevel(level){
-  SUBJECT = SUBJECT || DIRECTORY.groups[CURRENT_GROUP].subjects[CURRENT_SUBJECT_INDEX];
-  LEVEL = level;
-  openSubjectDashboard();
-}
+function renderHome() {
+  let html = `
+    <section class="hero">
+      <div class="eyebrow">The IB Diploma Programme</div>
+      <h2>Make your next step feel manageable.</h2>
+      <p>Pick one of your subjects, choose Standard Level or Higher Level, and open a study category. Your favourites and completion ticks are saved in this browser.</p>
+    </section>`;
 
-function openSubjectDashboard(){
-  PAGE = "subject";
-  CATEGORY = null;
-  CATEGORY_DATA = null;
-  QUIZ = null;
-  draw();
-}
+  for (const group of config.groups) {
+    html += `
+      <section class="group">
+        <div class="grouphead">
+          <h2>${escapeHTML(group.name)}</h2>
+          <span class="count">${group.subjects.length} subjects</span>
+        </div>
+        <div class="grid">`;
 
-function backToLevels(){
-  PAGE = "levels";
-  CATEGORY = null;
-  CATEGORY_DATA = null;
-  draw();
-}
+    for (const name of group.subjects) {
+      const slug = slugForName(name);
+      if (!slug) continue;
+      const s = config.subjects[slug];
+      const isFav = favourites().includes(slug);
 
-function backToDashboard(){
-  openSubjectDashboard();
-}
-
-function subjectInfo(){
-  return DIRECTORY.subjects[SUBJECT];
-}
-
-/* --------------------------------------------------
-   CATEGORY DEFINITIONS
--------------------------------------------------- */
-
-function categories(){
-  const info = subjectInfo();
-  const shared = DIRECTORY.settings?.categories?.shared || [];
-  const specific = DIRECTORY.boxSets?.[info.boxSet] || [];
-  return [...shared,...specific];
-}
-
-/* --------------------------------------------------
-   PROGRESS
--------------------------------------------------- */
-
-function progressKey(){
-  return SUBJECT + "|" + LEVEL;
-}
-
-function progress(){
-  const key = progressKey();
-
-  if(!P.progress[key]){
-    P.progress[key] = {
-      completed:[],
-      quizScores:{},
-      answers:0,
-      correct:0,
-      missed:[]
-    };
-  }
-
-  return P.progress[key];
-}
-
-function itemKey(unitIndex,itemIndex){
-  return unitIndex + "." + itemIndex;
-}
-
-function isComplete(unitIndex,itemIndex){
-  return progress().completed.includes(itemKey(unitIndex,itemIndex));
-}
-
-function markComplete(){
-  const key = itemKey(SELECTED_UNIT,SELECTED_ITEM);
-  const p = progress();
-
-  if(!p.completed.includes(key)){
-    p.completed.push(key);
-  }
-
-  saveProgress();
-  PAGE = "pathway";
-  draw();
-}
-
-/* --------------------------------------------------
-   LOAD CATEGORY FILES
--------------------------------------------------- */
-
-async function openCategory(index){
-  const list = categories();
-  const selected = list[index];
-
-  if(!selected) return;
-
-  CATEGORY = selected.id;
-  CATEGORY_DATA = null;
-  QUIZ = null;
-  PAGE = "category-loading";
-  draw();
-
-  const info = subjectInfo();
-  const path = info.files?.[LEVEL]?.[CATEGORY];
-
-  if(!path){
-    PAGE = "category-empty";
-    draw();
-    return;
-  }
-
-  try{
-    const response = await fetch(path);
-
-    if(!response.ok){
-      throw new Error("Could not load " + path + " (HTTP " + response.status + ").");
+      html += `
+        <div class="card subjectcard">
+          <button class="star" title="${isFav ? "Remove from" : "Add to"} favourites"
+            aria-label="Toggle favourite"
+            onclick="event.stopPropagation();toggleFavourite('${slug}')">
+            ${isFav ? "★" : "☆"}
+          </button>
+          <div onclick="chooseSubject('${slug}')" style="cursor:pointer">
+            <span class="emoji">📘</span>
+            <h3>${escapeHTML(s.name)}</h3>
+            <p>${escapeHTML(s.group)}</p>
+          </div>
+        </div>`;
     }
 
-    CATEGORY_DATA = await response.json();
-
-    if(!CATEGORY_DATA || typeof CATEGORY_DATA !== "object"){
-      throw new Error("The category file does not contain valid JSON data.");
-    }
-
-    PAGE = "category";
-    draw();
-
-  }catch(error){
-    console.error(error);
-    ERROR_MESSAGE = error.message;
-    PAGE = "category-error";
-    draw();
-  }
-}
-
-function retryCategory(){
-  const index = categories().findIndex(item => item.id === CATEGORY);
-  if(index >= 0) openCategory(index);
-}
-
-/* --------------------------------------------------
-   CONTENT HELPERS
--------------------------------------------------- */
-
-function units(){
-  return CATEGORY_DATA?.units || [];
-}
-
-function itemsFor(unitIndex){
-  return units()[unitIndex]?.items || [];
-}
-
-function openItem(unitIndex,itemIndex){
-  SELECTED_UNIT = unitIndex;
-  SELECTED_ITEM = itemIndex;
-
-  const item = itemsFor(unitIndex)[itemIndex];
-  if(!item) return;
-
-  if(item.type === "quiz" || (item.type === "activity" && item.questions)){
-    startQuiz(item.questions,item.title,itemKey(unitIndex,itemIndex));
-    return;
+    html += "</div></section>";
   }
 
-  PAGE = "item";
-  draw();
+  document.getElementById("appContent").innerHTML = html;
+  renderSidebarFavourites();
 }
 
-/* --------------------------------------------------
-   QUIZZES
--------------------------------------------------- */
+function chooseSubject(slug) {
+  selectedSubject = slug;
+  selectedLevel = null;
+  currentCategory = null;
 
-function startQuiz(questions,title,key){
-  if(!Array.isArray(questions) || !questions.length){
-    alert("No questions have been added to this quiz yet.");
-    return;
-  }
-
-  QUIZ = {
-    questions,
-    title,
-    key,
-    index:0,
-    score:0,
-    answer:null
-  };
-
-  PAGE = "quiz";
-  draw();
-}
-
-function answerQuestion(index){
-  if(!QUIZ || QUIZ.answer !== null) return;
-
-  const question = QUIZ.questions[QUIZ.index];
-  const p = progress();
-
-  QUIZ.answer = index;
-  p.answers++;
-
-  if(index === question.answer){
-    QUIZ.score++;
-    p.correct++;
-  }else if(question.id){
-    if(!p.missed.includes(question.id)){
-      p.missed.push(question.id);
-    }
-  }
-
-  saveProgress();
-  draw();
-}
-
-function nextQuestion(){
-  if(!QUIZ) return;
-
-  QUIZ.index++;
-  QUIZ.answer = null;
-  draw();
-}
-
-function finishQuiz(){
-  const percent = Math.round(100 * QUIZ.score / QUIZ.questions.length);
-  const p = progress();
-
-  p.quizScores[QUIZ.key] = Math.max(
-    p.quizScores[QUIZ.key] || 0,
-    percent
-  );
-
-  saveProgress();
-  QUIZ = null;
-  PAGE = "category";
-  draw();
-}
-
-function quizView(){
-  if(QUIZ.index >= QUIZ.questions.length){
-    const percent = Math.round(100 * QUIZ.score / QUIZ.questions.length);
-
-    return `
-      <button onclick="finishQuiz()">← Finish</button>
-      <h2>${escapeHTML(QUIZ.title)}</h2>
-      <div class="panel">
-        <p style="font-size:2.4rem"><b>${percent}%</b></p>
-        <p>${QUIZ.score} of ${QUIZ.questions.length} correct</p>
-      </div>
-      <button style="${colour(2)}" onclick="finishQuiz()">Save result</button>
-    `;
-  }
-
-  const q = QUIZ.questions[QUIZ.index];
-
-  return `
-    <button onclick="QUIZ=null;PAGE='category';draw()">← Exit quiz</button>
-    <h2>${escapeHTML(QUIZ.title)}</h2>
-    <p><small>Question ${QUIZ.index+1} of ${QUIZ.questions.length}</small></p>
-    <p><b>${escapeHTML(q.question)}</b></p>
-
-    ${(q.options || []).map((option,index)=>`
-      <button class="o"
-        ${QUIZ.answer !== null ? "disabled" : ""}
-        style="${
-          QUIZ.answer !== null && index === q.answer
-          ? "background:#cdebd5;border-color:#8fcba2"
-          : QUIZ.answer === index
-          ? "background:#f9c9d4;border-color:#e59ab0"
-          : ""
-        }"
-        onclick="answerQuestion(${index})">
-        ${escapeHTML(option)}
-      </button>
-    `).join("")}
-
-    ${QUIZ.answer !== null ? `
-      <div class="panel">
-        <b>${QUIZ.answer === q.answer ? "Correct!" : "Not quite."}</b>
-        <p>${escapeHTML(q.explanation || "")}</p>
-      </div>
-      <button style="${colour(1)}" onclick="nextQuestion()">Next</button>
-    ` : ""}
-  `;
-}
-
-/* --------------------------------------------------
-   CATEGORY RENDERING
--------------------------------------------------- */
-
-function renderPathway(data){
-  const list = data.units || [];
-
-  if(!list.length) return "<p>No pathway units have been added yet.</p>";
-
-  return list.map((unit,unitIndex)=>`
-    <div class="unit">
-      <h3>${escapeHTML(unit.title || "Unit " + (unitIndex+1))}</h3>
-      ${(unit.items || []).map((item,itemIndex)=>`
-        <button class="item-button" onclick="openItem(${unitIndex},${itemIndex})">
-          ${isComplete(unitIndex,itemIndex) ? "✓ " : ""}
-          ${escapeHTML(item.icon || "📖")}
-          ${escapeHTML(item.title || "Untitled item")}
-        </button>
-      `).join("")}
-    </div>
-  `).join("");
-}
-
-function renderItem(){
-  const item = itemsFor(SELECTED_UNIT)[SELECTED_ITEM];
-  if(!item) return "<p>Item not found.</p>";
+  const s = config.subjects[slug];
+  setHeading(s.name, "Choose your course level.");
 
   let html = `
-    <button onclick="PAGE='category';draw()">← Back</button>
-    <h2>${escapeHTML(item.title)}</h2>
-  `;
-
-  if(item.content){
-    html += `<div class="panel">${item.content}</div>`;
-  }
-
-  if(Array.isArray(item.sections)){
-    html += item.sections.map(section=>`
-      <div class="panel">
-        <h3>${escapeHTML(section.title)}</h3>
-        <div>${section.content || ""}</div>
-      </div>
-    `).join("");
-  }
-
-  if(item.type === "lesson" || item.type === "guide" || item.type === "activity"){
-    html += `<button style="${colour(2)}" onclick="markComplete()">Mark as complete ✓</button>`;
-  }
-
-  return html;
-}
-
-function renderAssessments(data){
-  const tests = [];
-
-  (data.quizzes || []).forEach((quiz,index)=>{
-    tests.push({
-      title:quiz.title || "Assessment " + (index+1),
-      questions:quiz.questions || [],
-      key:"assessment-" + index
-    });
-  });
-
-  (data.units || []).forEach((unit,unitIndex)=>{
-    (unit.items || []).forEach((item,itemIndex)=>{
-      if(item.type === "quiz" || item.questions){
-        tests.push({
-          title:item.title || "Assessment",
-          questions:item.questions || [],
-          key:"assessment-" + unitIndex + "-" + itemIndex
-        });
-      }
-    });
-  });
-
-  if(!tests.length){
-    return "<p>No assessments have been added yet.</p>";
-  }
-
-  return tests.map((test,index)=>`
-    <button class="big" onclick="startQuizFromCategory(${index})">
-      ${escapeHTML(test.title)}
-    </button>
-  `).join("");
-}
-
-let CURRENT_TESTS = [];
-
-function startQuizFromCategory(index){
-  const test = CURRENT_TESTS[index];
-  if(test) startQuiz(test.questions,test.title,test.key);
-}
-
-function renderFlashcards(data){
-  const cards = data.flashcards || data.cards || [];
-
-  if(!cards.length){
-    return "<p>No flashcards have been added yet.</p>";
-  }
-
-  const card = cards[CARD_INDEX % cards.length];
-
-  return `
-    <h3>Flashcard ${CARD_INDEX+1} of ${cards.length}</h3>
-    <div class="card" onclick="CARD_FLIPPED=!CARD_FLIPPED;draw()">
-      ${CARD_FLIPPED
-        ? escapeHTML(card.back || "No answer added.")
-        : escapeHTML(card.front || "No question added.")}
-      <p><small>Tap to flip</small></p>
+    <div class="breadcrumb">
+      <button onclick="goHome()">Home</button> / ${escapeHTML(s.name)}
     </div>
-    <button onclick="CARD_INDEX=(CARD_INDEX+cards.length-1)%cards.length;CARD_FLIPPED=false;draw()">Previous</button>
-    <button onclick="CARD_INDEX=(CARD_INDEX+1)%cards.length;CARD_FLIPPED=false;draw()">Next</button>
-  `;
-}
+    <section class="contentpanel">
+      <h2>${escapeHTML(s.name)}</h2>
+      <p class="subtle">Select the level you study. Language ab initio is available at SL only.</p>
+      <div class="levels">`;
 
-function renderGeneric(data){
-  let html = "";
-
-  if(data.description){
-    html += `<div class="panel">${data.description}</div>`;
+  for (const level of s.levels) {
+    html += `<button class="level" onclick="chooseLevel('${level}')">${level}</button>`;
   }
 
-  const sections = data.sections || data.entries || data.resources || data.tips || [];
-
-  if(sections.length){
-    html += sections.map(section=>`
-      <details>
-        <summary>${escapeHTML(section.title || section.name || "Untitled")}</summary>
-        <div>${section.content || section.description || ""}</div>
-      </details>
-    `).join("");
-  }
-
-  if(data.units){
-    html += data.units.map((unit,index)=>`
-      <div class="unit">
-        <h3>${escapeHTML(unit.title || "Unit " + (index+1))}</h3>
-        <div>${unit.content || ""}</div>
-        ${(unit.items || []).map(item=>`
-          <details>
-            <summary>${escapeHTML(item.title || "Item")}</summary>
-            <div>${item.content || ""}</div>
-          </details>
-        `).join("")}
+  html += `
       </div>
-    `).join("");
-  }
+      <button class="secondary" onclick="goHome()">← Back to subjects</button>
+    </section>`;
 
-  if(!html){
-    html = "<p>No content has been added to this category yet.</p>";
-  }
-
-  return html;
+  document.getElementById("appContent").innerHTML = html;
 }
 
-function renderCategory(){
-  const category = categories().find(item=>item.id === CATEGORY);
-  if(!category) return "<p>Category not found.</p>";
-
-  let content = "";
-
-  if(CATEGORY === "pathway"){
-    content = renderPathway(CATEGORY_DATA);
-  }else if(CATEGORY === "assessments" || CATEGORY === "final-exam"){
-    CURRENT_TESTS = [];
-
-    (CATEGORY_DATA.quizzes || []).forEach((quiz,index)=>{
-      CURRENT_TESTS.push({
-        title:quiz.title || "Assessment " + (index+1),
-        questions:quiz.questions || [],
-        key:CATEGORY + "-" + index
-      });
-    });
-
-    (CATEGORY_DATA.units || []).forEach((unit,unitIndex)=>{
-      (unit.items || []).forEach((item,itemIndex)=>{
-        if(item.type === "quiz" || item.questions){
-          CURRENT_TESTS.push({
-            title:item.title || "Assessment",
-            questions:item.questions || [],
-            key:CATEGORY + "-" + unitIndex + "-" + itemIndex
-          });
-        }
-      });
-    });
-
-    content = CURRENT_TESTS.length
-      ? CURRENT_TESTS.map((test,index)=>`
-          <button class="big" onclick="startQuizFromCategory(${index})">
-            ${escapeHTML(test.title)}
-          </button>
-        `).join("")
-      : "<p>No assessments have been added yet.</p>";
-
-  }else if(CATEGORY === "flashcards"){
-    content = renderFlashcards(CATEGORY_DATA);
-  }else{
-    content = renderGeneric(CATEGORY_DATA);
-  }
-
-  return `
-    <button onclick="backToDashboard()">← Subject dashboard</button>
-    <h2>${escapeHTML(category.title)}</h2>
-    ${content}
-  `;
+function chooseLevel(level) {
+  selectedLevel = level;
+  renderCategories();
 }
 
-/* --------------------------------------------------
-   SIDEBAR
--------------------------------------------------- */
+function getCategories() {
+  const s = config.subjects[selectedSubject];
+  return [
+    ...config.settings.categories.shared,
+    ...(config.boxSets[s.boxSet] || [])
+  ];
+}
 
-function drawSidebar(){
-  let html = "<b>Subject groups</b>";
+function renderCategories() {
+  const s = config.subjects[selectedSubject];
+  setHeading(s.name + " · " + selectedLevel, "Choose a category to explore.");
 
-  DIRECTORY.groups.forEach((group,index)=>{
+  let html = `
+    <div class="breadcrumb">
+      <button onclick="goHome()">Home</button> /
+      <button onclick="chooseSubject('${selectedSubject}')">${escapeHTML(s.name)}</button> /
+      ${selectedLevel}
+    </div>
+    <div class="actions">
+      <button class="secondary" onclick="toggleFavourite('${selectedSubject}')">
+        ${favourites().includes(selectedSubject) ? "★ Remove favourite" : "☆ Add favourite"}
+      </button>
+      <button class="secondary" onclick="chooseSubject('${selectedSubject}')">Change level</button>
+    </div>
+    <div class="grid">`;
+
+  for (const cat of getCategories()) {
     html += `
-      <a onclick="chooseGroup(${index})">
-        ${escapeHTML(group.name)}
-      </a>
-    `;
-  });
-
-  const favouritesEnabled = DIRECTORY.settings?.favourites?.enabled;
-  const showFavourites = DIRECTORY.settings?.favourites?.showInSidebar;
-
-  if(favouritesEnabled && showFavourites){
-    const favourites = getFavourites();
-
-    html += "<hr><b>★ Favourites</b>";
-
-    if(!favourites.length){
-      html += "<p><small>No favourites saved yet.</small></p>";
-    }else{
-      favourites.forEach((key,index)=>{
-        const split = key.lastIndexOf("|");
-        const subject = key.slice(0,split);
-        const level = key.slice(split+1);
-
-        html += `
-          <a onclick="openFavourite(${index})">
-            ★ ${escapeHTML(subject)} (${escapeHTML(level)})
-          </a>
-        `;
-      });
-    }
+      <button class="card" onclick="openCategory('${cat.id}')">
+        <span class="emoji">${cat.icon || "📚"}</span>
+        <h3>${escapeHTML(cat.title)}</h3>
+        <p>${escapeHTML(cat.description || "Open this study category.")}</p>
+      </button>`;
   }
 
-  $("#side").innerHTML = html;
+  html += "</div>";
+  document.getElementById("appContent").innerHTML = html;
+  renderSidebarFavourites();
 }
 
-/* --------------------------------------------------
-   MAIN PAGE VIEWS
--------------------------------------------------- */
+async function openCategory(categoryId) {
+  currentCategory = categoryId;
+  clearStatus();
 
-function view(){
-  if(QUIZ) return quizView();
+  const cat = getCategories().find(c => c.id === categoryId);
+  setHeading(
+    cat?.title || "Study category",
+    config.subjects[selectedSubject].name + " · " + selectedLevel
+  );
 
-  if(PAGE === "home"){
-    return `
-      <h2>Welcome to IB Diploma Path!</h2>
-      <p>Choose a subject group to get started.</p>
-      ${DIRECTORY.groups.map((group,index)=>`
-        <button class="big" style="${colour(index)}" onclick="chooseGroup(${index})">
-          ${escapeHTML(group.name)}
-        </button>
-      `).join("")}
-    `;
+  document.getElementById("appContent").innerHTML = `
+    <div class="breadcrumb"><button onclick="renderCategories()">← Back to categories</button></div>
+    <div class="empty">Opening category…</div>`;
+
+  const path = config.subjects[selectedSubject].files?.[selectedLevel]?.[categoryId];
+
+  if (!path) {
+    renderPlaceholder(cat);
+    return;
   }
 
-  if(PAGE === "subjects"){
-    const group = DIRECTORY.groups[CURRENT_GROUP];
-
-    return `
-      <button onclick="goHome()">← Back</button>
-      <h2>${escapeHTML(group.name)}</h2>
-      ${group.subjects.map((key,index)=>`
-        <button class="big" style="${colour(index)}" onclick="chooseSubject(${index})">
-          ${escapeHTML(DIRECTORY.subjects[key].name)}
-        </button>
-      `).join("")}
-    `;
+  try {
+    const response = await fetch(path, {cache: "no-store"});
+    if (!response.ok) {
+      throw new Error(`Could not load ${path} (HTTP ${response.status}).`);
+    }
+    const data = await response.json();
+    renderCategoryContent(cat, data);
+  } catch (error) {
+    showStatus("This category file could not be loaded: " + error.message);
+    renderPlaceholder(cat);
   }
-
-  if(PAGE === "levels"){
-    const info = subjectInfo();
-
-    return `
-      <button onclick="PAGE='subjects';draw()">← Back</button>
-      <h2>${escapeHTML(info.name)}</h2>
-      <p>Choose your level:</p>
-      ${info.levels.map((level,index)=>`
-        <button class="big" style="${colour(index)}" onclick="chooseLevel('${level}')">
-          ${level}
-        </button>
-      `).join("")}
-    `;
-  }
-
-  if(PAGE === "subject"){
-    const info = subjectInfo();
-    const list = categories();
-    const favouriteEnabled = DIRECTORY.settings?.favourites?.enabled;
-
-    return `
-      <button onclick="backToLevels()">← Back</button>
-      ${favouriteEnabled ? `
-        <button class="star" onclick="toggleFavourite()" title="Toggle favourite">
-          ${isFavourite(SUBJECT,LEVEL) ? "★" : "☆"}
-        </button>
-      ` : ""}
-      <h2>${escapeHTML(info.name)} · ${LEVEL}</h2>
-      <p>Choose an area to begin learning.</p>
-
-      <div class="g">
-        ${list.map((category,index)=>`
-          <button style="${colour(index)}" onclick="openCategory(${index})">
-            <b>${escapeHTML(category.title)}</b>
-            <p class="category-description">${escapeHTML(category.description || "")}</p>
-          </button>
-        `).join("")}
-      </div>
-    `;
-  }
-
-  if(PAGE === "category-loading"){
-    return "<h2>Loading category...</h2><p>Please wait a moment.</p>";
-  }
-
-  if(PAGE === "category-empty"){
-    const category = categories().find(item=>item.id === CATEGORY);
-
-    return `
-      <button onclick="backToDashboard()">← Subject dashboard</button>
-      <h2>${escapeHTML(category?.title || "Category")}</h2>
-      <div class="panel">
-        <p>This category is ready, but its content file has not been registered yet.</p>
-        <p>When you create the JSON file, add its path to the subject's <code>files</code> section in <code>content.json</code>.</p>
-      </div>
-    `;
-  }
-
-  if(PAGE === "category-error"){
-    return `
-      <button onclick="backToDashboard()">← Subject dashboard</button>
-      <div class="error">
-        <h2>We couldn't load this category.</h2>
-        <p>${escapeHTML(ERROR_MESSAGE)}</p>
-        <button onclick="retryCategory()">Try again</button>
-      </div>
-    `;
-  }
-
-  if(PAGE === "category"){
-    return renderCategory();
-  }
-
-  if(PAGE === "item"){
-    return renderItem();
-  }
-
-  if(PAGE === "progress"){
-    const p = progress();
-    const accuracy = p.answers
-      ? Math.round(p.correct/p.answers*100)
-      : 0;
-
-    return `
-      <button onclick="backToDashboard()">← Back</button>
-      <h2>My progress</h2>
-      <div class="panel">
-        <p>Questions answered: <b>${p.answers}</b></p>
-        <p>Correct answers: <b>${p.correct}</b></p>
-        <p>Accuracy: <b>${p.answers ? accuracy+"%" : "No answers yet"}</b></p>
-        <p>Items completed: <b>${p.completed.length}</b></p>
-      </div>
-      <h3>Quiz results</h3>
-      ${Object.entries(p.quizScores).map(([key,score])=>`
-        <p>${escapeHTML(key)}: ${score}%</p>
-      `).join("") || "<p>No quiz results yet.</p>"}
-    `;
-  }
-
-  return "<p>Page not found.</p>";
 }
 
-/* --------------------------------------------------
-   DRAW PAGE
--------------------------------------------------- */
-
-function draw(){
-  if(!DIRECTORY) return;
-
-  $("#app").innerHTML = view();
-  drawSidebar();
-  window.scrollTo(0,0);
+function renderPlaceholder(cat) {
+  document.getElementById("appContent").innerHTML = `
+    <div class="breadcrumb"><button onclick="renderCategories()">← Back to categories</button></div>
+    <section class="contentpanel">
+      <span class="eyebrow">${escapeHTML(config.subjects[selectedSubject].name)} · ${selectedLevel}</span>
+      <h2>${escapeHTML(cat?.title || "Study category")}</h2>
+      <p class="subtle">${escapeHTML(cat?.description || "")}</p>
+      <div class="notice">
+        <strong>This section is ready, but its learning content has not been added yet.</strong><br>
+        The website is working. Add a JSON file for this category and enter its path in
+        <code>content.json</code> when you are ready.
+      </div>
+    </section>`;
 }
 
-/* --------------------------------------------------
-   LOAD DIRECTORY
--------------------------------------------------- */
+function renderCategoryContent(cat, data) {
+  let html = `
+    <div class="breadcrumb"><button onclick="renderCategories()">← Back to categories</button></div>
+    <section class="contentpanel">
+      <h2>${escapeHTML(data.title || cat.title)}</h2>
+      ${data.intro ? `<p class="subtle">${escapeHTML(data.intro)}</p>` : ""}`;
 
-async function startWebsite(){
-  try{
-    const response = await fetch("./content.json");
+  const sections = Array.isArray(data.sections) ? data.sections : [];
 
-    if(!response.ok){
-      throw new Error("Could not load content.json. Check that it is in the same folder as index.html.");
+  for (const section of sections) {
+    html += `
+      <div class="section">
+        <h3>${escapeHTML(section.title || "Study notes")}</h3>
+        ${section.text ? `<p>${escapeHTML(section.text)}</p>` : ""}
+        ${Array.isArray(section.points)
+          ? `<ul>${section.points.map(p => `<li>${escapeHTML(p)}</li>`).join("")}</ul>`
+          : ""}
+      </div>`;
+  }
+
+  if (!sections.length) {
+    html += `<p class="subtle">This file loaded successfully, but it does not contain any sections yet.</p>`;
+  }
+
+  html += `
+      <div class="actions">
+        <button class="primary" onclick="markComplete('${selectedSubject}','${selectedLevel}','${currentCategory}')">
+          ✓ Mark category complete
+        </button>
+      </div>
+    </section>`;
+
+  document.getElementById("appContent").innerHTML = html;
+}
+
+function markComplete(subject, level, category) {
+  const p = progress();
+  p[`${subject}|${level}|${category}`] = true;
+  writeStore(progressKey(), p);
+  showStatus("Progress saved on this device.");
+}
+
+function toggleFavourite(slug) {
+  let f = favourites();
+  f = f.includes(slug) ? f.filter(x => x !== slug) : [...f, slug];
+  writeStore(favKey(), f);
+
+  if (selectedSubject) {
+    renderCategories();
+  } else {
+    renderHome();
+  }
+  renderSidebarFavourites();
+}
+
+function renderSidebarFavourites() {
+  const el = document.getElementById("sidebarFavourites");
+  const f = favourites();
+
+  if (!f.length) {
+    el.innerHTML = '<p class="subtle" style="font-size:12px;padding:0 10px">No favourites yet.</p>';
+    return;
+  }
+
+  el.innerHTML = f.map(slug =>
+    config.subjects[slug]
+      ? `<div class="favitem" onclick="chooseSubject('${slug}')">★ <span>${escapeHTML(config.subjects[slug].name)}</span></div>`
+      : ""
+  ).join("");
+}
+
+function showFavourites() {
+  setHeading("Your favourites", "Your saved subjects.");
+  const f = favourites();
+
+  const html = f.length
+    ? `<div class="grid">${f.map(slug => {
+        const s = config.subjects[slug];
+        return s
+          ? `<button class="card" onclick="chooseSubject('${slug}')">
+               <span class="emoji">⭐</span>
+               <h3>${escapeHTML(s.name)}</h3>
+               <p>${escapeHTML(s.group)}</p>
+             </button>`
+          : "";
+      }).join("")}</div>`
+    : '<div class="empty">You have not favourited any subjects yet. Tap the star on a subject card to save it here.</div>';
+
+  document.getElementById("appContent").innerHTML = `
+    <div class="breadcrumb"><button onclick="goHome()">← Home</button></div>
+    ${html}`;
+}
+
+async function start() {
+  try {
+    const response = await fetch(CONFIG_URL, {cache: "no-store"});
+
+    if (!response.ok) {
+      throw new Error(`content.json returned HTTP ${response.status}.`);
     }
 
-    DIRECTORY = await response.json();
+    config = await response.json();
 
-    if(!Array.isArray(DIRECTORY.groups) || !DIRECTORY.subjects){
-      throw new Error("content.json needs valid groups and subjects sections.");
+    if (!config.groups || !config.subjects || !config.settings?.categories?.shared) {
+      throw new Error("content.json is missing a required section.");
     }
 
-    draw();
+    goHome();
+  } catch (error) {
+    setHeading("We couldn't load the subjects", "A setup issue needs to be fixed.");
 
-  }catch(error){
-    console.error(error);
-
-    $("#app").innerHTML = `
-      <div class="error">
-        <h2>Website loading error</h2>
+    document.getElementById("appContent").innerHTML = `
+      <section class="contentpanel">
+        <h2>Website setup error</h2>
         <p>${escapeHTML(error.message)}</p>
-        <p>Check that content.json uses straight quotation marks and valid JSON.</p>
-        <button onclick="startWebsite()">Try again</button>
-      </div>
-    `;
+        <div class="notice">
+          Check that <code>index.html</code> and <code>content.json</code> are both in the
+          main repository folder, and that the file is named exactly <code>content.json</code>.
+        </div>
+        <p class="subtle">If you have just committed a change, wait a minute and refresh this page.</p>
+      </section>`;
   }
 }
 
-startWebsite();
+start();
 </script>
 </body>
 </html>

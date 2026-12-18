@@ -1,21 +1,21 @@
 {
   "groups": [
     {
-      "n": "Language and literature",
+      "n": "1 Language and literature",
       "s": [
         ["Language A: Literature", ["SL", "HL"]],
         ["Language A: Language and literature", ["SL", "HL"]]
       ]
     },
     {
-      "n": "Language acquisition",
+      "n": "2 Language acquisition",
       "s": [
         ["Language B", ["SL", "HL"]],
         ["Language ab initio", ["SL"]]
       ]
     },
     {
-      "n": "Individuals and societies",
+      "n": "3 Individuals and societies",
       "s": [
         ["Economics", ["SL", "HL"]],
         ["History", ["SL", "HL"]],
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "n": "Sciences",
+      "n": "4 Sciences",
       "s": [
         ["Biology", ["SL", "HL"]],
         ["Chemistry", ["SL", "HL"]],
@@ -34,14 +34,14 @@
       ]
     },
     {
-      "n": "Mathematics",
+      "n": "5 Mathematics",
       "s": [
         ["Mathematics: Analysis and Approaches", ["SL", "HL"]],
         ["Mathematics: Applications and Interpretation", ["SL", "HL"]]
       ]
     },
     {
-      "n": "The arts",
+      "n": "6 The arts",
       "s": [
         ["Visual arts", ["SL", "HL"]],
         ["Music", ["SL", "HL"]],

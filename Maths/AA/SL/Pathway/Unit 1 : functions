@@ -1,4 +1,3 @@
-
 {
   "content": {
     "Mathematics: Analysis and Approaches": {
@@ -73,27 +72,6 @@
                   "o": ["y = x", "the x-axis", "the y-axis"],
                   "a": 0,
                   "e": "Swapping x and y reflects in y = x."
-                }
-              ]
-            },
-            {
-              "t": "l",
-              "hl": 1,
-              "n": "HL: odd and even",
-              "x": "An even function has f(−x) = f(x). An odd function has f(−x) = −f(x). For example, x² is even and x³ is odd."
-            },
-            {
-              "t": "q",
-              "hl": 1,
-              "n": "HL quiz",
-              "qs": [
-                {
-                  "id": "f7",
-                  "t": "Odd and even",
-                  "q": "Is f(x) = x³ odd, even or neither?",
-                  "o": ["Even", "Odd", "Neither"],
-                  "a": 1,
-                  "e": "(−x)³ = −x³."
                 }
               ]
             },

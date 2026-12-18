@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IB Diploma Path</title>
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:18px/1.4 'Patrick Hand','Comic Sans MS',cursive,sans-serif;color:#2b2b3a;background:#fdf6f0}
@@ -17,11 +17,12 @@ aside{position:fixed;top:44px;bottom:0;left:0;width:175px;background:#fdf0b8;bor
 aside.open{transform:none}
 aside a{display:block;padding:6px;border-radius:10px;cursor:pointer}
 aside a:hover{background:#fff}
-main{padding:56px 10px 20px;max-width:560px;margin:auto}
+main{padding:56px 10px 20px;max-width:650px;margin:auto}
 @media(min-width:760px){aside{transform:none}main{margin-left:185px}#mb{display:none}}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .g button,.big{padding:14px 6px;font-weight:bold;text-align:center;width:100%;margin:4px 0;border-radius:14px}
 h2{font-size:1.3rem;margin:12px 0 6px;display:inline-block;background:linear-gradient(transparent 55%,#fbeab5 55%)}
+h3{margin:12px 0 5px}
 small{color:#6b6880}
 .o{display:block;width:100%;text-align:left;margin:5px 0}
 .c{width:58px;height:58px;border-radius:50%;font-size:22px;margin:6px auto 0;display:block;padding:0;position:relative}
@@ -30,10 +31,12 @@ small{color:#6b6880}
 details{margin:6px 0;background:#fff;border:2px dashed #d9d0f5;border-radius:12px;padding:6px 10px}
 summary{cursor:pointer;font-weight:bold}
 .card{background:#d9d0f5;border:2px solid #b3a3ea;border-radius:16px;padding:34px 12px;text-align:center;font-size:1.3rem;cursor:pointer;margin:10px 0}
+.panel{background:#fff;border:2px solid #d9d0f5;border-radius:14px;padding:12px;margin:10px 0}
 .fine{text-align:center;margin-top:24px}
 .error{background:#fff0f0;border:2px solid #e59ab0;border-radius:12px;padding:12px}
 </style>
 </head>
+
 <body>
 <header>
 <button id="mb" onclick="document.querySelector('aside').classList.toggle('open')">☰</button>
@@ -41,14 +44,23 @@ summary{cursor:pointer;font-weight:bold}
 <span style="flex:1"></span>
 <button onclick="nav('home')">Home</button>
 </header>
+
 <aside id="side"></aside>
+
 <main>
 <div id="app"><p>Loading your IB Diploma Path... ♥</p></div>
 <p class="fine"><small>Independent study site, not affiliated with or endorsed by the International Baccalaureate.</small></p>
 </main>
 
 <script>
-let G,B3,CT;
+/* GENERAL WEBSITE DATA */
+let DIRECTORY;
+let SUBJECT=null;
+let SUBJECT_DATA=null;
+let LEVEL=null;
+
+const $=s=>document.querySelector(s);
+
 const pal=[
 ['#f9c9d4','#e59ab0'],
 ['#d9d0f5','#b3a3ea'],
@@ -56,209 +68,476 @@ const pal=[
 ['#fbeab5','#e8c862'],
 ['#cfe4f7','#8fbde8']
 ];
-const col=i=>`background:${pal[i%5][0]};border:2px solid ${pal[i%5][1]}`;
-const $=s=>document.querySelector(s);
 
-let P={saved:[],p:{}};
+const col=i=>`background:${pal[i%5][0]};border:2px solid ${pal[i%5][1]}`;
+
+let P={saved:[],progress:{}};
+
 try{
 P=JSON.parse(localStorage.getItem('ibhub'))||P;
 }catch(e){}
 
-const sv=()=>{
-try{localStorage.setItem('ibhub',JSON.stringify(P))}catch(e){}
-};
+function saveProgress(){
+try{
+localStorage.setItem('ibhub',JSON.stringify(P));
+}catch(e){}
+}
 
-let S={v:'home'},Z=null,F={i:0,f:0};
+let PAGE='home';
+let SELECTED_UNIT=0;
+let SELECTED_ITEM=0;
+let QUIZ=null;
+let CARD_INDEX=0;
+let CARD_FLIPPED=false;
 
-const sub=()=>G[S.g].s[S.s];
-const id=()=>S.g+'.'+S.s+'.'+S.l;
-const CX=()=>CT[sub()[0]];
-const pr=()=>P.p[id()]||(P.p[id()]={done:{},best:{},n:0,c:0,m:{}});
-const U=()=>CX().units.map(u=>({n:u.n,items:u.items.filter(x=>!x.hl||S.l=='HL')}));
-const unitQs=u=>u.items.filter(x=>x.t=='q').flatMap(x=>x.qs);
-const allQ=()=>U().flatMap(unitQs);
+/* NAVIGATION */
 
-function nav(v,o){
-Z=null;F={i:0,f:0};
-S=Object.assign(S,{v},o||{});
+function nav(page){
+PAGE=page;
+QUIZ=null;
 draw();
 }
+
 function back(){
-if(Z){Z=null}
-else{
-const v=S.v;
-S.v=v=='subs'?'home':v=='sub'?'subs':v=='lvl'?'subs':v=='lesson'?'path':'sub';
+if(QUIZ){
+QUIZ=null;
+}else if(PAGE==='groups'){
+PAGE='home';
+}else if(PAGE==='subjects'){
+PAGE='groups';
+}else if(PAGE==='levels'){
+PAGE='subjects';
+}else if(PAGE==='subject'){
+PAGE='levels';
+}else if(PAGE==='path'){
+PAGE='subject';
+}else if(PAGE==='item'){
+PAGE='path';
+}else{
+PAGE='subject';
 }
 draw();
 }
-function pick(g,s){
-const lv=G[g].s[s][1];
-S.g=g;S.s=s;
-if(lv.length==1){S.l=lv[0];S.v='sub'}
-else S.v='lvl';
+
+function closeMenu(){
+document.querySelector('aside').classList.remove('open');
+}
+
+function chooseGroup(index){
+DIRECTORY.groups[index].subjects.length;
+PAGE='subjects';
+CURRENT_GROUP=index;
 draw();
 }
-function op(k){
-const[a,b,l]=k.split('.');
-S.g=+a;S.s=+b;S.l=l;
-nav('sub');
-}
-function star(){
-const k=id(),i=P.saved.indexOf(k);
-i<0?P.saved.push(k):P.saved.splice(i,1);
-sv();draw();
-}
-function startQ(qs,label,key){
-Z={qs,label,key,i:0,s:0,a:null};
+
+let CURRENT_GROUP=0;
+
+function chooseSubject(key){
+SUBJECT=key;
+PAGE='levels';
 draw();
 }
-function item(ui,ii){
-const u=U()[ui],it=u.items[ii];
-if(it.t=='l'||it.t=='g')return nav('lesson',{ui,ii});
-startQ(it.t=='u'?unitQs(u):it.qs,it.n,ui+'.'+ii);
-}
-function ans(j){
-const q=Z.qs[Z.i],p=pr();
-Z.a=j;p.n++;
-if(j==q.a){
-p.c++;Z.s++;
-if(p.m[q.id])p.m[q.id].f=1;
-}else p.m[q.id]={t:q.t,f:0};
-sv();draw();
-}
-function nx(){Z.i++;Z.a=null;draw()}
-function done(k){pr().done[k]=1;sv();nav('path')}
 
-function qzView(){
-if(!Z.qs.length)return `<h2>${Z.label}</h2><p>No questions here yet.</p><button onclick="back()">Back</button>`;
-const q=Z.qs[Z.i];
-if(!q){
-const pc=Math.round(100*Z.s/Z.qs.length);
-if(Z.key){
-const p=pr();
-p.best[Z.key]=Math.max(p.best[Z.key]||0,pc);
-sv();
-}
-return `<h2>${Z.label}</h2><p style="font-size:2.4rem;margin:6px 0"><b>${pc}%</b> ♥</p><p>${Z.s} of ${Z.qs.length} correct</p><button style="${col(2)}" onclick="back()">Done</button>`;
-}
-return `<h2>${Z.label}</h2><br><small>Question ${Z.i+1} of ${Z.qs.length}</small><p><b>${q.q}</b></p>`+
-q.o.map((o,j)=>`<button class="o" ${Z.a!==null?'disabled':''} onclick="ans(${j})" style="${Z.a!==null&&j==q.a?'background:#cdebd5;border-color:#8fcba2':Z.a==j?'background:#f9c9d4;border-color:#e59ab0':''};color:#2b2b3a">${o}</button>`).join('')+
-(Z.a!==null?`<p>${Z.a==q.a?'Correct! ♥ ':'Not quite. '}${q.e||''}</p><button style="${col(1)}" onclick="nx()">Next</button>`:'');
+async function chooseLevel(level){
+LEVEL=level;
+PAGE='loading';
+draw();
+await loadSubject();
 }
 
-const det=a=>a.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
-
-function plot(){
-const m=+$('#m').value,c=+$('#c').value;
-$('#pl').setAttribute('d',`M0 ${100+(5*m-c)*20} L200 ${100-(5*m+c)*20}`);
-$('#lb').textContent=`y = ${m}x + ${c}`;
+function subjectInfo(){
+return DIRECTORY.subjects[SUBJECT];
 }
+
+function progressKey(){
+return SUBJECT+'|'+LEVEL;
+}
+
+function progress(){
+const key=progressKey();
+if(!P.progress[key]){
+P.progress[key]={completed:[],quizScores:{},answers:0,correct:0,missed:[]};
+}
+return P.progress[key];
+}
+
+/* CONTENT LOADING */
+
+async function loadSubject(){
+try{
+const info=subjectInfo();
+const path=info.files[LEVEL];
+
+if(!path)throw new Error('No content file has been registered for this level yet.');
+
+const response=await fetch(path);
+
+if(!response.ok){
+throw new Error('Could not load '+path+' (HTTP '+response.status+').');
+}
+
+const data=await response.json();
+
+if(!Array.isArray(data.units)){
+throw new Error('The subject file needs a units array.');
+}
+
+SUBJECT_DATA=data;
+PAGE='subject';
+draw();
+
+}catch(e){
+console.error(e);
+PAGE='error';
+draw(e.message);
+}
+}
+
+/* SUBJECT CONTENT HELPERS */
+
+function units(){
+return SUBJECT_DATA?.units||[];
+}
+
+function items(){
+return units()[SELECTED_UNIT]?.items||[];
+}
+
+function itemKey(unitIndex,itemIndex){
+return unitIndex+'.'+itemIndex;
+}
+
+function isComplete(unitIndex,itemIndex){
+return progress().completed.includes(itemKey(unitIndex,itemIndex));
+}
+
+function markComplete(){
+const key=itemKey(SELECTED_UNIT,SELECTED_ITEM);
+const p=progress();
+if(!p.completed.includes(key))p.completed.push(key);
+saveProgress();
+PAGE='path';
+draw();
+}
+
+/* QUIZZES */
+
+function startQuiz(questions,title,key){
+if(!questions||!questions.length){
+alert('No questions have been added to this quiz yet.');
+return;
+}
+QUIZ={
+questions:questions,
+title:title,
+key:key,
+index:0,
+score:0,
+answer:null
+};
+PAGE='quiz';
+draw();
+}
+
+function answerQuestion(index){
+const q=QUIZ.questions[QUIZ.index];
+const p=progress();
+
+QUIZ.answer=index;
+p.answers++;
+
+if(index===q.answer){
+QUIZ.score++;
+p.correct++;
+}else{
+if(!p.missed.includes(q.id))p.missed.push(q.id);
+}
+
+saveProgress();
+draw();
+}
+
+function nextQuestion(){
+QUIZ.index++;
+QUIZ.answer=null;
+draw();
+}
+
+function quizView(){
+if(QUIZ.index>=QUIZ.questions.length){
+const percent=Math.round(100*QUIZ.score/QUIZ.questions.length);
+const p=progress();
+p.quizScores[QUIZ.key]=Math.max(p.quizScores[QUIZ.key]||0,percent);
+saveProgress();
+
+return `<button onclick="QUIZ=null;PAGE='path';draw()">← Back</button>
+<h2>${QUIZ.title}</h2>
+<div class="panel">
+<p style="font-size:2.4rem"><b>${percent}%</b> ♥</p>
+<p>${QUIZ.score} of ${QUIZ.questions.length} correct</p>
+</div>
+<button style="${col(2)}" onclick="QUIZ=null;PAGE='path';draw()">Done</button>`;
+}
+
+const q=QUIZ.questions[QUIZ.index];
+
+return `<button onclick="QUIZ=null;PAGE='path';draw()">← Exit quiz</button>
+<h2>${QUIZ.title}</h2>
+<small>Question ${QUIZ.index+1} of ${QUIZ.questions.length}</small>
+<p><b>${q.question}</b></p>
+${q.options.map((option,i)=>`
+<button class="o"
+${QUIZ.answer!==null?'disabled':''}
+style="${QUIZ.answer!==null&&i===q.answer?'background:#cdebd5;border-color:#8fcba2':QUIZ.answer===i?'background:#f9c9d4;border-color:#e59ab0':''}"
+onclick="answerQuestion(${i})">${option}</button>
+`).join('')}
+${QUIZ.answer!==null?`
+<div class="panel">
+<b>${QUIZ.answer===q.answer?'Correct! ♥':'Not quite.'}</b>
+<p>${q.explanation||''}</p>
+</div>
+<button style="${col(1)}" onclick="nextQuestion()">Next</button>
+`:''}`;
+}
+
+/* ITEM DISPLAY */
+
+function openItem(unitIndex,itemIndex){
+SELECTED_UNIT=unitIndex;
+SELECTED_ITEM=itemIndex;
+const item=itemsFor(unitIndex)[itemIndex];
+
+if(item.type==='quiz'){
+startQuiz(item.questions,item.title,itemKey(unitIndex,itemIndex));
+return;
+}
+
+if(item.type==='activity'&&item.questions){
+startQuiz(item.questions,item.title,itemKey(unitIndex,itemIndex));
+return;
+}
+
+PAGE='item';
+draw();
+}
+
+function itemsFor(unitIndex){
+return units()[unitIndex]?.items||[];
+}
+
+function renderItem(){
+const item=items()[SELECTED_ITEM];
+if(!item)return '<p>Item not found.</p>';
+
+let html=`<button onclick="PAGE='path';draw()">← Back to pathway</button>
+<br><h2>${item.title}</h2>`;
+
+if(item.type==='lesson'||item.type==='guide'){
+html+=`<div class="panel">${item.content||''}</div>`;
+if(item.sections){
+html+=item.sections.map(section=>`
+<div class="panel">
+<h3>${section.title}</h3>
+<p>${section.content}</p>
+</div>`).join('');
+}
+html+=`<button style="${col(2)}" onclick="markComplete()">Mark as complete ♥</button>`;
+return html;
+}
+
+if(item.type==='activity'){
+html+=`<div class="panel">${item.content||'Activity details coming soon.'}</div>`;
+html+=`<button style="${col(2)}" onclick="markComplete()">Mark as complete ♥</button>`;
+return html;
+}
+
+return html+'<p>This item type has not been configured yet.</p>';
+}
+
+/* FLASHCARDS */
+
+function renderCards(){
+const cards=SUBJECT_DATA.flashcards||[];
+if(!cards.length)return '<p>No flashcards have been added yet.</p>';
+
+const card=cards[CARD_INDEX];
+
+return `<button onclick="PAGE='subject';draw()">← Back</button>
+<h2>Flashcards (${CARD_INDEX+1} of ${cards.length})</h2>
+<div class="card" onclick="CARD_FLIPPED=!CARD_FLIPPED;draw()">
+${CARD_FLIPPED?card.back:card.front}
+</div>
+<button onclick="CARD_INDEX=(CARD_INDEX+cards.length-1)%cards.length;CARD_FLIPPED=false;draw()">Previous</button>
+<button onclick="CARD_INDEX=(CARD_INDEX+1)%cards.length;CARD_FLIPPED=false;draw()">Next</button>`;
+}
+
+/* GENERAL RESOURCES */
+
+function renderList(title,list){
+return `<button onclick="PAGE='subject';draw()">← Back</button>
+<br><h2>${title}</h2>`+
+(list||[]).map(x=>`
+<details>
+<summary>${x.title}</summary>
+<p>${x.content}</p>
+</details>`).join('');
+}
+
+/* MAIN VIEWS */
 
 function view(){
-if(Z)return qzView();
+if(QUIZ)return quizView();
 
-const bk=`<button onclick="back()">← Back</button>`;
-
-if(S.v=='home')
-return '<h2>Choose a group</h2>'+G.map((g,i)=>`<button class="big" style="${col(i)}" onclick="nav('subs',{g:${i}})">${g.n}</button>`).join('');
-
-if(S.v=='subs')
-return bk+`<br><h2>${G[S.g].n}</h2>`+G[S.g].s.map((s,i)=>`<button class="big" style="${col(i+S.g)}" onclick="pick(${S.g},${i})">${s[0]}</button>`).join('');
-
-if(S.v=='lvl')
-return bk+`<br><h2>${sub()[0]}</h2><p>Choose your level:</p>`+sub()[1].map((l,i)=>`<button class="big" style="${col(i*2)}" onclick="nav('sub',{l:'${l}'})">${l}</button>`).join('');
-
-const b3=B3[S.g],cx=CX(),p=cx?pr():null;
-
-if(S.v=='sub'){
-const bx=[
-['Learning pathway','path'],
-['Assessments','assess'],
-[b3[0],'b0'],
-[b3[1],'b1'],
-['Flashcards','cards'],
-['Exam preparation','exam'],
-[b3[2],'b2'],
-['My progress','prog']
-];
-const sd=P.saved.includes(id());
-return bk+` <button onclick="star()">${sd?'★ Saved':'☆ Save subject'}</button><br><h2>${sub()[0]} ${S.l}</h2><div class="g">`+
-bx.map((b,i)=>`<button style="${col(i)}" onclick="nav('${b[1]}')">${b[0]}</button>`).join('')+'</div>';
+if(PAGE==='home'){
+return '<h2>Welcome to IB Diploma Path!</h2><p>Choose a subject group to get started.</p>'+
+DIRECTORY.groups.map((group,i)=>`
+<button class="big" style="${col(i)}" onclick="chooseGroup(${i})">${group.name}</button>
+`).join('');
 }
 
-if(!cx)return bk+'<p>Content for this subject is coming soon.</p>';
-
-if(S.v=='path')
-return bk+U().map((u,ui)=>`<br><h2>Unit ${ui+1}: ${u.n}</h2><div class="p">`+
-u.items.map((it,ii)=>{
-const k=ui+'.'+ii,dn=p.done[k]||p.best[k]!==undefined;
-const sh=[0,40,0,-40][ii%4];
-return `<button class="c ${dn?'ok':''}" style="${it.t=='g'?'background:#ffe08a;border:3px dashed #d9a521':col(ii)};transform:translateX(${sh}px)" onclick="item(${ui},${ii})">${{l:'📖',g:'💡',q:'?',u:'🏆'}[it.t]}</button><small>${it.n}${p.best[k]!==undefined?' · '+p.best[k]+'%':''}</small>`;
-}).join('')+'</div>').join('');
-
-if(S.v=='lesson'){
-const it=U()[S.ui].items[S.ii];
-return bk+`<br><h2>${it.n}</h2><p>${it.x}</p><button style="${col(2)}" onclick="done('${S.ui}.${S.ii}')">Mark as complete ♥</button>`;
+if(PAGE==='groups'||PAGE==='subjects'){
+const group=DIRECTORY.groups[CURRENT_GROUP];
+return `<button onclick="PAGE='home';draw()">← Back</button>
+<br><h2>${group.name}</h2>`+
+group.subjects.map(key=>`
+<button class="big" style="${col(group.subjects.indexOf(key))}" onclick="chooseSubject('${key}')">${DIRECTORY.subjects[key].name}</button>
+`).join('');
 }
 
-if(S.v=='assess')
-return bk+'<br><h2>Assessments</h2>'+U().map((u,ui)=>{
-const ii=u.items.findIndex(x=>x.t=='u');
-return ii<0?'':`<button class="big" style="${col(ui)}" onclick="item(${ui},${ii})">Unit ${ui+1}: ${u.n} · best ${p.best[ui+'.'+ii]!==undefined?p.best[ui+'.'+ii]+'%':'not taken'}</button>`;
-}).join('')+
-`<button class="big" style="${col(1)}" onclick="startQ(allQ(),'Final exam','final')">Final exam · best ${p.best.final!==undefined?p.best.final+'%':'not taken'}</button>`;
-
-if(S.v=='cards'){
-const c=cx.cards;
-if(!c||!c.length)return bk+'<p>No flashcards yet.</p>';
-const k=c[F.i];
-return bk+`<br><h2>Flashcards (${F.i+1} of ${c.length})</h2><div class="card" onclick="F.f=!F.f;draw()">${F.f?k[1]:k[0]}</div><button onclick="F.i=(F.i+c.length-1)%c.length;F.f=0;draw()">Previous</button> <button onclick="F.i=(F.i+1)%c.length;F.f=0;draw()">Next</button>`;
+if(PAGE==='levels'){
+return `<button onclick="PAGE='subjects';draw()">← Back</button>
+<br><h2>${subjectInfo().name}</h2>
+<p>Choose your level:</p>`+
+subjectInfo().levels.map((level,i)=>`
+<button class="big" style="${col(i)}" onclick="chooseLevel('${level}')">${level}</button>
+`).join('');
 }
 
-if(S.v=='exam')
-return bk+'<br><h2>Exam preparation</h2>'+det(cx.tips);
-
-if(S.v=='b0'||S.v=='b1')
-return bk+`<br><h2>${b3[+S.v[1]]}</h2>`+det(cx.b[+S.v[1]]);
-
-if(S.v=='b2')
-return bk+`<br><h2>${b3[2]}</h2><p>Move the sliders to change the line.</p><svg viewBox="0 0 200 200" width="100%" style="max-width:300px;background:#fff;border:2px dashed #d9d0f5;border-radius:12px"><path d="M0 100H200M100 0V200" stroke="#b3a3ea"/><path id="pl" stroke="#e57399" stroke-width="3" fill="none"/></svg><p id="lb"></p><label>Gradient m <input id="m" type="range" min="-5" max="5" step="0.5" value="1" oninput="plot()"></label><br><label>Intercept c <input id="c" type="range" min="-5" max="5" step="0.5" value="0" oninput="plot()"></label>`;
-
-if(S.v=='prog'){
-const ms=Object.entries(p.m);
-const un=ms.filter(x=>!x[1].f).length;
-return bk+`<br><h2>My progress</h2><p>Accuracy: <b>${p.n?Math.round(100*p.c/p.n)+'%':'no answers yet'}</b> (${p.c} of ${p.n})<br>Lessons completed: <b>${Object.keys(p.done).length}</b></p><h2>Common mistakes</h2>${ms.length?ms.map(x=>`<p>${x[1].f?'✅ fixed':'❌ to fix'} · ${x[1].t}</p>`).join(''):'<p>No mistakes yet.</p>'}<button style="${col(0)}" onclick="startQ(allQ().filter(q=>pr().m[q.id]&&!pr().m[q.id].f),'Mistakes quiz')">Quiz my ${un} mistakes</button>`;
-}
-return '';
+if(PAGE==='loading'){
+return '<h2>Loading subject...</h2><p>Please wait a moment. ♥</p>';
 }
 
-function draw(){
+if(PAGE==='error'){
+return `<div class="error">
+<h2>We couldn't load this subject!</h2>
+<p>${ERROR_MESSAGE}</p>
+<button onclick="chooseLevel(LEVEL)">Try again</button>
+<button onclick="PAGE='levels';draw()">Back to levels</button>
+</div>`;
+}
+
+if(!SUBJECT_DATA)return '<p>No subject selected.</p>';
+
+if(PAGE==='subject'){
+const p=progress();
+return `<button onclick="PAGE='levels';draw()">← Back</button>
+<br><h2>${subjectInfo().name} · ${LEVEL}</h2>
+<p>${SUBJECT_DATA.description||'Choose an area to begin learning.'}</p>
+<div class="g">
+<button onclick="PAGE='path';draw()">Learning pathway</button>
+<button onclick="PAGE='assessments';draw()">Assessments</button>
+<button onclick="PAGE='flashcards';draw()">Flashcards</button>
+<button onclick="PAGE='tips';draw()">Exam preparation</button>
+<button onclick="PAGE='resources';draw()">Resources</button>
+<button onclick="PAGE='progress';draw()">My progress</button>
+</div>`;
+}
+
+if(PAGE==='path'){
+return `<button onclick="PAGE='subject';draw()">← Back</button>
+<br><h2>Learning pathway</h2>`+
+units().map((unit,ui)=>`
+<br><h2>Unit ${ui+1}: ${unit.title}</h2>
+<div class="p">
+${unit.items.map((item,ii)=>`
+<button class="c ${isComplete(ui,ii)?'ok':''}"
+style="${col(ii)}"
+onclick="openItem(${ui},${ii})">
+${item.icon||({'lesson':'📖','guide':'💡','quiz':'?','activity':'✏️'}[item.type]||'•')}
+</button>
+<small>${item.title}</small>
+`).join('')}
+</div>
+`).join('');
+}
+
+if(PAGE==='item')return renderItem();
+
+if(PAGE==='assessments'){
+const tests=units().flatMap((unit,ui)=>
+unit.items.map((item,ii)=>({item,ui,ii})).filter(x=>x.item.type==='quiz')
+);
+return `<button onclick="PAGE='subject';draw()">← Back</button>
+<br><h2>Assessments</h2>`+
+(tests.map(x=>`
+<button class="big" onclick="openItem(${x.ui},${x.ii})">${x.item.title}</button>
+`).join('')||'<p>No assessments have been added yet.</p>');
+}
+
+if(PAGE==='flashcards')return renderCards();
+
+if(PAGE==='tips')return renderList('Exam preparation',SUBJECT_DATA.tips);
+
+if(PAGE==='resources')return renderList('Resources',SUBJECT_DATA.resources);
+
+if(PAGE==='progress'){
+const p=progress();
+return `<button onclick="PAGE='subject';draw()">← Back</button>
+<br><h2>My progress</h2>
+<div class="panel">
+<p>Questions answered: <b>${p.answers}</b></p>
+<p>Correct answers: <b>${p.correct}</b></p>
+<p>Accuracy: <b>${p.answers?Math.round(p.correct/p.answers*100)+'%':'No answers yet'}</b></p>
+<p>Items completed: <b>${p.completed.length}</b></p>
+</div>
+<h3>Quiz results</h3>`+
+Object.entries(p.quizScores).map(x=>`<p>${x[0]}: ${x[1]}%</p>`).join('');
+}
+
+return '<p>Page not found.</p>';
+}
+
+/* SIDEBAR AND DRAWING */
+
+function draw(error){
+if(error)ERROR_MESSAGE=error;
 $('#app').innerHTML=view();
-$('#side').innerHTML='<b>Saved subjects</b>'+
-(P.saved.map(k=>{
-const[a,b,l]=k.split('.');
-return `<a onclick="op('${k}');document.querySelector('aside').classList.remove('open')">${G[a].s[b][0]} ${l}</a>`;
-}).join('')||'<p><small>Tap ☆ on a subject to save it here.</small></p>');
-if(!Z&&S.v=='b2'&&CX())plot();
+
+if(!DIRECTORY)return;
+
+$('#side').innerHTML='<b>Subjects</b>'+
+DIRECTORY.groups.map((group,i)=>`
+<a onclick="chooseGroup(${i});closeMenu()">${group.name}</a>
+`).join('');
+
 window.scrollTo(0,0);
 }
 
-async function loadContent(){
+let ERROR_MESSAGE='Unknown loading error';
+
+/* LOAD GENERAL DIRECTORY */
+
+async function startWebsite(){
 try{
 const response=await fetch('./content.json');
-if(!response.ok)throw new Error('content.json returned HTTP '+response.status);
-const d=await response.json();
-if(!d.groups||!d.boxes||!d.content)throw new Error('The JSON file is missing required sections.');
-G=d.groups;
-B3=d.boxes;
-CT=d.content;
+if(!response.ok)throw new Error('Could not load content.json');
+DIRECTORY=await response.json();
+
+if(!DIRECTORY.groups||!DIRECTORY.subjects)
+throw new Error('content.json needs groups and subjects sections.');
+
 draw();
 }catch(e){
-console.error('Website loading error:',e);
-$('#app').innerHTML=`<div class="error"><h2>We couldn't load your IB content!</h2><p>${e.message}</p><p>Please check that <b>content.json</b> is in the same folder as <b>index.html</b>, and that the JSON is valid.</p><button onclick="loadContent()">Try again</button></div>`;
+console.error(e);
+$('#app').innerHTML=`<div class="error">
+<h2>Website loading error</h2>
+<p>${e.message}</p>
+<button onclick="startWebsite()">Try again</button>
+</div>`;
 }
 }
-loadContent();
+
+startWebsite();
 </script>
 </body>
 </html>

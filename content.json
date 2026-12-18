@@ -1,59 +1,162 @@
 {
   "groups": [
     {
-      "n": "Language and literature",
-      "s": [
-        ["Language A: Literature", ["SL", "HL"]],
-        ["Language A: Language and literature", ["SL", "HL"]]
+      "name": "Language and literature",
+      "subjects": [
+        "Language A: Literature",
+        "Language A: Language and literature"
       ]
     },
     {
-      "n": "Language acquisition",
-      "s": [
-        ["Language B", ["SL", "HL"]],
-        ["Language ab initio", ["SL"]]
+      "name": "Language acquisition",
+      "subjects": [
+        "Language B",
+        "Language ab initio"
       ]
     },
     {
-      "n": "Individuals and societies",
-      "s": [
-        ["Economics", ["SL", "HL"]],
-        ["History", ["SL", "HL"]],
-        ["Psychology", ["SL", "HL"]],
-        ["Business management", ["SL", "HL"]],
-        ["Geography", ["SL", "HL"]]
+      "name": "Individuals and societies",
+      "subjects": [
+        "Economics",
+        "History",
+        "Psychology",
+        "Business management",
+        "Geography"
       ]
     },
     {
-      "n": "Sciences",
-      "s": [
-        ["Biology", ["SL", "HL"]],
-        ["Chemistry", ["SL", "HL"]],
-        ["Physics", ["SL", "HL"]],
-        ["Computer science", ["SL", "HL"]]
+      "name": "Sciences",
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics",
+        "Computer science"
       ]
     },
     {
-      "n": "Mathematics",
-      "s": [
-        ["Mathematics: Analysis and Approaches", ["SL", "HL"]],
-        ["Mathematics: Applications and Interpretation", ["SL", "HL"]]
+      "name": "Mathematics",
+      "subjects": [
+        "Mathematics: Analysis and Approaches",
+        "Mathematics: Applications and Interpretation"
       ]
     },
     {
-      "n": "The arts",
-      "s": [
-        ["Visual arts", ["SL", "HL"]],
-        ["Music", ["SL", "HL"]],
-        ["Theatre", ["SL", "HL"]]
+      "name": "The arts",
+      "subjects": [
+        "Visual arts",
+        "Music",
+        "Theatre"
       ]
     }
   ],
-  "boxes": [
-    ["Key terms", "Model essays", "Analysis tools"],
-    ["Vocabulary", "Grammar", "Listening practice"],
-    ["Case studies", "Model essays", "Diagrams"],
-    ["Key facts", "Practical and IA guide", "Simulations"],
-    ["Formulas", "Worked examples", "Interactive tools"],
-    ["Terms", "Example work", "Portfolio planner"]
-  ],
+
+  "subjects": {
+    "Language A: Literature": {
+      "name": "Language A: Literature",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Language A: Language and literature": {
+      "name": "Language A: Language and literature",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Language B": {
+      "name": "Language B",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Language ab initio": {
+      "name": "Language ab initio",
+      "levels": ["SL"],
+      "files": {}
+    },
+
+    "Economics": {
+      "name": "Economics",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "History": {
+      "name": "History",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Psychology": {
+      "name": "Psychology",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Business management": {
+      "name": "Business management",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Geography": {
+      "name": "Geography",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Biology": {
+      "name": "Biology",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Chemistry": {
+      "name": "Chemistry",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Physics": {
+      "name": "Physics",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Computer science": {
+      "name": "Computer science",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Mathematics: Analysis and Approaches": {
+      "name": "Mathematics: Analysis and Approaches",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Mathematics: Applications and Interpretation": {
+      "name": "Mathematics: Applications and Interpretation",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Visual arts": {
+      "name": "Visual arts",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Music": {
+      "name": "Music",
+      "levels": ["SL", "HL"],
+      "files": {}
+    },
+
+    "Theatre": {
+      "name": "Theatre",
+      "levels": ["SL", "HL"],
+      "files": {}
+    }
+  }
+}

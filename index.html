@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--ink:#383447;--muted:#777286;--line:#eee7ed;--shadow:0 8px 26px rgba(66,48,75,.08)}
 *{box-sizing:border-box}
@@ -60,6 +61,7 @@ h3{margin:0 0 7px;font-size:18px}
 .empty{padding:28px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #e6dce7;border-radius:18px}
 footer{text-align:center;color:#aaa2af;font-size:12px;padding:38px 0 12px}
 #status{padding:12px 15px;border-radius:12px;background:#fff1f0;color:#8b4d4d;display:none;margin:16px 0}
+
 @media(max-width:760px){
  .app{display:block}
  .sidebar{height:auto;position:relative;padding:16px;border-right:0;border-bottom:1px solid var(--line)}
@@ -74,6 +76,7 @@ footer{text-align:center;color:#aaa2af;font-size:12px;padding:38px 0 12px}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
 <aside class="sidebar">
@@ -88,6 +91,7 @@ footer{text-align:center;color:#aaa2af;font-size:12px;padding:38px 0 12px}
     <div id="sidebarFavourites"><p class="subtle" style="font-size:12px;padding:0 10px">No favourites yet.</p></div>
   </div>
 </aside>
+
 <main>
   <div class="topline">
     <div>
@@ -97,6 +101,7 @@ footer{text-align:center;color:#aaa2af;font-size:12px;padding:38px 0 12px}
     </div>
     <button class="pill" onclick="showFavourites()">☆ Favourites</button>
   </div>
+
   <div id="status" role="alert"></div>
   <div id="appContent"><div class="empty">Loading your subjects…</div></div>
   <footer>IB Diploma Path · Your progress is saved on this device.</footer>
@@ -309,6 +314,39 @@ async function openCategory(categoryId) {
   currentCategory = categoryId;
   clearStatus();
 
+  // Special pathway for Mathematics AA SL
+  if (
+    selectedSubject === "mathematics-aa" &&
+    selectedLevel === "SL" &&
+    categoryId === "pathway"
+  ) {
+    setHeading(
+      "Mathematics AA SL · Learning Pathway",
+      "Your step-by-step journey through IB Mathematics."
+    );
+
+    document.getElementById("appContent").innerHTML = `
+      <div class="breadcrumb">
+        <button onclick="renderCategories()">← Back to categories</button>
+      </div>
+      <div id="ib-maths-aa-mount"></div>
+    `;
+
+    if (window.IBMathsAASL && typeof window.IBMathsAASL.open === "function") {
+      window.IBMathsAASL.open("#ib-maths-aa-mount");
+    } else {
+      document.getElementById("ib-maths-aa-mount").innerHTML = `
+        <div class="notice">
+          <strong>The Mathematics AA SL pathway could not be loaded.</strong><br>
+          Check that <code>maths-aa-sl.js</code> is in the same folder as
+          <code>index.html</code>, and that the file defines
+          <code>window.IBMathsAASL.open()</code>.
+        </div>`;
+    }
+
+    return;
+  }
+
   const cat = getCategories().find(c => c.id === categoryId);
   setHeading(
     cat?.title || "Study category",
@@ -480,5 +518,9 @@ async function start() {
 
 start();
 </script>
+
+<!-- Mathematics AA SL pathway -->
+<script src="./maths-aa-sl.js"></script>
+
 </body>
 </html>

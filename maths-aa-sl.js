@@ -828,7 +828,7 @@
           return makeQuestion(
             `A straight line passes through (${x1}, ${y1}) and (${x2}, ${y2}). Find its gradient.`,
             answer,
-            `Gradient = (${y₂} − ${y1})/(${x2} − ${x1}) = ${answer}.`,
+            `Gradient = (${y2} − ${y1})/(${x2} − ${x1}) = ${answer}.`,
             "Linear functions"
           );
         }

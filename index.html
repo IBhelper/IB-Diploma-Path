@@ -347,6 +347,39 @@ async function openCategory(categoryId) {
     return;
   }
 
+  // Special pathway for Mathematics AA HL — 2029
+  if (
+    selectedSubject === "mathematics-aa" &&
+    selectedLevel === "HL" &&
+    categoryId === "pathway"
+  ) {
+    setHeading(
+      "Mathematics AA HL · 2029 Learning Pathway",
+      "Your step-by-step journey through IB Mathematics Higher Level."
+    );
+
+    document.getElementById("appContent").innerHTML = `
+      <div class="breadcrumb">
+        <button onclick="renderCategories()">← Back to categories</button>
+      </div>
+      <div id="ib-maths-aa-hl-mount"></div>
+    `;
+
+    if (window.IBMathsAAHL && typeof window.IBMathsAAHL.open === "function") {
+      window.IBMathsAAHL.open("#ib-maths-aa-hl-mount");
+    } else {
+      document.getElementById("ib-maths-aa-hl-mount").innerHTML = `
+        <div class="notice">
+          <strong>The Mathematics AA HL pathway could not be loaded.</strong><br>
+          Check that <code>maths-aa-hl.js</code> is in the same folder as
+          <code>index.html</code>, and that the file defines
+          <code>window.IBMathsAAHL.open()</code>.
+        </div>`;
+    }
+
+    return;
+  }
+
   const cat = getCategories().find(c => c.id === categoryId);
   setHeading(
     cat?.title || "Study category",
@@ -521,6 +554,9 @@ start();
 
 <!-- Mathematics AA SL pathway -->
 <script src="./maths-aa-sl.js"></script>
+
+<!-- Mathematics AA HL pathway — 2029 -->
+<script src="./maths-aa-hl.js"></script>
 
 </body>
 </html>

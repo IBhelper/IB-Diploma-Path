@@ -3,164 +3,174 @@
 
   /*
    * IB Helper — Mathematics: Analysis and Approaches SL
-   * Connects to index.html through:
-   * window.IBMathsAASL.open("#ib-maths-aa-mount")
+   * First assessment: 2029
+   *
+   * Mount:
+   *   window.IBMathsAASL.open("#ib-maths-aa-mount")
+   *
+   * Structure:
+   *   Five topics
+   *   Five lessons per topic
+   *   Each lesson: explanation + two 20-question practice rounds
+   *   Each topic: 30-question assessment
    *
    * Features:
-   * - Five mathematics topic areas
-   * - Five lessons per topic
-   * - Two practice rounds per lesson
-   * - 20 questions per practice round
-   * - 30 questions per topic assessment
-   * - Sequential pathway unlocking
-   * - Saved progress
-   * - Mistakes collection and review
-   *
-   * Progress is stored locally in the student's browser.
+   *   Sequential unlocking
+   *   Local progress saving
+   *   Scores and feedback
+   *   Mistakes notebook
    */
 
-  const STORAGE_KEY = "ibhelper.mathsAA.sl.pathway.v1";
+  const STORAGE_KEY = "ibhelper.mathsAA.sl.2029.pathway.v3";
 
   const topics = [
     {
       id: "A",
       name: "Number and algebra",
-      subtitle: "Sequences, series, exponents and algebraic methods",
+      subtitle: "Sequences, exponents, logarithms, combinatorics and proof",
       color: "#e9c5d5",
       lessons: [
         {
-          title: "Arithmetic sequences",
-          explanation: `
-            An arithmetic sequence is a sequence in which the difference
-            between consecutive terms is constant.
+          title: "Arithmetic sequences and series",
+          explanation: `An arithmetic sequence has a constant difference between consecutive terms. This is called the common difference, d.
 
-            This constant is called the common difference, d.
+The nth term is:
+uₙ = a + (n − 1)d
 
-            The nth term is:
+where:
+a = first term
+d = common difference
+n = term number
 
-            uₙ = a + (n − 1)d
+Example:
+4, 7, 10, 13, ...
 
-            where a is the first term.
+Here a = 4 and d = 3.
 
-            Example:
+The tenth term is:
+u₁₀ = 4 + (10 − 1) × 3
+u₁₀ = 31
 
-            4, 7, 10, 13, ...
+The sum of the first n terms is:
+Sₙ = n/2 [2a + (n − 1)d]
 
-            The first term is 4 and the common difference is 3.
+Sigma notation, such as Σuᵣ, is used to represent sums.
 
-            The 10th term is:
-
-            u₁₀ = 4 + 9 × 3 = 31
-
-            The sum of the first n terms is:
-
-            Sₙ = n/2 × [2a + (n − 1)d]
-          `
+When solving a sequence problem, identify the first term, the common difference and the term number before choosing a formula.`
         },
         {
-          title: "Geometric sequences",
-          explanation: `
-            A geometric sequence has a constant ratio between consecutive
-            terms. This ratio is called the common ratio, r.
+          title: "Geometric sequences and series",
+          explanation: `A geometric sequence has a constant ratio between consecutive terms. This is called the common ratio, r.
 
-            The nth term is:
+The nth term is:
+uₙ = arⁿ⁻¹
 
-            uₙ = arⁿ⁻¹
+Example:
+3, 6, 12, 24, ...
 
-            Example:
+Here a = 3 and r = 2.
 
-            3, 6, 12, 24, ...
+The fifth term is:
+u₅ = 3 × 2⁴ = 48
 
-            The first term is 3 and the common ratio is 2.
+The sum of the first n terms is:
+Sₙ = a(1 − rⁿ)/(1 − r), for r ≠ 1.
 
-            The 5th term is:
+When |r| < 1, the sum to infinity is:
+S∞ = a/(1 − r).
 
-            u₅ = 3 × 2⁴ = 48
+A geometric sequence is identified by multiplying by the same ratio each time.
 
-            For r ≠ 1, the sum of the first n terms is:
-
-            Sₙ = a(1 − rⁿ)/(1 − r)
-          `
-        },
-        {
-          title: "Financial mathematics",
-          explanation: `
-            Compound interest is calculated by applying interest to the
-            current balance, including interest already earned.
-
-            The compound interest model is:
-
-            A = P(1 + r)ⁿ
-
-            where:
-            P is the initial amount,
-            r is the interest rate per period,
-            n is the number of periods.
-
-            Example:
-
-            An investment of 1000 grows by 5% each year for 2 years.
-
-            A = 1000 × 1.05²
-              = 1102.50
-
-            Depreciation can be modelled using:
-
-            A = P(1 − r)ⁿ
-          `
+Check whether the question asks for a particular term, a finite sum or an infinite sum.`
         },
         {
           title: "Exponents and logarithms",
-          explanation: `
-            Exponents describe repeated multiplication.
+          explanation: `Exponents describe repeated multiplication.
 
-            Important laws include:
+Important index laws:
 
-            aᵐ × aⁿ = aᵐ⁺ⁿ
+aᵐ × aⁿ = aᵐ⁺ⁿ
+aᵐ ÷ aⁿ = aᵐ⁻ⁿ
+(aᵐ)ⁿ = aᵐⁿ
+a⁰ = 1, for a ≠ 0
+a⁻ⁿ = 1/aⁿ
 
-            aᵐ ÷ aⁿ = aᵐ⁻ⁿ
+A logarithm is the inverse of an exponential expression.
 
-            (aᵐ)ⁿ = aᵐⁿ
+If:
+aˣ = b
 
-            A logarithm is the inverse of an exponential expression.
+then:
+logₐ(b) = x
 
-            If:
+Logarithm laws:
 
-            aˣ = b
+logₐ(xy) = logₐx + logₐy
+logₐ(x/y) = logₐx − logₐy
+logₐ(xⁿ) = n logₐx
 
-            then:
+Example:
+2ˣ = 32
 
-            logₐ(b) = x
+Since 2⁵ = 32, x = 5.
 
-            Example:
-
-            2ˣ = 32
-
-            Therefore x = 5, because 2⁵ = 32.
-          `
+The argument of a logarithm must be positive.`
         },
         {
-          title: "Binomial expansion",
-          explanation: `
-            The binomial theorem allows us to expand expressions of the form:
+          title: "Combinatorics and the binomial theorem",
+          explanation: `Combinatorics is the mathematics of counting arrangements and selections.
 
-            (a + b)ⁿ
+Factorial notation:
+n! = n(n − 1)(n − 2) ... 2 × 1
 
-            For example:
+Also:
+0! = 1
 
-            (x + 2)²
-            = x² + 4x + 4
+Permutations count arrangements where order matters:
 
-            The coefficients in a binomial expansion can be found using
-            combinations.
+ⁿPᵣ = n!/(n − r)!
 
-            The coefficient of the term containing xʳ in (1 + x)ⁿ is:
+Combinations count selections where order does not matter:
 
-            ⁿCᵣ = n! / [r!(n − r)!]
+ⁿCᵣ = n!/[r!(n − r)!]
 
-            Remember that the powers of the first term decrease while
-            the powers of the second term increase.
-          `
+Example:
+The number of ways to select two people from five is:
+
+⁵C₂ = 5!/(2!3!) = 10
+
+The binomial theorem expands expressions of the form:
+
+(a + b)ⁿ
+
+The coefficients can be found using combinations or Pascal's triangle.
+
+Always decide whether order matters before choosing a counting formula.`
+        },
+        {
+          title: "Proof and algebraic manipulation",
+          explanation: `Mathematical proof uses logical steps to show that a statement is true for every value in its stated domain.
+
+Common methods include:
+
+Direct proof:
+Start from known facts and use valid algebraic steps.
+
+Proof by contradiction:
+Assume the opposite of the statement and show that this leads to a contradiction.
+
+Algebraic manipulation:
+Expand brackets, factorise expressions, simplify fractions and rearrange equations.
+
+An identity is true for every permitted value of the variable. An equation may only be true for particular values.
+
+Example:
+
+(x + 2)(x + 3)
+= x² + 3x + 2x + 6
+= x² + 5x + 6
+
+When proving an identity, show each step clearly and maintain equivalence.`
         }
       ]
     },
@@ -168,356 +178,438 @@
     {
       id: "B",
       name: "Functions",
-      subtitle: "Functions, graphs, transformations and equations",
+      subtitle: "Function representations, polynomials, trigonometric functions and transformations",
       color: "#d8c8ed",
       lessons: [
         {
-          title: "Understanding functions",
-          explanation: `
-            A function maps each permitted input to exactly one output.
+          title: "Representation of functions",
+          explanation: `A function maps every permitted input to exactly one output.
 
-            We often write:
+We write:
+f(x) = 2x + 3
 
-            f(x) = 2x + 3
+To calculate f(4):
 
-            To calculate f(4), substitute x = 4:
+f(4) = 2(4) + 3 = 11
 
-            f(4) = 2(4) + 3 = 11
+The domain is the set of permitted input values.
 
-            The domain is the set of permitted input values.
+The range is the set of possible output values.
 
-            The range is the set of possible output values.
+Functions may be represented using:
+• Equations
+• Graphs
+• Tables
+• Mapping diagrams
+• Written descriptions
 
-            Function notation helps us describe relationships between
-            variables clearly.
-          `
+A composite function combines two functions:
+
+(f ∘ g)(x) = f(g(x))
+
+An inverse function reverses the action of the original function.
+
+To find an inverse:
+1. Write y = f(x).
+2. Rearrange to make x the subject.
+3. Interchange x and y.
+
+A function must be one-to-one on its domain to have an inverse function.`
         },
         {
-          title: "Linear functions",
-          explanation: `
-            A straight line can be written as:
+          title: "Polynomial functions",
+          explanation: `A polynomial function has the form:
 
-            y = mx + c
+f(x) = aₙxⁿ + aₙ₋₁xⁿ⁻¹ + ... + a₁x + a₀
 
-            where m is the gradient and c is the y-intercept.
+A quadratic is a polynomial of degree 2:
 
-            The gradient between two points is:
+f(x) = ax² + bx + c
 
-            m = (y₂ − y₁)/(x₂ − x₁)
+The roots are the solutions of:
 
-            Example:
+ax² + bx + c = 0
 
-            Consider y = 3x + 2.
+The quadratic formula is:
 
-            Its gradient is 3 and its y-intercept is 2.
+x = [−b ± √(b² − 4ac)]/(2a)
 
-            A positive gradient means the line rises from left to right.
-          `
+The discriminant is:
+
+Δ = b² − 4ac
+
+If Δ > 0, there are two distinct real roots.
+
+If Δ = 0, there is one repeated real root.
+
+If Δ < 0, there are no real roots.
+
+The axis of symmetry of a quadratic is:
+
+x = −b/(2a)
+
+The degree and leading coefficient influence the shape and end behaviour of a polynomial graph.`
         },
         {
-          title: "Quadratic functions",
-          explanation: `
-            A quadratic function has the form:
+          title: "Functions with asymptotes",
+          explanation: `An asymptote is a line that a graph approaches.
 
-            f(x) = ax² + bx + c
+A vertical asymptote can occur where a rational function is undefined and its values increase or decrease without bound.
 
-            Its graph is a parabola.
+A horizontal asymptote describes the behaviour of a function as x becomes very large or very negative.
 
-            The x-intercepts can be found by solving:
+For:
 
-            ax² + bx + c = 0
+f(x) = 1/x
 
-            The quadratic formula is:
+the asymptotes are:
+x = 0
+y = 0
 
-            x = [−b ± √(b² − 4ac)]/(2a)
+For:
 
-            The axis of symmetry is:
+f(x) = 1/(x − 2) + 3
 
-            x = −b/(2a)
+the asymptotes are:
+x = 2
+y = 3
 
-            If a is positive, the parabola opens upwards.
-            If a is negative, it opens downwards.
-          `
+The graph has been translated two units right and three units up.
+
+Check the domain and inspect the behaviour near excluded values. A cancelled factor may produce a removable discontinuity rather than an asymptote.`
         },
         {
-          title: "Composite and inverse functions",
-          explanation: `
-            Composite functions combine two functions.
+          title: "Trigonometric functions",
+          explanation: `The sine, cosine and tangent functions describe periodic relationships.
 
-            If f(x) = 2x and g(x) = x + 3:
+For y = sin x and y = cos x:
+• Range: −1 ≤ y ≤ 1
+• Period: 2π radians or 360°
 
-            f(g(x)) = 2(x + 3)
-                    = 2x + 6
+For y = tan x:
+• Period: π radians or 180°
+• The function is undefined where cos x = 0.
 
-            The inverse function reverses the action of the original
-            function.
+Radians and degrees are both used to measure angles.
 
-            To find an inverse:
+π radians = 180°
 
-            1. Write y = f(x).
-            2. Rearrange to make x the subject.
-            3. Swap x and y.
+The basic trigonometric functions can model periodic behaviour.
 
-            A function must be one-to-one on its domain to have an
-            inverse function.
-          `
+Pay attention to calculator angle mode and to the interval specified when solving trigonometric equations.`
         },
         {
-          title: "Exponential and logarithmic functions",
-          explanation: `
-            An exponential function can be written as:
+          title: "Transformations of graphs and functions",
+          explanation: `Transformations change the position, size or orientation of a graph.
 
-            f(x) = a × bˣ
+For y = f(x) + a:
+The graph moves a units upwards.
 
-            where b is positive and b ≠ 1.
+For y = f(x − a):
+The graph moves a units to the right.
 
-            If b is greater than 1, the function increases.
+For y = af(x):
+The graph is scaled vertically by factor a.
 
-            If 0 < b < 1, the function decreases.
+For y = f(ax):
+The graph is scaled horizontally by factor 1/a.
 
-            Logarithmic functions are inverses of exponential functions.
+A negative multiplier outside the function reflects the graph in the x-axis.
 
-            For example:
+A negative multiplier inside the function reflects it in the y-axis.
 
-            y = 2ˣ
+For:
 
-            has inverse:
+y = af(b(x − c)) + d
 
-            y = log₂(x)
+a affects vertical scale and reflection.
+b affects horizontal scale and reflection.
+c gives a horizontal translation.
+d gives a vertical translation.
 
-            Their graphs are reflections of one another in the line y = x.
-          `
+Use key points and asymptotes to help sketch transformed graphs.`
         }
       ]
     },
 
     {
       id: "C",
-      name: "Geometry and trigonometry",
-      subtitle: "Angles, triangles, trigonometric ratios and geometry",
+      name: "Geometry",
+      subtitle: "Measurement, circles, surface area, volume and trigonometry",
       color: "#c5dce9",
       lessons: [
         {
-          title: "Right-angled triangles",
-          explanation: `
-            The Pythagorean theorem states:
+          title: "Circles, arcs and sectors",
+          explanation: `A circle has radius r and circumference:
 
-            a² + b² = c²
+C = 2πr
 
-            where c is the hypotenuse.
+The area of a circle is:
 
-            Trigonometric ratios are:
+A = πr²
 
-            sin θ = opposite / hypotenuse
+For an angle θ measured in radians, the arc length is:
 
-            cos θ = adjacent / hypotenuse
+s = rθ
 
-            tan θ = opposite / adjacent
+The area of a sector is:
 
-            Remember SOH CAH TOA.
+A = 1/2 r²θ
 
-            These ratios allow us to calculate missing sides and angles
-            in right-angled triangles.
-          `
+These arc-length and sector-area formulas require θ to be measured in radians.
+
+A full revolution is 2π radians, which is 360°.
+
+For a sector that is a fraction θ/(2π) of a full circle, its arc length and area are the same fraction of the circumference and total circle area.`
         },
         {
-          title: "The sine rule",
-          explanation: `
-            The sine rule connects sides and opposite angles in any
-            triangle.
+          title: "Surface area",
+          explanation: `Surface area measures the total area covering the outside of a three-dimensional object.
 
-            a/sin A = b/sin B = c/sin C
+For a cylinder:
 
-            It is useful when you know:
+Curved surface area = 2πrh
 
-            - Two angles and one side, or
-            - Two sides and an angle opposite one of them.
+Total surface area = 2πr² + 2πrh
 
-            The angles in a triangle add up to 180°.
+For a sphere:
 
-            Always make sure your calculator is in the correct angle mode.
-          `
+Surface area = 4πr²
+
+For a cone:
+
+Curved surface area = πrl
+
+where l is the slant height.
+
+For a prism, identify each face and calculate its area before adding the areas together.
+
+Always check whether the question asks for curved surface area or total surface area.
+
+Area is measured in square units.`
         },
         {
-          title: "The cosine rule",
-          explanation: `
-            The cosine rule is useful when you know two sides and the
-            included angle, or all three sides.
+          title: "Volume and measurement",
+          explanation: `Volume measures the space occupied by a three-dimensional object.
 
-            a² = b² + c² − 2bc cos A
+For a prism:
 
-            Example:
+Volume = cross-sectional area × length
 
-            If b = 3, c = 4 and A = 90°:
+For a cylinder:
 
-            a² = 3² + 4² − 2(3)(4)cos 90°
+V = πr²h
 
-            a² = 9 + 16
+For a sphere:
 
-            a = 5
+V = 4/3 πr³
 
-            The cosine rule is a generalisation of Pythagoras' theorem.
-          `
+For a cone:
+
+V = 1/3 πr²h
+
+Remember that volume is measured in cubic units.
+
+When converting units:
+1 cm³ = 1000 mm³
+1 m³ = 1 000 000 cm³
+
+Use consistent units throughout a calculation.
+
+For compound solids, split the object into simpler shapes, calculate their volumes and combine the results.`
         },
         {
-          title: "Trigonometric graphs",
-          explanation: `
-            The basic trigonometric functions are sine, cosine and tangent.
+          title: "Right-angled trigonometry",
+          explanation: `The Pythagorean theorem states:
 
-            For y = sin x:
+a² + b² = c²
 
-            - The period is 360° or 2π radians.
-            - The maximum value is 1.
-            - The minimum value is −1.
+where c is the hypotenuse.
 
-            For y = cos x, the maximum is also 1 and the minimum is −1.
+The trigonometric ratios are:
 
-            For y = tan x, the period is 180° or π radians.
+sin θ = opposite/hypotenuse
 
-            Transformations can change the amplitude, period and position
-            of these graphs.
-          `
+cos θ = adjacent/hypotenuse
+
+tan θ = opposite/adjacent
+
+Remember SOH CAH TOA.
+
+These ratios allow you to calculate missing sides and angles in right-angled triangles.
+
+For an angle, use inverse trigonometric functions:
+
+θ = sin⁻¹(value)
+θ = cos⁻¹(value)
+θ = tan⁻¹(value)
+
+Check that the calculator is in the correct angle mode and that the answer is sensible for the triangle.`
         },
         {
-          title: "Radians and arc length",
-          explanation: `
-            Radians are another way to measure angles.
+          title: "The sine rule, cosine rule and applications",
+          explanation: `The sine rule connects the sides and opposite angles of any triangle.
 
-            A full revolution is 2π radians.
+a/sin A = b/sin B = c/sin C
 
-            To convert degrees to radians:
+It is useful when you know two angles and one side, or two sides and an angle opposite one of them.
 
-            radians = degrees × π/180
+The cosine rule is useful when you know two sides and their included angle, or all three sides.
 
-            To convert radians to degrees:
+a² = b² + c² − 2bc cos A
 
-            degrees = radians × 180/π
+To find an angle:
 
-            Arc length is:
+cos A = (b² + c² − a²)/(2bc)
 
-            s = rθ
+The angles in a triangle add up to 180° or π radians.
 
-            Sector area is:
+The sine rule can sometimes produce an ambiguous case with two possible triangles.
 
-            A = 1/2 r²θ
-
-            These two formulas require θ to be measured in radians.
-          `
+Draw a diagram, label known lengths and angles, choose the correct rule and include units in the final answer.`
         }
       ]
     },
 
     {
       id: "D",
-      name: "Statistics and probability",
-      subtitle: "Data, probability, distributions and statistical reasoning",
+      name: "Probability and statistics",
+      subtitle: "Univariate data, probability and probability distributions",
       color: "#f0dcb0",
       lessons: [
         {
-          title: "Describing data",
-          explanation: `
-            Measures of central tendency describe the centre of a data set.
+          title: "Representing and describing univariate data",
+          explanation: `Univariate data consists of observations of one variable.
 
-            Mean = sum of values / number of values
+Data can be represented using:
+• Frequency tables
+• Histograms
+• Bar charts
+• Stem-and-leaf diagrams
+• Dot plots
+• Box plots
 
-            Median is the middle value after arranging the data in order.
+Measures of central tendency describe the centre.
 
-            Mode is the most frequently occurring value.
+Mean = sum of values / number of values
 
-            Measures of spread include:
+Median = middle value when the data are ordered
 
-            Range = maximum − minimum
+Mode = most frequent value
 
-            Interquartile range = Q₃ − Q₁
+For grouped data, an estimated mean can be calculated using class midpoints and frequencies.
 
-            Standard deviation describes how spread out the data are
-            around the mean.
-          `
+Consider the shape of a distribution, including symmetry, skewness, clusters and possible outliers.`
         },
         {
-          title: "Correlation and regression",
-          explanation: `
-            Correlation describes the strength and direction of a linear
-            relationship between two variables.
+          title: "Measures of spread",
+          explanation: `Measures of spread describe how dispersed data values are.
 
-            The correlation coefficient r lies between −1 and 1.
+Range = maximum − minimum
 
-            - r close to 1: strong positive linear correlation.
-            - r close to −1: strong negative linear correlation.
-            - r close to 0: little or no linear correlation.
+Interquartile range:
 
-            A regression line can be used to model a relationship.
+IQR = Q₃ − Q₁
 
-            Correlation does not prove causation.
-          `
+Standard deviation describes the spread of values around the mean.
+
+A larger standard deviation indicates greater spread.
+
+A box plot displays:
+• Minimum
+• Lower quartile
+• Median
+• Upper quartile
+• Maximum
+
+When comparing distributions, consider both a measure of centre and a measure of spread.
+
+A distribution with a larger mean does not necessarily have a larger spread.`
         },
         {
           title: "Probability rules",
-          explanation: `
-            Probability measures how likely an event is.
+          explanation: `Probability measures how likely an event is.
 
-            The probability of an event lies between 0 and 1.
+A probability lies between 0 and 1.
 
-            For complementary events:
+For complementary events:
 
-            P(not A) = 1 − P(A)
+P(not A) = 1 − P(A)
 
-            For mutually exclusive events:
+For mutually exclusive events:
 
-            P(A or B) = P(A) + P(B)
+P(A or B) = P(A) + P(B)
 
-            For independent events:
+For general events:
 
-            P(A and B) = P(A) × P(B)
+P(A or B) = P(A) + P(B) − P(A and B)
 
-            A tree diagram can help organise multi-stage probability
-            problems.
-          `
+For independent events:
+
+P(A and B) = P(A) × P(B)
+
+Conditional probability is:
+
+P(A | B) = P(A and B)/P(B)
+
+provided P(B) is not zero.
+
+Tree diagrams and Venn diagrams help organise multi-stage probability problems.
+
+Do not assume events are independent unless the information supports it.`
         },
         {
-          title: "Discrete random variables",
-          explanation: `
-            A discrete random variable takes separate, countable values.
+          title: "Discrete probability distributions",
+          explanation: `A discrete random variable takes separate, countable values.
 
-            Its probability distribution lists each possible value and
-            its probability.
+A probability distribution lists each possible value x and its probability P(X = x).
 
-            The expected value is:
+The probabilities must add up to 1.
 
-            E(X) = Σ[x × P(X = x)]
+The expected value is:
 
-            The probabilities in a complete distribution must add up
-            to 1.
+E(X) = Σ[x × P(X = x)]
 
-            Expected value describes the long-run average outcome.
-          `
+The variance is:
+
+Var(X) = E(X²) − [E(X)]²
+
+The standard deviation is the square root of the variance.
+
+A binomial distribution models the number of successes in a fixed number of independent trials, where each trial has the same probability of success.
+
+For X ~ B(n, p):
+
+P(X = r) = ⁿCᵣ pʳ(1 − p)ⁿ⁻ʳ
+
+Its mean is np and its variance is np(1 − p).
+
+Check the binomial conditions before using the model.`
         },
         {
           title: "The normal distribution",
-          explanation: `
-            The normal distribution is a continuous, symmetric,
-            bell-shaped distribution.
+          explanation: `The normal distribution is a continuous, symmetric, bell-shaped distribution described by its mean μ and standard deviation σ.
 
-            It is described by:
+It is written:
 
-            - Mean μ
-            - Standard deviation σ
+X ~ N(μ, σ²)
 
-            The standard normal variable is:
+The standardised variable is:
 
-            Z = (X − μ)/σ
+Z = (X − μ)/σ
 
-            Approximately:
+The standard normal distribution has:
+Mean = 0
+Standard deviation = 1
 
-            68% of values lie within 1 standard deviation of the mean.
+Approximately:
+68% of values lie within 1 standard deviation of the mean.
+95% lie within 2 standard deviations.
+99.7% lie within 3 standard deviations.
 
-            95% lie within 2 standard deviations.
+Use the calculator's normal distribution functions to find probabilities and inverse normal values.
 
-            99.7% lie within 3 standard deviations.
-
-            Use your calculator's normal distribution functions for
-            probability calculations.
-          `
+A continuous variable has probability zero of taking any one exact value. Probabilities refer to intervals.`
         }
       ]
     },
@@ -525,121 +617,133 @@
     {
       id: "E",
       name: "Calculus",
-      subtitle: "Limits, differentiation, gradients and integration",
+      subtitle: "Differentiation, integration and calculus problem-solving",
       color: "#d3d8b7",
       lessons: [
         {
-          title: "Introduction to differentiation",
-          explanation: `
-            Differentiation finds the gradient of a curve.
+          title: "Principles of differential calculus",
+          explanation: `Differentiation finds the gradient function of a curve.
 
-            The derivative of xⁿ is:
+The derivative represents the instantaneous rate of change of a function.
 
-            d/dx(xⁿ) = nxⁿ⁻¹
+The derivative can be understood as the limit of the gradient of a secant as the interval approaches zero:
 
-            Examples:
+f'(x) = lim[h→0] [f(x + h) − f(x)]/h
 
-            d/dx(x²) = 2x
+The derivative of xⁿ is:
 
-            d/dx(x³) = 3x²
+d/dx(xⁿ) = nxⁿ⁻¹
 
-            A constant has derivative zero.
+The derivative of a constant is zero.
 
-            If f(x) = 3x² + 2x + 5:
+Example:
 
-            f'(x) = 6x + 2
-          `
+If f(x) = x²
+
+then f'(x) = 2x.
+
+At x = 3, the gradient is:
+
+f'(3) = 6
+
+The derivative can be used to describe how quickly a function changes.`
         },
         {
-          title: "Differentiating functions",
-          explanation: `
-            Differentiate each term separately.
+          title: "Techniques of differentiation",
+          explanation: `Differentiate each term separately.
 
-            For example:
+For example:
 
-            f(x) = 4x³ − 2x² + 7x − 6
+f(x) = 4x³ − 2x² + 7x − 6
 
-            f'(x) = 12x² − 4x + 7
+f'(x) = 12x² − 4x + 7
 
-            The derivative can be used to find the gradient at a
-            particular point.
+Constant multiples can be taken outside the derivative.
 
-            At x = 2:
+The derivative of a sum is the sum of the derivatives.
 
-            f'(2) = 12(4) − 8 + 7 = 47
-          `
+The derivative can be used to find the gradient at a particular point and the equation of a tangent.
+
+At x = a, the tangent has gradient f'(a) and passes through (a, f(a)).
+
+Use the derivative to describe where a function is increasing or decreasing.`
         },
         {
-          title: "Stationary points",
-          explanation: `
-            A stationary point occurs when the gradient is zero.
+          title: "Stationary points and optimisation",
+          explanation: `A stationary point occurs when the gradient is zero.
 
-            To find stationary points:
+To find stationary points:
 
-            1. Differentiate the function.
-            2. Set f'(x) = 0.
-            3. Solve for x.
-            4. Substitute into the original function to find y.
+1. Differentiate the function.
+2. Set f'(x) = 0.
+3. Solve for x.
+4. Substitute into the original function to find y.
 
-            The second derivative can help classify the point.
+The second derivative can help classify a stationary point.
 
-            If f''(x) is positive, the stationary point is a local minimum.
+If f''(x) > 0, the point is a local minimum.
 
-            If f''(x) is negative, it is a local maximum.
-          `
+If f''(x) < 0, the point is a local maximum.
+
+For optimisation problems, define the quantity to be maximised or minimised, express it as a function of one variable, find stationary points and check that the result answers the original problem.
+
+Remember to consider the domain and any endpoints.`
         },
         {
-          title: "Introduction to integration",
-          explanation: `
-            Integration is the reverse process of differentiation.
+          title: "Techniques of integration",
+          explanation: `Integration is the reverse process of differentiation.
 
-            The power rule for integration is:
+The power rule for integration is:
 
-            ∫xⁿ dx = xⁿ⁺¹/(n + 1) + C
+∫xⁿ dx = xⁿ⁺¹/(n + 1) + C
 
-            for n ≠ −1.
+for n ≠ −1.
 
-            Example:
+Example:
 
-            ∫3x² dx = x³ + C
+∫3x² dx = x³ + C
 
-            C is the constant of integration.
+C is the constant of integration.
 
-            For a definite integral, substitute the upper and lower
-            limits and subtract:
+For a definite integral:
 
-            ∫ₐᵇ f(x) dx = F(b) − F(a)
-          `
+∫ₐᵇ f(x) dx = F(b) − F(a)
+
+where F'(x) = f(x).
+
+A definite integral gives the signed area between a curve and the x-axis over the interval.
+
+Always include the constant of integration when finding an indefinite integral.`
         },
         {
-          title: "Areas under curves",
-          explanation: `
-            A definite integral can represent the signed area between
-            a curve and the x-axis.
+          title: "Problem-solving using calculus",
+          explanation: `Calculus can model rates of change, gradients and accumulated quantities.
 
-            For a function f(x):
+A definite integral can represent signed area:
 
-            Area = ∫ₐᵇ f(x) dx
+∫ₐᵇ f(x) dx
 
-            If the graph is below the x-axis, the integral is negative.
+If a graph is below the x-axis, the integral is negative.
 
-            If you need total geometric area, split the interval at any
-            x-intercepts and make the areas positive.
+For total geometric area, split the interval at any x-intercepts and add the positive areas.
 
-            Always check whether a question asks for signed area or
-            total area.
-          `
+The derivative can describe velocity as the rate of change of displacement, and acceleration as the rate of change of velocity.
+
+When solving an applied problem:
+
+1. Define the variables and the function.
+2. Select differentiation or integration as appropriate.
+3. Carry out the calculation.
+4. Interpret the result in context, including units.
+5. Check whether the answer is reasonable and satisfies the stated conditions.`
         }
       ]
     }
   ];
 
-  const lessonNames = topics.flatMap(topic =>
-    topic.lessons.map((lesson, index) => ({
-      topic: topic.id,
-      lesson: index,
-      title: lesson.title
-    }))
+  const TOTAL_STEPS = topics.reduce(
+    (total, topic) => total + topic.lessons.length * 3 + 1,
+    0
   );
 
   function freshProgress() {
@@ -655,14 +759,19 @@
   function loadProgress() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (!saved || typeof saved !== "object") return freshProgress();
+
+      if (!saved || typeof saved !== "object") {
+        return freshProgress();
+      }
 
       return {
         ...freshProgress(),
         ...saved,
         completed: Array.isArray(saved.completed) ? saved.completed : [],
         mistakes: Array.isArray(saved.mistakes) ? saved.mistakes : [],
-        scores: saved.scores || {}
+        scores: saved.scores && typeof saved.scores === "object"
+          ? saved.scores
+          : {}
       };
     } catch {
       return freshProgress();
@@ -674,7 +783,7 @@
   let activeNode = null;
   let quiz = null;
   let currentView = "path";
-  let mistakeReview = false;
+  let currentTopicId = null;
 
   function saveProgress() {
     try {
@@ -695,30 +804,57 @@
   }
 
   function formatNumber(value) {
+    if (!Number.isFinite(value)) return String(value);
     if (Number.isInteger(value)) return String(value);
     return Number(value.toFixed(3)).toString();
   }
 
   function shuffle(items) {
     const result = [...items];
+
     for (let i = result.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [result[i], result[j]] = [result[j], result[i]];
     }
+
     return result;
   }
 
-  function makeQuestion(prompt, answer, explanation, unit) {
+  function makeQuestion(
+    prompt,
+    answer,
+    explanation,
+    unit,
+    tolerance = 0.0001
+  ) {
     const correct = Number(answer);
-    const offsets = [1, -1, 2, -2, 3, -3, 5, -5, 10, -10];
+    const offsets = [1, -1, 2, -2, 3, -3, 5, -5, 10, -10, 0.5, -0.5];
     const options = [correct];
 
     for (const offset of shuffle(offsets)) {
       const candidate = Number((correct + offset).toFixed(3));
-      if (!options.some(value => Math.abs(value - candidate) < 0.0001)) {
+
+      if (
+        !options.some(value =>
+          Math.abs(value - candidate) < tolerance
+        )
+      ) {
         options.push(candidate);
       }
+
       if (options.length === 4) break;
+    }
+
+    let fallback = 1;
+
+    while (options.length < 4) {
+      const candidate = Number((correct + fallback * 7).toFixed(3));
+
+      if (!options.includes(candidate)) {
+        options.push(candidate);
+      }
+
+      fallback++;
     }
 
     const shuffled = shuffle(options);
@@ -728,326 +864,26 @@
       answer: correct,
       explanation,
       unit,
+      tolerance,
       choices: shuffled.map(formatNumber),
-      correctIndex: shuffled.findIndex(value => value === correct)
+      correctIndex: shuffled.findIndex(
+        value => Math.abs(value - correct) <= tolerance
+      )
     };
   }
 
-  /*
-   * Original question generators.
-   * Each topic has several question patterns. Numbers vary between
-   * questions so practice rounds are not simply repeated copies.
-   */
+  function factorial(n) {
+    let result = 1;
 
-  function generateQuestion(topicId, pattern, n) {
-    const k = n + 1;
-
-    if (topicId === "A") {
-      switch (pattern % 5) {
-        case 0: {
-          const a = 2 + (k % 7);
-          const d = 2 + (k % 5);
-          const term = 4 + (k % 8);
-          const answer = a + (term - 1) * d;
-          return makeQuestion(
-            `An arithmetic sequence starts at ${a} and has common difference ${d}. Find its ${term}th term.`,
-            answer,
-            `Use uₙ = a + (n − 1)d. Therefore u${term} = ${a} + (${term} − 1) × ${d} = ${answer}.`,
-            "Arithmetic sequences"
-          );
-        }
-        case 1: {
-          const a = 2 + (k % 5);
-          const r = 2;
-          const term = 3 + (k % 4);
-          const answer = a * Math.pow(r, term - 1);
-          return makeQuestion(
-            `A geometric sequence begins with ${a} and has common ratio ${r}. Find its ${term}th term.`,
-            answer,
-            `Use uₙ = arⁿ⁻¹. So u${term} = ${a} × ${r}⁽${term}⁻¹⁾ = ${answer}.`,
-            "Geometric sequences"
-          );
-        }
-        case 2: {
-          const principal = 100 * (2 + (k % 8));
-          const rate = 0.1;
-          const years = 2 + (k % 4);
-          const answer = principal * Math.pow(1 + rate, years);
-          return makeQuestion(
-            `An amount of ${principal} earns 10% compound interest each year. Find its value after ${years} years, to 2 decimal places.`,
-            Number(answer.toFixed(2)),
-            `Use A = P(1 + r)ⁿ = ${principal}(1.1)⁽${years}⁾ = ${answer.toFixed(2)}.`,
-            "Compound interest"
-          );
-        }
-        case 3: {
-          const base = 2;
-          const power = 3 + (k % 5);
-          return makeQuestion(
-            `Solve 2ˣ = ${Math.pow(base, power)}. Find x.`,
-            power,
-            `Since ${base}⁽${power}⁾ = ${Math.pow(base, power)}, x = ${power}.`,
-            "Exponents"
-          );
-        }
-        default: {
-          const power = 2 + (k % 5);
-          const answer = (power * (power - 1)) / 2;
-          return makeQuestion(
-            `What is the coefficient of x² in the expansion of (1 + x)${toSuperscript(power)}?`,
-            answer,
-            `The coefficient is ⁿC₂ = n(n − 1)/2 = ${power} × ${power - 1}/2 = ${answer}.`,
-            "Binomial expansion"
-          );
-        }
-      }
+    for (let i = 2; i <= n; i++) {
+      result *= i;
     }
 
-    if (topicId === "B") {
-      switch (pattern % 5) {
-        case 0: {
-          const a = 2 + (k % 6);
-          const b = 1 + (k % 7);
-          const x = 2 + (k % 5);
-          const answer = a * x + b;
-          return makeQuestion(
-            `If f(x) = ${a}x + ${b}, find f(${x}).`,
-            answer,
-            `Substitute x = ${x}: f(${x}) = ${a} × ${x} + ${b} = ${answer}.`,
-            "Function notation"
-          );
-        }
-        case 1: {
-          const x1 = 1 + (k % 4);
-          const gradient = 2 + (k % 5);
-          const intercept = 1 + (k % 6);
-          const x2 = x1 + 3;
-          const y1 = gradient * x1 + intercept;
-          const y2 = gradient * x2 + intercept;
-          const answer = (y2 - y1) / (x2 - x1);
-          return makeQuestion(
-            `A straight line passes through (${x1}, ${y1}) and (${x2}, ${y2}). Find its gradient.`,
-            answer,
-            `Gradient = (${y2} − ${y1})/(${x2} − ${x1}) = ${answer}.`,
-            "Linear functions"
-          );
-        }
-        case 2: {
-          const root1 = 1 + (k % 5);
-          const root2 = root1 + 2;
-          const answer = root1 + root2;
-          return makeQuestion(
-            `A quadratic has roots ${root1} and ${root2}. What is the sum of its roots?`,
-            answer,
-            `Add the roots: ${root1} + ${root2} = ${answer}.`,
-            "Quadratic functions"
-          );
-        }
-        case 3: {
-          const a = 2 + (k % 5);
-          const b = 1 + (k % 4);
-          const x = 2 + (k % 5);
-          const answer = a * (x + b);
-          return makeQuestion(
-            `Let f(x) = ${a}x and g(x) = x + ${b}. Find f(g(${x})).`,
-            answer,
-            `First g(${x}) = ${x} + ${b} = ${x + b}. Then f(${x + b}) = ${a} × ${x + b} = ${answer}.`,
-            "Composite functions"
-          );
-        }
-        default: {
-          const power = 2 + (k % 5);
-          return makeQuestion(
-            `Solve 3ˣ = ${Math.pow(3, power)}.`,
-            power,
-            `Since 3⁽${power}⁾ = ${Math.pow(3, power)}, x = ${power}.`,
-            "Exponential functions"
-          );
-        }
-      }
-    }
+    return result;
+  }
 
-    if (topicId === "C") {
-      switch (pattern % 5) {
-        case 0: {
-          const a = 3 + (k % 5);
-          const b = 4;
-          const answer = Math.sqrt(a * a + b * b);
-          return makeQuestion(
-            `A right-angled triangle has shorter sides ${a} and ${b}. Find the hypotenuse to 3 decimal places.`,
-            Number(answer.toFixed(3)),
-            `Use Pythagoras: c² = ${a}² + ${b}² = ${a * a + b * b}. Therefore c = ${answer.toFixed(3)}.`,
-            "Pythagoras"
-          );
-        }
-        case 1: {
-          const answer = 180 - (30 + 40 + (k % 4) * 5);
-          return makeQuestion(
-            `Two angles in a triangle are ${30 + (k % 4) * 5}° and ${40 + (k % 4) * 5}°. Find the third angle.`,
-            answer,
-            `Angles in a triangle add to 180°. Subtract the two known angles from 180° to get ${answer}°.`,
-            "Triangle angles"
-          );
-        }
-        case 2: {
-          const answer = 5 + (k % 6);
-          const b = 3;
-          const c = 4;
-          const angle = 90;
-          const result = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(angle * Math.PI / 180));
-          return makeQuestion(
-            `Two sides of a triangle are 3 and 4, with an included angle of 90°. Find the opposite side.`,
-            Number(result.toFixed(3)),
-            `Use the cosine rule: a² = 3² + 4² − 2(3)(4)cos 90° = 25. Thus a = 5.`,
-            "Cosine rule"
-          );
-        }
-        case 3: {
-          const angle = 30 + (k % 4) * 15;
-          const answer = Number(Math.sin(angle * Math.PI / 180).toFixed(3));
-          return makeQuestion(
-            `Find sin(${angle}°), to 3 decimal places. Make sure your calculator is in degree mode.`,
-            answer,
-            `sin(${angle}°) ≈ ${answer}.`,
-            "Trigonometric ratios"
-          );
-        }
-        default: {
-          const radius = 2 + (k % 6);
-          const theta = 2;
-          const answer = radius * theta;
-          return makeQuestion(
-            `A sector has radius ${radius} cm and angle 2 radians. Find its arc length.`,
-            answer,
-            `Use s = rθ = ${radius} × 2 = ${answer} cm.`,
-            "Arc length"
-          );
-        }
-      }
-    }
-
-    if (topicId === "D") {
-      switch (pattern % 5) {
-        case 0: {
-          const a = 2 + (k % 5);
-          const b = a + 2;
-          const c = b + 2;
-          const d = c + 2;
-          const answer = (a + b + c + d) / 4;
-          return makeQuestion(
-            `Find the mean of ${a}, ${b}, ${c} and ${d}.`,
-            answer,
-            `Mean = (${a} + ${b} + ${c} + ${d}) ÷ 4 = ${answer}.`,
-            "Mean"
-          );
-        }
-        case 1: {
-          const answer = 1 + (k % 8);
-          const x = answer;
-          return makeQuestion(
-            `A data set is 2, 4, ${x + 4}, 8, 10. What is its median?`,
-            8,
-            `The values are already in order. The middle (third) value is ${x + 4}.`,
-            "Median"
-          );
-        }
-        case 2: {
-          const p = 2 + (k % 7);
-          const total = 10;
-          const answer = (total - p) / total;
-          return makeQuestion(
-            `An event has probability ${p}/10. Find the probability that it does not happen.`,
-            Number(answer.toFixed(3)),
-            `P(not A) = 1 − P(A) = 1 − ${p}/10 = ${formatNumber(answer)}.`,
-            "Complementary probability"
-          );
-        }
-        case 3: {
-          const p = 0.2 + (k % 4) * 0.1;
-          const q = 0.5;
-          const answer = p * q;
-          return makeQuestion(
-            `Two independent events have probabilities ${p.toFixed(1)} and ${q}. Find the probability that both occur.`,
-            Number(answer.toFixed(3)),
-            `For independent events, multiply: ${p.toFixed(1)} × ${q} = ${answer.toFixed(3)}.`,
-            "Independent events"
-          );
-        }
-        default: {
-          const mean = 10 + (k % 10);
-          const sd = 2;
-          const x = mean + sd;
-          const answer = 0.5;
-          return makeQuestion(
-            `A normal distribution has mean ${mean} and standard deviation ${sd}. What is the z-score for x = ${x}?`,
-            answer,
-            `z = (x − μ)/σ = (${x} − ${mean})/${sd} = 0.5.`,
-            "Standardising"
-          );
-        }
-      }
-    }
-
-    if (topicId === "E") {
-      switch (pattern % 5) {
-        case 0: {
-          const power = 2 + (k % 5);
-          const x = 2;
-          const answer = power * Math.pow(x, power - 1);
-          return makeQuestion(
-            `Differentiate f(x) = x${toSuperscript(power)} and find f'(${x}).`,
-            answer,
-            `The power rule gives f'(x) = ${power}x${toSuperscript(power - 1)}. At x = ${x}, the answer is ${answer}.`,
-            "Differentiation"
-          );
-        }
-        case 1: {
-          const a = 2 + (k % 5);
-          const b = 1 + (k % 4);
-          const x = 2;
-          const answer = 2 * a * x + b;
-          return makeQuestion(
-            `Differentiate f(x) = ${a}x² + ${b}x and find f'(${x}).`,
-            answer,
-            `f'(x) = ${2 * a}x + ${b}. Substituting x = ${x} gives ${answer}.`,
-            "Differentiating polynomials"
-          );
-        }
-        case 2: {
-          const a = 1 + (k % 5);
-          const answer = -a;
-          return makeQuestion(
-            `For f(x) = −${a}x² + 4x, what is the second derivative f''(x)?`,
-            -2 * a,
-            `First derivative: f'(x) = −${2 * a}x + 4. Second derivative: f''(x) = −${2 * a}.`,
-            "Second derivatives"
-          );
-        }
-        case 3: {
-          const power = 2 + (k % 5);
-          const answer = 1;
-          return makeQuestion(
-            `Evaluate the indefinite integral ∫${power}x${toSuperscript(power - 1)} dx.`,
-            1,
-            `Increase the power by 1 and divide by the new power: ∫${power}x${toSuperscript(power - 1)} dx = x${toSuperscript(power)} + C. The coefficient is 1.`,
-            "Integration"
-          );
-        }
-        default: {
-          const a = 1 + (k % 5);
-          const b = 2 + (k % 4);
-          const answer = (b * b) - (a * a);
-          return makeQuestion(
-            `Find ∫ₐᵇ 2x dx where the lower limit is ${a} and the upper limit is ${b}.`,
-            answer,
-            `An antiderivative of 2x is x². Evaluate b² − a² = ${b}² − ${a}² = ${answer}.`,
-            "Definite integration"
-          );
-        }
-      }
-    }
-
-    return makeQuestion("What is 2 + 2?", 4, "2 + 2 = 4.", "Mathematics");
+  function combination(n, r) {
+    return factorial(n) / (factorial(r) * factorial(n - r));
   }
 
   function toSuperscript(number) {
@@ -1064,562 +900,1181 @@
       "8": "⁸",
       "9": "⁹"
     };
-    return String(number).split("").map(char => digits[char] || char).join("");
+
+    return String(number)
+      .split("")
+      .map(char => digits[char] || char)
+      .join("");
   }
 
-  function getNodeList() {
-    const result = [];
+  /*
+   * Question generator.
+   * Assessments cycle through all five lessons in a topic.
+   */
 
-    topics.forEach(topic => {
-      topic.lessons.forEach((lesson, index) => {
-        result.push({
-          id: `${topic.id}-${index}-lesson`,
-          topic: topic.id,
-          lessonIndex: index,
-          type: "lesson",
-          title: lesson.title,
-          subtitle: "Learn the key ideas"
-        });
+  function generateQuestion(topicId, lessonIndex, n) {
+    const k = n + 1;
+    const variant = k % 5;
 
-        result.push({
-          id: `${topic.id}-${index}-practice-1`,
-          topic: topic.id,
-          lessonIndex: index,
-          type: "practice",
-          round: 1,
-          title: "Practice round 1",
-          subtitle: "20 questions"
-        });
+    if (topicId === "A") {
+      if (lessonIndex === 0) {
+        const a = 2 + (k % 7);
+        const d = 2 + (k % 5);
+        const term = 4 + (k % 8);
+        const answer = a + (term - 1) * d;
 
-        result.push({
-          id: `${topic.id}-${index}-practice-2`,
-          topic: topic.id,
-          lessonIndex: index,
-          type: "practice",
-          round: 2,
-          title: "Practice round 2",
-          subtitle: "20 questions"
-        });
-      });
+        return makeQuestion(
+          `An arithmetic sequence starts at ${a} and has common difference ${d}. Find its ${term}th term.`,
+          answer,
+          `Use uₙ = a + (n − 1)d.
 
-      result.push({
-        id: `${topic.id}-assessment`,
-        topic: topic.id,
-        type: "assessment",
-        title: `${topic.name} assessment`,
-        subtitle: "30 questions"
-      });
-    });
+u${term} = ${a} + (${term} − 1) × ${d} = ${answer}.`,
+          "Arithmetic sequences"
+        );
+      }
 
-    return result;
+      if (lessonIndex === 1) {
+        const a = 2 + (k % 5);
+        const r = 2;
+        const term = 3 + (k % 4);
+        const answer = a * r ** (term - 1);
+
+        return makeQuestion(
+          `A geometric sequence begins with ${a} and has common ratio ${r}. Find its ${term}th term.`,
+          answer,
+          `Use uₙ = arⁿ⁻¹.
+
+u${term} = ${a} × ${r}⁽${term}⁻¹⁾ = ${answer}.`,
+          "Geometric sequences"
+        );
+      }
+
+      if (lessonIndex === 2) {
+        const power = 2 + (k % 6);
+        const base = variant % 2 ? 2 : 3;
+        const answer = power;
+
+        return makeQuestion(
+          `Solve ${base}ˣ = ${base ** power}. Find x.`,
+          answer,
+          `Since ${base}⁽${power}⁾ = ${base ** power}, x = ${power}.`,
+          "Exponents and logarithms"
+        );
+      }
+
+      if (lessonIndex === 3) {
+        const nValue = 5 + (k % 5);
+        const r = 2 + (k % 2);
+        const answer = combination(nValue, r);
+
+        return makeQuestion(
+          `How many ways can ${r} items be selected from ${nValue} different items if order does not matter?`,
+          answer,
+          `Use combinations:
+
+ⁿCᵣ = n!/[r!(n − r)!]
+
+${nValue}C${r} = ${answer}.`,
+          "Combinatorics"
+        );
+      }
+
+      const x = 2 + (k % 5);
+      const answer = x * x + 5 * x + 6;
+
+      return makeQuestion(
+        `Expand (x + 2)(x + 3), then evaluate the resulting expression at x = ${x}.`,
+        answer,
+        `(x + 2)(x + 3) = x² + 5x + 6.
+
+Substitute x = ${x}:
+
+${x * x} + ${5 * x} + 6 = ${answer}.`,
+        "Proof and algebraic manipulation"
+      );
+    }
+
+    if (topicId === "B") {
+      if (lessonIndex === 0) {
+        const a = 2 + (k % 6);
+        const b = 1 + (k % 7);
+        const x = 2 + (k % 5);
+        const answer = a * x + b;
+
+        return makeQuestion(
+          `If f(x) = ${a}x + ${b}, find f(${x}).`,
+          answer,
+          `Substitute x = ${x}:
+
+f(${x}) = ${a} × ${x} + ${b} = ${answer}.`,
+          "Representation of functions"
+        );
+      }
+
+      if (lessonIndex === 1) {
+        const r1 = 1 + (k % 5);
+        const r2 = r1 + 2;
+        const answer = r1 + r2;
+
+        return makeQuestion(
+          `A quadratic has roots ${r1} and ${r2}. What is the sum of its roots?`,
+          answer,
+          `Add the roots:
+
+${r1} + ${r2} = ${answer}.`,
+          "Polynomial functions"
+        );
+      }
+
+      if (lessonIndex === 2) {
+        const shift = 1 + (k % 6);
+
+        return makeQuestion(
+          `For f(x) = 1/(x − ${shift}) + 3, what is the x-coordinate of its vertical asymptote?`,
+          shift,
+          `The denominator is zero when:
+
+x − ${shift} = 0
+
+Therefore x = ${shift}.`,
+          "Functions with asymptotes"
+        );
+      }
+
+      if (lessonIndex === 3) {
+        const angle = 30 + (k % 4) * 15;
+        const answer = Number(
+          Math.sin(angle * Math.PI / 180).toFixed(3)
+        );
+
+        return makeQuestion(
+          `Find sin(${angle}°), to 3 decimal places.`,
+          answer,
+          `sin(${angle}°) ≈ ${answer}.`,
+          "Trigonometric functions",
+          0.0011
+        );
+      }
+
+      const shift = 1 + (k % 6);
+
+      return makeQuestion(
+        `The graph y = f(x) is translated ${shift} units to the right. What value of a is used in y = f(x − a)?`,
+        shift,
+        `A translation ${shift} units to the right is represented by:
+
+y = f(x − ${shift}).`,
+        "Transformations"
+      );
+    }
+
+    if (topicId === "C") {
+      if (lessonIndex === 0) {
+        const r = 2 + (k % 6);
+        const theta = 2;
+        const answer = r * theta;
+
+        return makeQuestion(
+          `A sector has radius ${r} cm and angle 2 radians. Find its arc length.`,
+          answer,
+          `Use s = rθ.
+
+s = ${r} × 2 = ${answer} cm.`,
+          "Circles, arcs and sectors"
+        );
+      }
+
+      if (lessonIndex === 1) {
+        const r = 2 + (k % 5);
+        const h = 3 + (k % 4);
+        const answer = 2 * Math.PI * r * (r + h);
+
+        return makeQuestion(
+          `Find the total surface area of a cylinder with radius ${r} cm and height ${h} cm, to 2 decimal places.`,
+          Number(answer.toFixed(2)),
+          `Total surface area = 2πr² + 2πrh.
+
+= 2π(${r})² + 2π(${r})(${h})
+
+≈ ${answer.toFixed(2)} cm².`,
+          "Surface area",
+          0.011
+        );
+      }
+
+      if (lessonIndex === 2) {
+        const r = 2 + (k % 5);
+        const h = 3 + (k % 4);
+        const answer = Math.PI * r * r * h;
+
+        return makeQuestion(
+          `Find the volume of a cylinder with radius ${r} cm and height ${h} cm, to 2 decimal places.`,
+          Number(answer.toFixed(2)),
+          `V = πr²h.
+
+V = π × ${r}² × ${h} ≈ ${answer.toFixed(2)} cm³.`,
+          "Volume",
+          0.011
+        );
+      }
+
+      if (lessonIndex === 3) {
+        const a = 3 + (k % 5);
+        const b = 4;
+        const answer = Math.sqrt(a * a + b * b);
+
+        return makeQuestion(
+          `A right-angled triangle has perpendicular sides ${a} and ${b}. Find the hypotenuse to 3 decimal places.`,
+          Number(answer.toFixed(3)),
+          `Use Pythagoras:
+
+c² = ${a}² + ${b}² = ${a * a + b * b}
+
+c = ${answer.toFixed(3)}.`,
+          "Right-angled trigonometry",
+          0.0011
+        );
+      }
+
+      const answer = 5;
+
+      return makeQuestion(
+        "Two sides of a triangle are 3 and 4, with included angle 90°. Find the third side.",
+        answer,
+        `Use the cosine rule:
+
+a² = 3² + 4² − 2(3)(4)cos 90°
+
+a² = 25
+
+a = 5.`,
+        "Sine rule and cosine rule"
+      );
+    }
+
+    if (topicId === "D") {
+      if (lessonIndex === 0) {
+        const a = 2 + (k % 5);
+        const values = [a, a + 2, a + 4, a + 6];
+        const answer = values.reduce((sum, value) => sum + value, 0) / 4;
+
+        return makeQuestion(
+          `Find the mean of ${values.join(", ")}.`,
+          answer,
+          `Mean = (${values.join(" + ")}) ÷ 4 = ${answer}.`,
+          "Univariate data"
+        );
+      }
+
+      if (lessonIndex === 1) {
+        const values = [2, 4, 6, 8, 10].map(
+          value => value + (k % 3)
+        );
+        const answer = values[4] - values[0];
+
+        return makeQuestion(
+          `Find the range of the data set ${values.join(", ")}.`,
+          answer,
+          `Range = maximum − minimum.
+
+${values[4]} − ${values[0]} = ${answer}.`,
+          "Measures of spread"
+        );
+      }
+
+      if (lessonIndex === 2) {
+        const p = 2 + (k % 7);
+        const answer = (10 - p) / 10;
+
+        return makeQuestion(
+          `An event has probability ${p}/10. Find the probability that it does not happen.`,
+          Number(answer.toFixed(3)),
+          `P(not A) = 1 − P(A).
+
+1 − ${p}/10 = ${formatNumber(answer)}.`,
+          "Probability",
+          0.0011
+        );
+      }
+
+      if (lessonIndex === 3) {
+        const nValue = 4 + (k % 5);
+        const p = 0.5;
+        const r = 2;
+        const answer = combination(nValue, r) * p ** r * (1 - p) ** (nValue - r);
+
+        return makeQuestion(
+          `For X ~ B(${nValue}, 0.5), find P(X = 2), to 3 decimal places.`,
+          Number(answer.toFixed(3)),
+          `Use the binomial formula:
+
+P(X = r) = ⁿCᵣ pʳ(1 − p)ⁿ⁻ʳ
+
+P(X = 2) ≈ ${answer.toFixed(3)}.`,
+          "Discrete probability distributions",
+          0.0011
+        );
+      }
+
+      const mean = 10 + (k % 10);
+      const sd = 2;
+      const x = mean + sd;
+
+      return makeQuestion(
+        `A normal distribution has mean ${mean} and standard deviation ${sd}. Find the z-score for x = ${x}.`,
+        1,
+        `z = (x − μ)/σ
+
+z = (${x} − ${mean})/${sd}
+
+z = 1.`,
+        "Normal distribution"
+      );
+    }
+
+    if (topicId === "E") {
+      if (lessonIndex === 0) {
+        const power = 2 + (k % 5);
+        const x = 2;
+        const answer = power * x ** (power - 1);
+
+        return makeQuestion(
+          `For f(x) = x${toSuperscript(power)}, find f'(${x}).`,
+          answer,
+          `The power rule gives:
+
+f'(x) = ${power}x${toSuperscript(power - 1)}
+
+At x = ${x}, the answer is ${answer}.`,
+          "Principles of differential calculus"
+        );
+      }
+
+      if (lessonIndex === 1) {
+        const a = 2 + (k % 5);
+        const b = 1 + (k % 4);
+        const x = 2;
+        const answer = 2 * a * x + b;
+
+        return makeQuestion(
+          `Differentiate f(x) = ${a}x² + ${b}x and find f'(${x}).`,
+          answer,
+          `f'(x) = ${2 * a}x + ${b}.
+
+Substituting x = ${x} gives ${answer}.`,
+          "Techniques of differentiation"
+        );
+      }
+
+      if (lessonIndex === 2) {
+        const a = 1 + (k % 5);
+
+        return makeQuestion(
+          `For f(x) = x² − ${2 * a}x + ${a * a}, what is the x-coordinate of its stationary point?`,
+          a,
+          `f'(x) = 2x − ${2 * a}.
+
+Set f'(x) = 0:
+
+2x = ${2 * a}
+
+x = ${a}.`,
+          "Stationary points and optimisation"
+        );
+      }
+
+      if (lessonIndex === 3) {
+        const power = 2 + (k % 5);
+
+        return makeQuestion(
+          `Evaluate ∫ ${power}x${toSuperscript(power - 1)} dx. What is the coefficient of x${toSuperscript(power)} in the answer?`,
+          1,
+          `Increase the power by 1 and divide by the new power.
+
+The antiderivative is:
+
+x${toSuperscript(power)} + C
+
+The coefficient is 1.`,
+          "Techniques of integration"
+        );
+      }
+
+      const lower = 1 + (k % 4);
+      const upper = lower + 2;
+      const answer = upper * upper - lower * lower;
+
+      return makeQuestion(
+        `Evaluate ∫ from ${lower} to ${upper} of 2x dx.`,
+        answer,
+        `An antiderivative of 2x is x².
+
+Evaluate:
+
+${upper}² − ${lower}² = ${answer}.`,
+        "Problem-solving using calculus"
+      );
+    }
+
+    return makeQuestion(
+      "What is 2 + 2?",
+      4,
+      "2 + 2 = 4.",
+      "Mathematics"
+    );
   }
 
-  const allNodes = getNodeList();
+  function nodeId(topicId, lessonIndex, type, round) {
+    if (type === "assessment") {
+      return `${topicId}-assessment`;
+    }
 
-  function isComplete(id) {
-    return progress.completed.includes(id);
-  }
+    if (type === "lesson") {
+      return `${topicId}-${lessonIndex}-lesson`;
+    }
 
-  function isUnlocked(index) {
-    if (index === 0) return true;
-    return isComplete(allNodes[index - 1].id);
-  }
-
-  function completionPercentage() {
-    return Math.round((progress.completed.length / allNodes.length) * 100);
-  }
-
-  function topicCompletion(topicId) {
-    const nodes = allNodes.filter(node => node.topic === topicId);
-    const done = nodes.filter(node => isComplete(node.id)).length;
-    return Math.round((done / nodes.length) * 100);
+    return `${topicId}-${lessonIndex}-practice-${round}`;
   }
 
   function getTopic(topicId) {
     return topics.find(topic => topic.id === topicId);
   }
 
-  function getNodeIndex(nodeId) {
-    return allNodes.findIndex(node => node.id === nodeId);
+  function buildNodes() {
+    const result = [];
+
+    topics.forEach(topic => {
+      topic.lessons.forEach((lesson, index) => {
+        result.push({
+          id: nodeId(topic.id, index, "lesson"),
+          topic: topic.id,
+          lessonIndex: index,
+          type: "lesson",
+          title: lesson.title
+        });
+
+        result.push({
+          id: nodeId(topic.id, index, "practice", 1),
+          topic: topic.id,
+          lessonIndex: index,
+          type: "practice",
+          round: 1,
+          title: "Practice round 1"
+        });
+
+        result.push({
+          id: nodeId(topic.id, index, "practice", 2),
+          topic: topic.id,
+          lessonIndex: index,
+          type: "practice",
+          round: 2,
+          title: "Practice round 2"
+        });
+      });
+
+      result.push({
+        id: nodeId(topic.id, 0, "assessment"),
+        topic: topic.id,
+        type: "assessment",
+        title: `${topic.name} assessment`
+      });
+    });
+
+    return result;
   }
 
-  function markComplete(nodeId) {
-    if (!isComplete(nodeId)) {
-      progress.completed.push(nodeId);
+  const allNodes = buildNodes();
+
+  function isComplete(id) {
+    return progress.completed.includes(id);
+  }
+
+  function getNodeIndex(id) {
+    return allNodes.findIndex(node => node.id === id);
+  }
+
+  function isUnlocked(index) {
+    return index === 0 ||
+      (index > 0 && isComplete(allNodes[index - 1].id));
+  }
+
+  function markComplete(id) {
+    if (!isComplete(id)) {
+      progress.completed.push(id);
       saveProgress();
     }
   }
 
-  function addMistake(question, selectedAnswer) {
-    const record = {
-      id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
-      prompt: question.prompt,
-      answer: question.answer,
-      explanation: question.explanation,
-      selectedAnswer: selectedAnswer,
-      unit: question.unit,
-      topic: activeNode?.topic || "A",
-      date: new Date().toISOString()
-    };
-
-    progress.mistakes.unshift(record);
-
-    // Keep the most recent 300 mistakes.
-    progress.mistakes = progress.mistakes.slice(0, 300);
-    saveProgress();
+  function topicNodes(topicId) {
+    return allNodes.filter(node => node.topic === topicId);
   }
+
+  function topicCompletion(topicId) {
+    const nodes = topicNodes(topicId);
+
+    return Math.round(
+      nodes.filter(node => isComplete(node.id)).length /
+      nodes.length * 100
+    );
+  }
+
+  function completionPercentage() {
+    return Math.round(
+      progress.completed.length / allNodes.length * 100
+    );
+  }
+
+  /*
+   * Styles
+   */
 
   function injectStyles() {
     if (document.getElementById("ib-maths-aa-styles")) return;
 
     const style = document.createElement("style");
     style.id = "ib-maths-aa-styles";
+
     style.textContent = `
       #ib-maths-aa-mount {
-        color: #383447;
-        font-family: Nunito, sans-serif;
+        color:#383447;
+        font-family:Nunito,Arial,sans-serif;
       }
 
       #ib-maths-aa-mount * {
-        box-sizing: border-box;
+        box-sizing:border-box;
       }
 
       #ib-maths-aa-mount h1,
       #ib-maths-aa-mount h2,
-      #ib-maths-aa-mount h3,
-      #ib-maths-aa-mount .math-path-title {
-        font-family: "Patrick Hand", cursive;
-        font-weight: 400;
+      #ib-maths-aa-mount h3 {
+        font-family:"Patrick Hand",Nunito,cursive;
+        font-weight:400;
       }
 
       #ib-maths-aa-mount .math-wrap {
-        max-width: 900px;
-        margin: 0 auto;
+        max-width:1100px;
+        margin:0 auto;
+        padding:4px 0 24px;
       }
 
       #ib-maths-aa-mount .math-topbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin: 12px 0 20px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        flex-wrap:wrap;
+        margin:12px 0 20px;
       }
 
+      #ib-maths-aa-mount .math-panel,
       #ib-maths-aa-mount .math-progress-card,
-      #ib-maths-aa-mount .math-panel {
-        background: #fff;
-        border: 1px solid #eee7ed;
-        border-radius: 18px;
-        padding: 18px;
-        margin-bottom: 16px;
+      #ib-maths-aa-mount .math-topic-card {
+        background:#fff;
+        border:1px solid #eee4ed;
+        border-radius:20px;
+        padding:22px;
+        box-shadow:0 8px 24px rgba(58,45,65,.035);
       }
 
-      #ib-maths-aa-mount .math-progress-track {
-        height: 10px;
-        border-radius: 20px;
-        background: #f0eaf0;
-        overflow: hidden;
-        margin-top: 10px;
-      }
-
-      #ib-maths-aa-mount .math-progress-fill {
-        height: 100%;
-        background: #bd83a5;
-        border-radius: inherit;
-        transition: width .25s ease;
+      #ib-maths-aa-mount .math-progress-card {
+        margin-bottom:22px;
       }
 
       #ib-maths-aa-mount .math-muted {
-        color: #777286;
-        font-size: .94rem;
+        color:#817b91;
+        font-size:.96rem;
+        line-height:1.55;
+      }
+
+      #ib-maths-aa-mount .math-eyebrow {
+        color:#a47798;
+        font-size:.76rem;
+        letter-spacing:.13em;
+        font-weight:900;
+        text-transform:uppercase;
       }
 
       #ib-maths-aa-mount .math-path-title {
-        font-size: 2rem;
-        margin: 8px 0 2px;
+        font-size:2rem;
+        line-height:1.1;
+        margin:7px 0 8px;
       }
 
-      #ib-maths-aa-mount .math-topic {
-        margin: 26px 0 34px;
+      #ib-maths-aa-mount .math-main-title {
+        font-size:2.25rem;
+        margin:6px 0;
       }
 
-      #ib-maths-aa-mount .math-topic-heading {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 12px;
+      #ib-maths-aa-mount .math-progress-track {
+        height:9px;
+        border-radius:20px;
+        background:#f1ebf1;
+        overflow:hidden;
+        margin-top:11px;
       }
 
-      #ib-maths-aa-mount .math-topic-letter {
-        width: 42px;
-        height: 42px;
-        flex: 0 0 42px;
-        border-radius: 14px;
-        display: grid;
-        place-items: center;
-        font-weight: 900;
-        font-size: 1.15rem;
+      #ib-maths-aa-mount .math-progress-fill {
+        height:100%;
+        background:#bd83a5;
+        border-radius:inherit;
+        transition:width .2s ease;
       }
 
-      #ib-maths-aa-mount .math-topic-heading h3 {
-        font-size: 1.55rem;
-        margin: 0;
+      #ib-maths-aa-mount .math-topic-grid {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:14px;
       }
 
-      #ib-maths-aa-mount .math-topic-heading p {
-        margin: 2px 0 0;
-        color: #777286;
-        font-size: .88rem;
+      #ib-maths-aa-mount .math-topic-card {
+        min-height:235px;
+        display:flex;
+        flex-direction:column;
+        gap:12px;
       }
 
-      #ib-maths-aa-mount .math-path {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 8px 0;
+      #ib-maths-aa-mount .math-topic-card h3 {
+        font-family:Nunito,Arial,sans-serif;
+        font-size:1.12rem;
+        font-weight:900;
+        margin:0;
       }
 
-      #ib-maths-aa-mount .math-node-wrap {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        position: relative;
-        min-height: 82px;
+      #ib-maths-aa-mount .math-topic-pill {
+        display:inline-flex;
+        align-items:center;
+        border-radius:30px;
+        padding:5px 11px;
+        background:#f7edf4;
+        color:#a47798;
+        font-size:.78rem;
+        width:max-content;
       }
 
-      #ib-maths-aa-mount .math-node-wrap:nth-child(4n + 1) {
-        transform: translateX(-58px);
-      }
-
-      #ib-maths-aa-mount .math-node-wrap:nth-child(4n + 3) {
-        transform: translateX(58px);
-      }
-
-      #ib-maths-aa-mount .math-node {
-        border: 0;
-        width: 66px;
-        height: 66px;
-        border-radius: 50%;
-        background: #876b91;
-        color: #fff;
-        cursor: pointer;
-        font-size: 1.35rem;
-        font-weight: 900;
-        box-shadow: 0 5px 0 rgba(56,52,71,.13);
-        transition: transform .15s ease, filter .15s ease;
-      }
-
-      #ib-maths-aa-mount .math-node:hover:not(:disabled) {
-        transform: translateY(-3px);
-        filter: brightness(1.05);
-      }
-
-      #ib-maths-aa-mount .math-node.lesson {
-        background: #bd83a5;
-      }
-
-      #ib-maths-aa-mount .math-node.practice {
-        background: #876b91;
-      }
-
-      #ib-maths-aa-mount .math-node.assessment {
-        background: #d3a94d;
-      }
-
-      #ib-maths-aa-mount .math-node.completed {
-        background: #7d9e89;
-      }
-
-      #ib-maths-aa-mount .math-node:disabled {
-        background: #d8d2dc;
-        color: #8c8493;
-        cursor: not-allowed;
-        box-shadow: 0 4px 0 rgba(56,52,71,.07);
-      }
-
-      #ib-maths-aa-mount .math-node-label {
-        position: absolute;
-        top: 20px;
-        width: 155px;
-        font-size: .82rem;
-        line-height: 1.2;
-        color: #777286;
-      }
-
-      #ib-maths-aa-mount .math-node-wrap:nth-child(odd) .math-node-label {
-        left: calc(50% + 45px);
-        text-align: left;
-      }
-
-      #ib-maths-aa-mount .math-node-wrap:nth-child(even) .math-node-label {
-        right: calc(50% + 45px);
-        text-align: right;
+      #ib-maths-aa-mount .math-topic-actions {
+        display:flex;
+        gap:8px;
+        flex-wrap:wrap;
+        margin-top:auto;
       }
 
       #ib-maths-aa-mount .math-button {
-        border: 0;
-        border-radius: 12px;
-        padding: 11px 17px;
-        background: #876b91;
-        color: white;
-        font: inherit;
-        font-weight: 800;
-        cursor: pointer;
+        border:1px solid #876b91;
+        border-radius:30px;
+        padding:11px 17px;
+        background:#876b91;
+        color:#fff;
+        font:inherit;
+        font-weight:800;
+        cursor:pointer;
       }
 
       #ib-maths-aa-mount .math-button.secondary {
-        background: #f1eaf2;
-        color: #55455f;
+        background:#fff;
+        color:#494456;
+        border-color:#e8dce8;
       }
 
       #ib-maths-aa-mount .math-button:disabled {
-        opacity: .5;
-        cursor: not-allowed;
+        opacity:.45;
+        cursor:not-allowed;
       }
 
-      #ib-maths-aa-mount .math-actions {
-        display: flex;
-        gap: 9px;
-        flex-wrap: wrap;
-        margin-top: 18px;
+      #ib-maths-aa-mount .math-topic-heading {
+        display:flex;
+        align-items:flex-start;
+        gap:14px;
+        margin:8px 0 22px;
+      }
+
+      #ib-maths-aa-mount .math-topic-letter {
+        width:46px;
+        height:46px;
+        flex:0 0 46px;
+        border-radius:15px;
+        display:grid;
+        place-items:center;
+        font-weight:900;
+        font-size:1.15rem;
+      }
+
+      #ib-maths-aa-mount .math-topic-heading h2 {
+        font-family:Nunito,Arial,sans-serif;
+        font-size:1.45rem;
+        font-weight:900;
+        margin:2px 0 5px;
+      }
+
+      #ib-maths-aa-mount .math-step-list {
+        display:flex;
+        flex-direction:column;
+        gap:0;
+      }
+
+      #ib-maths-aa-mount .math-step {
+        display:grid;
+        grid-template-columns:minmax(0,1fr) auto;
+        gap:16px;
+        align-items:center;
+        padding:17px 0;
+        border-top:1px solid #eee7ed;
+      }
+
+      #ib-maths-aa-mount .math-step:last-child {
+        border-bottom:1px solid #eee7ed;
+      }
+
+      #ib-maths-aa-mount .math-step h3 {
+        font-family:Nunito,Arial,sans-serif;
+        font-size:1.08rem;
+        font-weight:900;
+        margin:0 0 5px;
+      }
+
+      #ib-maths-aa-mount .math-step p {
+        margin:0;
+        color:#817b91;
+        line-height:1.5;
+      }
+
+      #ib-maths-aa-mount .math-step-actions {
+        display:flex;
+        gap:8px;
+        flex-wrap:wrap;
+        justify-content:flex-end;
+      }
+
+      #ib-maths-aa-mount .math-step-actions .math-button {
+        min-width:118px;
+      }
+
+      #ib-maths-aa-mount .math-step.locked {
+        opacity:.55;
+      }
+
+      #ib-maths-aa-mount .math-assessment-box {
+        border:1px solid #e6d9e8;
+        background:#fbf7fb;
+        border-radius:17px;
+        padding:18px;
+        margin-top:22px;
+      }
+
+      #ib-maths-aa-mount .math-assessment-box h3 {
+        font-family:Nunito,Arial,sans-serif;
+        font-weight:900;
+        margin:6px 0;
       }
 
       #ib-maths-aa-mount .math-explanation {
-        white-space: pre-line;
-        line-height: 1.8;
-        color: #494456;
-        font-size: 1rem;
+        white-space:pre-line;
+        line-height:1.85;
+        color:#494456;
+        font-size:1rem;
       }
 
       #ib-maths-aa-mount .math-question {
-        font-size: 1.12rem;
-        line-height: 1.6;
-        font-weight: 800;
-        margin: 18px 0;
+        font-size:1.12rem;
+        line-height:1.65;
+        font-weight:800;
+        margin:20px 0;
       }
 
       #ib-maths-aa-mount .math-choice {
-        display: block;
-        width: 100%;
-        text-align: left;
-        padding: 13px 15px;
-        margin: 9px 0;
-        border: 1px solid #eee7ed;
-        background: #fff;
-        border-radius: 12px;
-        color: #383447;
-        font: inherit;
-        cursor: pointer;
+        display:block;
+        width:100%;
+        text-align:left;
+        padding:14px 16px;
+        margin:9px 0;
+        border:1px solid #eee7ed;
+        background:#fff;
+        border-radius:13px;
+        color:#383447;
+        font:inherit;
+        cursor:pointer;
       }
 
       #ib-maths-aa-mount .math-choice:hover:not(:disabled) {
-        border-color: #bd83a5;
-        background: #fcf7fa;
+        border-color:#bd83a5;
+        background:#fcf7fa;
       }
 
       #ib-maths-aa-mount .math-choice.correct {
-        border-color: #7d9e89;
-        background: #edf5ef;
+        border-color:#7d9e89;
+        background:#edf5ef;
       }
 
       #ib-maths-aa-mount .math-choice.incorrect {
-        border-color: #d49a9a;
-        background: #fbefef;
+        border-color:#d49a9a;
+        background:#fbefef;
       }
 
       #ib-maths-aa-mount .math-feedback {
-        border-radius: 12px;
-        padding: 14px;
-        margin-top: 15px;
-        line-height: 1.6;
-        background: #f5f0f6;
+        border-radius:13px;
+        padding:15px;
+        margin-top:15px;
+        line-height:1.65;
+        background:#f5f0f6;
       }
 
       #ib-maths-aa-mount .math-feedback.good {
-        background: #edf5ef;
+        background:#edf5ef;
       }
 
       #ib-maths-aa-mount .math-feedback.bad {
-        background: #fbefef;
+        background:#fbefef;
       }
 
       #ib-maths-aa-mount .math-question-count {
-        color: #777286;
-        font-weight: 800;
-        font-size: .9rem;
+        color:#817b91;
+        font-weight:800;
+        font-size:.9rem;
+      }
+
+      #ib-maths-aa-mount .math-actions {
+        display:flex;
+        gap:9px;
+        flex-wrap:wrap;
+        margin-top:18px;
       }
 
       #ib-maths-aa-mount .math-stat-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-        margin: 14px 0;
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:10px;
+        margin:16px 0;
       }
 
       #ib-maths-aa-mount .math-stat {
-        background: #f8f4f8;
-        border-radius: 13px;
-        padding: 12px;
-        text-align: center;
+        background:#f8f4f8;
+        border-radius:13px;
+        padding:14px;
+        text-align:center;
       }
 
       #ib-maths-aa-mount .math-stat strong {
-        display: block;
-        font-size: 1.4rem;
-      }
-
-      #ib-maths-aa-mount .math-mistake {
-        border-bottom: 1px solid #eee7ed;
-        padding: 14px 0;
-      }
-
-      #ib-maths-aa-mount .math-mistake:last-child {
-        border-bottom: 0;
+        display:block;
+        font-size:1.45rem;
       }
 
       #ib-maths-aa-mount .math-small {
-        font-size: .85rem;
-        color: #777286;
+        font-size:.85rem;
+        color:#817b91;
       }
 
-      @media (max-width: 540px) {
-        #ib-maths-aa-mount .math-node-wrap:nth-child(4n + 1) {
-          transform: translateX(-35px);
+      #ib-maths-aa-mount .math-mistake {
+        border-bottom:1px solid #eee7ed;
+        padding:14px 0;
+      }
+
+      @media(max-width:850px) {
+        #ib-maths-aa-mount .math-topic-grid {
+          grid-template-columns:repeat(2,minmax(0,1fr));
+        }
+      }
+
+      @media(max-width:560px) {
+        #ib-maths-aa-mount .math-topic-grid {
+          grid-template-columns:1fr;
         }
 
-        #ib-maths-aa-mount .math-node-wrap:nth-child(4n + 3) {
-          transform: translateX(35px);
+        #ib-maths-aa-mount .math-panel,
+        #ib-maths-aa-mount .math-progress-card,
+        #ib-maths-aa-mount .math-topic-card {
+          padding:17px;
         }
 
-        #ib-maths-aa-mount .math-node-label {
-          width: 115px;
-          font-size: .75rem;
+        #ib-maths-aa-mount .math-step {
+          grid-template-columns:1fr;
+          gap:10px;
         }
 
-        #ib-maths-aa-mount .math-node-wrap:nth-child(odd) .math-node-label {
-          left: calc(50% + 39px);
-        }
-
-        #ib-maths-aa-mount .math-node-wrap:nth-child(even) .math-node-label {
-          right: calc(50% + 39px);
+        #ib-maths-aa-mount .math-step-actions {
+          justify-content:flex-start;
         }
 
         #ib-maths-aa-mount .math-stat-grid {
-          grid-template-columns: 1fr;
+          grid-template-columns:1fr;
         }
       }
     `;
+
     document.head.appendChild(style);
   }
+
+  /*
+   * Main pathway screen
+   */
 
   function renderPath() {
     currentView = "path";
     activeNode = null;
     quiz = null;
-    mistakeReview = false;
+    currentTopicId = null;
 
     const percent = completionPercentage();
 
-    let html = `
+    const cards = topics.map(topic => {
+      const done = topicCompletion(topic.id);
+      const nodes = topicNodes(topic.id);
+      const completed = nodes.filter(node => isComplete(node.id)).length;
+
+      return `
+        <article class="math-topic-card">
+          <span class="math-topic-pill">Topic ${topic.id}</span>
+          <h3>${escapeHTML(topic.name)}</h3>
+          <p class="math-muted">${escapeHTML(topic.subtitle)}</p>
+          <div class="math-muted">${completed}/${nodes.length} steps completed</div>
+
+          <div class="math-progress-track">
+            <div class="math-progress-fill" style="width:${done}%"></div>
+          </div>
+
+          <div class="math-topic-actions">
+            <button class="math-button"
+              data-action="open-topic"
+              data-topic="${topic.id}">
+              Open topic
+            </button>
+
+            <button class="math-button secondary"
+              data-action="topic-check"
+              data-topic="${topic.id}">
+              Topic check
+            </button>
+          </div>
+        </article>`;
+    }).join("");
+
+    mountElement.innerHTML = `
       <div class="math-wrap">
+
         <div class="math-topbar">
           <div>
-            <div class="math-muted">IB Diploma Path · Mathematics AA · SL</div>
-            <h2 class="math-path-title">Your learning pathway</h2>
-            <div class="math-muted">Work through each circle to build your skills.</div>
+            <div class="math-eyebrow">
+              IB Mathematics · Analysis and Approaches · SL
+            </div>
+
+            <h1 class="math-main-title">2029 Learning Pathway</h1>
+
+            <div class="math-muted">
+              Build understanding topic by topic, practise, and track your progress on this device.
+            </div>
           </div>
+
+          <span class="math-topic-pill">Standard Level</span>
+        </div>
+
+        <div class="math-progress-card">
+          <strong>Overall pathway progress</strong>
+
+          <span style="float:right;font-weight:900">
+            ${percent}%
+          </span>
+
+          <div class="math-progress-track">
+            <div class="math-progress-fill" style="width:${percent}%"></div>
+          </div>
+
+          <div class="math-muted" style="margin-top:9px">
+            ${progress.completed.length} of ${TOTAL_STEPS} learning steps completed
+          </div>
+
+          <div class="math-actions">
+            <button class="math-button secondary" data-action="mistakes">
+              Review mistakes (${progress.mistakes.length})
+            </button>
+
+            <button class="math-button secondary" data-action="reset-confirm">
+              Reset SL progress
+            </button>
+          </div>
+        </div>
+
+        <div class="math-topic-grid">
+          ${cards}
+        </div>
+
+        <p class="math-muted" style="text-align:center;margin:24px 0 0">
+          IB Mathematics AA SL · Your progress is saved on this device.
+        </p>
+
+      </div>`;
+  }
+
+  /*
+   * Topic screen
+   */
+
+  function renderTopic(topicId) {
+    currentView = "topic";
+    activeNode = null;
+    quiz = null;
+    currentTopicId = topicId;
+
+    const topic = getTopic(topicId);
+
+    if (!topic) {
+      return renderPath();
+    }
+
+    const done = topicCompletion(topicId);
+    let lessonRows = "";
+
+    topic.lessons.forEach((lesson, index) => {
+      const lessonId = nodeId(topicId, index, "lesson");
+      const p1Id = nodeId(topicId, index, "practice", 1);
+      const p2Id = nodeId(topicId, index, "practice", 2);
+
+      const lessonUnlocked = isUnlocked(getNodeIndex(lessonId));
+      const p1Unlocked = isUnlocked(getNodeIndex(p1Id));
+      const p2Unlocked = isUnlocked(getNodeIndex(p2Id));
+
+      lessonRows += `
+        <section class="math-panel" style="margin-bottom:14px">
+
+          <div class="math-step">
+            <div>
+              <h3>${index + 1}. ${escapeHTML(lesson.title)}</h3>
+              <p>
+                ${isComplete(lessonId)
+                  ? "Explanation completed"
+                  : "Study the explanation and key ideas"}
+              </p>
+            </div>
+
+            <div class="math-step-actions">
+              <button class="math-button"
+                data-action="open-node"
+                data-node="${lessonId}"
+                ${lessonUnlocked ? "" : "disabled"}>
+                ${isComplete(lessonId) ? "Review lesson" : "Study lesson"}
+              </button>
+            </div>
+          </div>
+
+          <div class="math-step ${p1Unlocked ? "" : "locked"}">
+            <div>
+              <h3>Practice round 1</h3>
+              <p>
+                ${isComplete(p1Id)
+                  ? "Completed"
+                  : "20 questions · Instant feedback and explanations"}
+              </p>
+            </div>
+
+            <div class="math-step-actions">
+              <button class="math-button secondary"
+                data-action="open-node"
+                data-node="${p1Id}"
+                ${p1Unlocked ? "" : "disabled"}>
+                ${isComplete(p1Id) ? "Practise again" : "Start practice"}
+              </button>
+            </div>
+          </div>
+
+          <div class="math-step ${p2Unlocked ? "" : "locked"}">
+            <div>
+              <h3>Practice round 2</h3>
+              <p>
+                ${isComplete(p2Id)
+                  ? "Completed"
+                  : "20 questions · A second round to strengthen understanding"}
+              </p>
+            </div>
+
+            <div class="math-step-actions">
+              <button class="math-button secondary"
+                data-action="open-node"
+                data-node="${p2Id}"
+                ${p2Unlocked ? "" : "disabled"}>
+                ${isComplete(p2Id) ? "Practise again" : "Start practice"}
+              </button>
+            </div>
+          </div>
+
+        </section>`;
+    });
+
+    const assessmentId = nodeId(topicId, 0, "assessment");
+    const assessmentUnlocked = isUnlocked(getNodeIndex(assessmentId));
+    const assessmentDone = isComplete(assessmentId);
+
+    mountElement.innerHTML = `
+      <div class="math-wrap">
+
+        <div class="math-topbar">
+          <button class="math-button secondary" data-action="back">
+            ← All topics
+          </button>
+
           <button class="math-button secondary" data-action="mistakes">
             Review mistakes (${progress.mistakes.length})
           </button>
         </div>
 
-        <div class="math-progress-card">
-          <strong>Overall pathway progress</strong>
-          <span style="float:right;font-weight:900">${percent}%</span>
-          <div class="math-progress-track">
-            <div class="math-progress-fill" style="width:${percent}%"></div>
-          </div>
-          <div class="math-muted" style="margin-top:8px">
-            ${progress.completed.length} of ${allNodes.length} steps completed
-          </div>
-        </div>
-    `;
-
-    topics.forEach(topic => {
-      const topicPercent = topicCompletion(topic.id);
-      const topicNodes = allNodes.filter(node => node.topic === topic.id);
-
-      html += `
-        <section class="math-topic">
+        <div class="math-panel">
           <div class="math-topic-heading">
             <div class="math-topic-letter" style="background:${topic.color}">
               ${topic.id}
             </div>
+
             <div style="flex:1">
-              <h3>${escapeHTML(topic.name)}</h3>
-              <p>${escapeHTML(topic.subtitle)}</p>
+              <span class="math-topic-pill">Topic ${topic.id}</span>
+              <h2>${escapeHTML(topic.name)}</h2>
+              <p class="math-muted">${escapeHTML(topic.subtitle)}</p>
             </div>
-            <strong>${topicPercent}%</strong>
+
+            <strong>${done}%</strong>
           </div>
 
           <div class="math-progress-track">
-            <div class="math-progress-fill" style="width:${topicPercent}%"></div>
+            <div class="math-progress-fill" style="width:${done}%"></div>
           </div>
 
-          <div class="math-path">
-      `;
+          <p class="math-muted" style="margin-top:8px">
+            ${topicNodes(topicId).filter(node => isComplete(node.id)).length}/${topicNodes(topicId).length} steps completed
+          </p>
+        </div>
 
-      topicNodes.forEach(node => {
-        const index = getNodeIndex(node.id);
-        const complete = isComplete(node.id);
-        const unlocked = isUnlocked(index);
-        const symbol = complete ? "✓" :
-          node.type === "lesson" ? "📖" :
-          node.type === "assessment" ? "★" : "✎";
+        <div class="math-step-list">
+          ${lessonRows}
+        </div>
 
-        html += `
-          <div class="math-node-wrap">
-            <button
-              class="math-node ${node.type} ${complete ? "completed" : ""}"
+        <section class="math-assessment-box">
+          <span class="math-topic-pill">End of topic</span>
+
+          <h3>Final ${escapeHTML(topic.name)} assessment</h3>
+
+          <p class="math-muted">
+            30 questions sampled across all five lessons in this topic.
+            Complete all lessons and practice rounds to unlock the assessment.
+          </p>
+
+          <div class="math-actions">
+            <button class="math-button"
               data-action="open-node"
-              data-node="${node.id}"
-              ${unlocked ? "" : "disabled"}
-              aria-label="${escapeHTML(node.title)}"
-              title="${escapeHTML(node.title)}"
-            >${symbol}</button>
-            <div class="math-node-label">
-              <strong>${escapeHTML(node.title)}</strong><br>
-              <span>${complete ? "Completed" : unlocked ? node.subtitle : "Locked"}</span>
-            </div>
-          </div>
-        `;
-      });
+              data-node="${assessmentId}"
+              ${assessmentUnlocked ? "" : "disabled"}>
+              ${assessmentDone ? "Review assessment" : "Start topic assessment"}
+            </button>
 
-      html += `
+            <span class="math-small">
+              ${assessmentDone
+                ? "Assessment completed"
+                : assessmentUnlocked
+                  ? "Ready when you are"
+                  : "Complete the previous steps to unlock"}
+            </span>
           </div>
         </section>
-      `;
-    });
 
-    html += `
-        <div class="math-panel">
-          <h3>Keep going!</h3>
-          <p class="math-muted">
-            Your completed steps and mistakes are saved in this browser.
-            You can return to your pathway whenever you like.
-          </p>
-          <div class="math-actions">
-            <button class="math-button secondary" data-action="reset-confirm">
-              Reset pathway progress
-            </button>
-          </div>
-        </div>
-      </div>
-    `;
-
-    mountElement.innerHTML = html;
+      </div>`;
   }
+
+  /*
+   * Lesson screen
+   */
 
   function renderLesson(node) {
     currentView = "lesson";
@@ -1631,21 +2086,33 @@
 
     mountElement.innerHTML = `
       <div class="math-wrap">
+
         <div class="math-topbar">
-          <button class="math-button secondary" data-action="back">← Pathway</button>
-          <span class="math-muted">Topic ${topic.id} · Lesson ${node.lessonIndex + 1} of 5</span>
+          <button class="math-button secondary" data-action="topic-back">
+            ← ${escapeHTML(topic.name)}
+          </button>
+
+          <span class="math-muted">
+            Topic ${topic.id} · Lesson ${node.lessonIndex + 1} of ${topic.lessons.length}
+          </span>
         </div>
 
         <div class="math-panel">
-          <div class="math-muted">${escapeHTML(topic.name)}</div>
-          <h2 class="math-path-title">${escapeHTML(lesson.title)}</h2>
-          <div class="math-explanation">${escapeHTML(lesson.explanation)}</div>
+          <span class="math-topic-pill">Lesson explanation</span>
+
+          <h2 class="math-path-title">
+            ${escapeHTML(lesson.title)}
+          </h2>
+
+          <div class="math-explanation">
+            ${escapeHTML(lesson.explanation)}
+          </div>
 
           <div class="math-feedback">
             <strong>Learning tip</strong>
+
             <p style="margin:5px 0 0">
-              Write down the key formula and try a worked example yourself
-              before moving on to the practice questions.
+              Write down the key formulas and try a worked example yourself before moving on to the practice questions.
             </p>
           </div>
 
@@ -1655,19 +2122,43 @@
             </button>
           </div>
         </div>
-      </div>
-    `;
+
+      </div>`;
   }
 
-  function startQuiz(node, count, isAssessment = false, questionsOverride = null) {
+  /*
+   * Quiz engine
+   */
+
+  function startQuiz(
+    node,
+    count,
+    isAssessment = false,
+    questionsOverride = null,
+    isMistakeReview = false
+  ) {
     currentView = "quiz";
     activeNode = node;
-    mistakeReview = false;
 
-    const patternStart = node.lessonIndex || 0;
-    const questions = questionsOverride || Array.from({ length: count }, (_, index) =>
-      generateQuestion(node.topic, patternStart + index, index + (node.round || 1) * 11)
-    );
+    const topic = getTopic(node.topic);
+
+    const questions = questionsOverride ||
+      Array.from({ length: count }, (_, index) => {
+        const lessonIndex = isAssessment
+          ? index % topic.lessons.length
+          : (node.lessonIndex || 0);
+
+        const questionNumber =
+          index +
+          (node.round || 1) * 11 +
+          (isAssessment ? 23 : 0);
+
+        return generateQuestion(
+          node.topic,
+          lessonIndex,
+          questionNumber
+        );
+      });
 
     quiz = {
       node,
@@ -1675,9 +2166,9 @@
       index: 0,
       correct: 0,
       answered: false,
-      selected: null,
       isAssessment,
-      isMistakeReview: false
+      isMistakeReview,
+      selected: null
     };
 
     renderQuestion();
@@ -1687,8 +2178,7 @@
     if (!quiz) return;
 
     if (quiz.index >= quiz.questions.length) {
-      finishQuiz();
-      return;
+      return finishQuiz();
     }
 
     const question = quiz.questions[quiz.index];
@@ -1696,15 +2186,22 @@
 
     mountElement.innerHTML = `
       <div class="math-wrap">
+
         <div class="math-topbar">
-          <button class="math-button secondary" data-action="back">← Pathway</button>
-          <span class="math-muted">${escapeHTML(topic.name)}</span>
+          <button class="math-button secondary" data-action="topic-back">
+            ← ${escapeHTML(topic.name)}
+          </button>
+
+          <span class="math-question-count">
+            Question ${quiz.index + 1} of ${quiz.questions.length}
+          </span>
         </div>
 
         <div class="math-panel">
-          <div class="math-question-count">
-            Question ${quiz.index + 1} of ${quiz.questions.length}
-          </div>
+
+          <span class="math-topic-pill">
+            ${escapeHTML(question.unit)}
+          </span>
 
           <div class="math-progress-track">
             <div class="math-progress-fill"
@@ -1712,11 +2209,9 @@
             </div>
           </div>
 
-          <h2 class="math-path-title">
-            ${quiz.isAssessment ? "Topic assessment" : quiz.isMistakeReview ? "Mistake review" : "Practice"}
-          </h2>
-
-          <div class="math-question">${escapeHTML(question.prompt)}</div>
+          <div class="math-question">
+            ${escapeHTML(question.prompt)}
+          </div>
 
           <div id="math-choices">
             ${question.choices.map((choice, index) => `
@@ -1730,9 +2225,24 @@
           </div>
 
           <div id="math-feedback-area"></div>
+
         </div>
-      </div>
-    `;
+      </div>`;
+  }
+
+  function addMistake(question, selectedAnswer) {
+    progress.mistakes.unshift({
+      id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+      prompt: question.prompt,
+      answer: question.answer,
+      explanation: question.explanation,
+      selectedAnswer,
+      unit: question.unit,
+      topic: activeNode?.topic || "A",
+      date: new Date().toISOString()
+    });
+
+    progress.mistakes = progress.mistakes.slice(0, 300);
   }
 
   function answerQuestion(choiceIndex) {
@@ -1740,124 +2250,155 @@
 
     const question = quiz.questions[quiz.index];
     const selected = Number(question.choices[choiceIndex]);
-    const correct = Math.abs(selected - question.answer) < 0.0001;
+
+    const correct =
+      Math.abs(selected - question.answer) <=
+      (question.tolerance || 0.0001);
 
     quiz.answered = true;
     quiz.selected = choiceIndex;
+
+    progress.totalAnswered++;
 
     if (correct) {
       quiz.correct++;
       progress.totalCorrect++;
     } else {
-      progress.totalAnswered++;
       addMistake(question, selected);
-    }
-
-    if (correct) {
-      progress.totalAnswered++;
     }
 
     saveProgress();
 
-    const buttons = mountElement.querySelectorAll(".math-choice");
+    mountElement.querySelectorAll(".math-choice").forEach(
+      (button, index) => {
+        button.disabled = true;
 
-    buttons.forEach((button, index) => {
-      button.disabled = true;
-
-      if (index === question.correctIndex) {
-        button.classList.add("correct");
-      } else if (index === choiceIndex) {
-        button.classList.add("incorrect");
+        if (index === question.correctIndex) {
+          button.classList.add("correct");
+        } else if (index === choiceIndex) {
+          button.classList.add("incorrect");
+        }
       }
-    });
+    );
 
     const feedback = mountElement.querySelector("#math-feedback-area");
 
     feedback.innerHTML = `
       <div class="math-feedback ${correct ? "good" : "bad"}">
-        <strong>${correct ? "Correct!" : "Not quite — let's learn from it."}</strong>
+
+        <strong>
+          ${correct ? "Correct!" : "Not quite — let's learn from it."}
+        </strong>
+
         <p style="margin:7px 0">
-          ${correct ? "Good work." : `The correct answer is ${formatNumber(question.answer)}.`}
+          ${correct
+            ? "Good work."
+            : `The correct answer is ${formatNumber(question.answer)}.`}
         </p>
-        <p style="margin:0">${escapeHTML(question.explanation)}</p>
+
+        <p style="margin:0">
+          ${escapeHTML(question.explanation)}
+        </p>
+
       </div>
 
       <div class="math-actions">
         <button class="math-button" data-action="next-question">
-          ${quiz.index + 1 === quiz.questions.length ? "See results" : "Continue →"}
+          ${quiz.index + 1 === quiz.questions.length
+            ? "See results"
+            : "Continue →"}
         </button>
-      </div>
-    `;
+      </div>`;
   }
 
   function finishQuiz() {
     const node = quiz.node;
     const score = quiz.correct;
     const total = quiz.questions.length;
-    const percent = Math.round((score / total) * 100);
+    const percent = Math.round(score / total * 100);
 
     if (!quiz.isMistakeReview) {
       markComplete(node.id);
+
       progress.scores[node.id] = {
         correct: score,
         total,
         percent,
         date: new Date().toISOString()
       };
+
       saveProgress();
     }
 
     currentView = "result";
 
+    const isReview = quiz.isMistakeReview;
+
     mountElement.innerHTML = `
       <div class="math-wrap">
+
         <div class="math-panel" style="text-align:center">
-          <div style="font-size:3rem">${percent >= 70 ? "🎉" : "📚"}</div>
+
+          <div style="font-size:2.8rem">
+            ${percent >= 70 ? "✓" : "✎"}
+          </div>
+
           <h2 class="math-path-title">
-            ${quiz.isMistakeReview ? "Review complete!" : "Practice complete!"}
+            ${isReview ? "Review complete!" : "Activity complete!"}
           </h2>
+
           <p class="math-muted">
-            ${quiz.isMistakeReview
+            ${isReview
               ? "You've finished reviewing these questions."
               : "You've reached the end of this activity."}
           </p>
 
           <div class="math-stat-grid">
+
             <div class="math-stat">
               <strong>${score}/${total}</strong>
               <span class="math-small">Correct</span>
             </div>
+
             <div class="math-stat">
               <strong>${percent}%</strong>
               <span class="math-small">Score</span>
             </div>
+
             <div class="math-stat">
               <strong>${total - score}</strong>
               <span class="math-small">To revisit</span>
             </div>
+
           </div>
 
           <p class="math-muted">
             ${percent >= 70
-              ? "Nice progress. Keep practising to strengthen your understanding."
+              ? "Good progress. Keep practising to strengthen your understanding."
               : "Review the explanations and try the activity again when you're ready."}
           </p>
 
           <div class="math-actions" style="justify-content:center">
-            <button class="math-button" data-action="back">Return to pathway</button>
-            ${!quiz.isMistakeReview ? `
-              <button class="math-button secondary" data-action="retry">
-                Try again
-              </button>
-            ` : ""}
-          </div>
-        </div>
-      </div>
-    `;
 
-    quiz.finishedScore = score;
-    quiz.finishedTotal = total;
+            <button class="math-button" data-action="topic-back">
+              Return to topic
+            </button>
+
+            ${!isReview
+              ? `<button class="math-button secondary" data-action="retry">
+                   Try again
+                 </button>`
+              : ""}
+
+          </div>
+
+        </div>
+      </div>`;
   }
+
+  /*
+   * Mistakes notebook
+   */
 
   function renderMistakes() {
     currentView = "mistakes";
@@ -1868,51 +2409,76 @@
 
     let html = `
       <div class="math-wrap">
+
         <div class="math-topbar">
-          <button class="math-button secondary" data-action="back">← Pathway</button>
-          <span class="math-muted">${mistakes.length} saved mistakes</span>
+          <button class="math-button secondary" data-action="back">
+            ← Pathway
+          </button>
+
+          <span class="math-muted">
+            ${mistakes.length} saved mistakes
+          </span>
         </div>
 
         <div class="math-panel">
+
           <h2 class="math-path-title">Mistakes notebook</h2>
+
           <p class="math-muted">
-            Questions you answered incorrectly are collected here.
+            Questions answered incorrectly are collected here.
             Review the explanation and practise the concept again.
           </p>
 
-          ${mistakes.length ? `
-            <div class="math-actions">
-              <button class="math-button" data-action="review-mistakes">
-                Practise saved mistakes
-              </button>
-              <button class="math-button secondary" data-action="clear-mistakes">
-                Clear mistakes
-              </button>
-            </div>
-          ` : `
-            <div class="math-feedback good">
-              <strong>No mistakes saved yet.</strong>
-              <p style="margin:5px 0 0">When you answer a question incorrectly, it will appear here.</p>
-            </div>
-          `}
-        </div>
-    `;
+          ${mistakes.length
+            ? `<div class="math-actions">
+                 <button class="math-button" data-action="review-mistakes">
+                   Practise saved mistakes
+                 </button>
+
+                 <button class="math-button secondary" data-action="clear-mistakes">
+                   Clear mistakes
+                 </button>
+               </div>`
+            : `<div class="math-feedback good">
+                 <strong>No mistakes saved yet.</strong>
+                 <p style="margin:5px 0 0">
+                   When you answer a question incorrectly, it will appear here.
+                 </p>
+               </div>`}
+
+        </div>`;
 
     mistakes.slice(0, 30).forEach((mistake, index) => {
       html += `
         <div class="math-panel math-mistake">
+
           <div class="math-small">
             ${escapeHTML(mistake.unit || "Mathematics")} · Mistake ${index + 1}
           </div>
-          <p><strong>${escapeHTML(mistake.prompt)}</strong></p>
-          <p class="math-small">Your answer: ${escapeHTML(mistake.selectedAnswer)}</p>
-          <p><strong>Correct answer: ${escapeHTML(formatNumber(mistake.answer))}</strong></p>
-          <p class="math-muted">${escapeHTML(mistake.explanation)}</p>
-        </div>
-      `;
+
+          <p>
+            <strong>${escapeHTML(mistake.prompt)}</strong>
+          </p>
+
+          <p class="math-small">
+            Your answer: ${escapeHTML(mistake.selectedAnswer)}
+          </p>
+
+          <p>
+            <strong>
+              Correct answer: ${escapeHTML(formatNumber(mistake.answer))}
+            </strong>
+          </p>
+
+          <p class="math-muted">
+            ${escapeHTML(mistake.explanation)}
+          </p>
+
+        </div>`;
     });
 
     html += `</div>`;
+
     mountElement.innerHTML = html;
   }
 
@@ -1922,50 +2488,49 @@
     if (!selected.length) return;
 
     const questions = selected.map(mistake => {
-      const question = makeQuestion(
+      return makeQuestion(
         mistake.prompt,
         mistake.answer,
         mistake.explanation,
         mistake.unit
       );
-
-      return question;
     });
+
+    const firstTopic = selected[0].topic || "A";
 
     const fakeNode = {
       id: "mistakes-review",
-      topic: "A",
+      topic: firstTopic,
+      lessonIndex: 0,
       title: "Mistakes review"
     };
 
-    currentView = "quiz";
-    activeNode = fakeNode;
-
-    quiz = {
-      node: fakeNode,
+    startQuiz(
+      fakeNode,
+      questions.length,
+      false,
       questions,
-      index: 0,
-      correct: 0,
-      answered: false,
-      selected: null,
-      isAssessment: false,
-      isMistakeReview: true
-    };
-
-    renderQuestion();
+      true
+    );
   }
 
-  function openNode(nodeId) {
-    const node = allNodes.find(item => item.id === nodeId);
+  /*
+   * Navigation
+   */
+
+  function openNode(id) {
+    const node = allNodes.find(item => item.id === id);
+
     if (!node) return;
 
-    const index = getNodeIndex(nodeId);
+    const index = getNodeIndex(id);
+
     if (!isUnlocked(index)) return;
 
     if (node.type === "lesson") {
       renderLesson(node);
     } else if (node.type === "practice") {
-      startQuiz(node, 20);
+      startQuiz(node, 20, false);
     } else if (node.type === "assessment") {
       startQuiz(node, 30, true);
     }
@@ -1977,6 +2542,31 @@
         renderPath();
         break;
 
+      case "topic-back":
+        if (currentTopicId) {
+          renderTopic(currentTopicId);
+        } else {
+          renderPath();
+        }
+        break;
+
+      case "open-topic":
+        renderTopic(target.dataset.topic);
+        break;
+
+      case "topic-check": {
+        const topic = getTopic(target.dataset.topic);
+        const assessmentId = nodeId(topic.id, 0, "assessment");
+
+        if (isUnlocked(getNodeIndex(assessmentId))) {
+          openNode(assessmentId);
+        } else {
+          renderTopic(topic.id);
+        }
+
+        break;
+      }
+
       case "open-node":
         openNode(target.dataset.node);
         break;
@@ -1986,7 +2576,13 @@
 
         markComplete(activeNode.id);
 
-        const nextId = `${activeNode.topic}-${activeNode.lessonIndex}-practice-1`;
+        const nextId = nodeId(
+          activeNode.topic,
+          activeNode.lessonIndex,
+          "practice",
+          1
+        );
+
         openNode(nextId);
         break;
       }
@@ -1997,9 +2593,11 @@
 
       case "next-question":
         if (!quiz) return;
+
         quiz.index++;
         quiz.answered = false;
         quiz.selected = null;
+
         renderQuestion();
         break;
 
@@ -2022,16 +2620,19 @@
       case "retry":
         if (activeNode) {
           const node = activeNode;
+
           if (node.type === "assessment") {
             startQuiz(node, 30, true);
-          } else {
-            startQuiz(node, 20);
+          } else if (node.type === "practice") {
+            startQuiz(node, 20, false);
           }
         }
         break;
 
       case "reset-confirm":
-        if (confirm("Reset all pathway progress, scores and saved mistakes?")) {
+        if (confirm(
+          "Reset all Mathematics AA SL progress, scores and saved mistakes?"
+        )) {
           progress = freshProgress();
           saveProgress();
           renderPath();
@@ -2040,6 +2641,10 @@
     }
   }
 
+  /*
+   * Event handling
+   */
+
   function attachEvents() {
     if (mountElement.dataset.mathEventsAttached === "true") return;
 
@@ -2047,11 +2652,16 @@
 
     mountElement.addEventListener("click", event => {
       const target = event.target.closest("[data-action]");
+
       if (!target || !mountElement.contains(target)) return;
 
       handleAction(target.dataset.action, target);
     });
   }
+
+  /*
+   * Public API
+   */
 
   function open(selector) {
     const element = typeof selector === "string"
@@ -2059,11 +2669,14 @@
       : selector;
 
     if (!element) {
-      console.error("IB Mathematics AA SL mount element was not found.");
+      console.error(
+        "IB Mathematics AA SL mount element was not found."
+      );
       return;
     }
 
     mountElement = element;
+
     injectStyles();
     attachEvents();
     renderPath();
@@ -2071,25 +2684,44 @@
 
   window.IBMathsAASL = {
     open,
+
     getProgress() {
       return JSON.parse(JSON.stringify(progress));
     },
+
     reset() {
-      if (!confirm("Reset all Mathematics AA SL pathway progress?")) return;
+      if (!confirm("Reset all Mathematics AA SL pathway progress?")) {
+        return;
+      }
+
       progress = freshProgress();
       saveProgress();
-      if (mountElement) renderPath();
+
+      if (mountElement) {
+        renderPath();
+      }
     }
   };
 
+  /*
+   * Automatic initialisation
+   */
+
   function initialiseIfMounted() {
     const existing = document.querySelector("#ib-maths-aa-mount");
-    if (existing) open(existing);
+
+    if (existing) {
+      open(existing);
+    }
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialiseIfMounted);
+    document.addEventListener(
+      "DOMContentLoaded",
+      initialiseIfMounted
+    );
   } else {
     initialiseIfMounted();
   }
+
 })();

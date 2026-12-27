@@ -2,876 +2,2676 @@
   "use strict";
 
   /*
-   * IB Diploma Path — Mathematics: Analysis and Approaches HL
-   * 2029 pathway edition.
+   * IB Helper — Mathematics: Analysis and Approaches HL
+   * First assessment: 2029
    *
-   * Mount with:
-   *   window.IBMathsAAHL.open("#ib-maths-aa-hl-mount");
+   * Mount:
+   *   window.IBMathsAAHL.open("#ib-maths-aa-mount")
    *
-   * Independent from the SL pathway and uses its own local-storage key.
-   * The content is organised around the five AA topic areas. Check the
-   * final topic-by-topic mapping against the complete IB 2029 subject guide.
+   * Structure:
+   *   Five topics
+   *   Five lessons per topic
+   *   Each lesson: explanation + two 20-question practice rounds
+   *   Each topic: 30-question assessment
+   *
+   * Features:
+   *   Sequential unlocking
+   *   Local progress saving
+   *   Scores and feedback
+   *   Mistakes notebook
    */
 
-  const STORAGE_KEY = "ibhelper.mathsAA.hl.2029.pathway.v1";
+  const STORAGE_KEY = "ibhelper.mathsAA.hl.2029.pathway.v3";
 
   const topics = [
     {
       id: "A",
       name: "Number and algebra",
-      subtitle: "Sequences, series, proof, counting and complex numbers",
+      subtitle: "Sequences and series, exponents and logarithms, complex numbers, counting and proof",
+      color: "#e9c5d5",
       lessons: [
-        [
-          "Sequences and series",
-          "A sequence is an ordered list of terms. For an arithmetic sequence, uₙ = u₁ + (n − 1)d. For a geometric sequence, uₙ = u₁rⁿ⁻¹. The finite geometric sum is Sₙ = u₁(1 − rⁿ)/(1 − r), for r ≠ 1. An infinite geometric series converges when |r| < 1, with sum S∞ = u₁/(1 − r).",
-          "For 5, 8, 11, …, d = 3 and u₁₀ = 5 + 9(3) = 32."
-        ],
-        [
-          "Exponentials and logarithms",
-          "The laws of exponents simplify products, quotients and powers. Logarithms are inverse operations: logₐ(x) = y exactly when aʸ = x. Remember logₐ(xy) = logₐx + logₐy and logₐ(xʳ) = r logₐx. The natural logarithm ln x has base e.",
-          "If 3ˣ = 81, then x = 4. If ln x = 2, then x = e²."
-        ],
-        [
-          "Binomial theorem and counting",
-          "For a non-negative integer n, (a + b)ⁿ = Σ C(n,r)aⁿ⁻ʳbʳ. The coefficient C(n,r) = n!/[r!(n − r)!]. Permutations count ordered arrangements; combinations count selections where order does not matter. Identify whether order matters before choosing a method.",
-          "The coefficient of x² in (1 + 2x)⁴ is C(4,2)·2² = 24."
-        ],
-        [
-          "Mathematical induction and algebraic proof",
-          "A proof by induction has a base case, an inductive hypothesis, and an inductive step. Verify the statement at the first permitted integer, assume it holds for n = k, then use that assumption to prove it for n = k + 1. Keep each equality justified. This lesson focuses on proof structure and algebraic reasoning; use the current guide to confirm the exact assessed proof techniques.",
-          "For 1 + 2 + … + n = n(n + 1)/2, the base case n = 1 is true. Assuming the formula for k, add k + 1 and simplify to (k + 1)(k + 2)/2."
-        ],
-        [
-          "Complex numbers",
-          "A complex number is z = a + bi, where i² = −1. Its conjugate is a − bi, its modulus is |z| = √(a² + b²), and its argument is the angle it makes with the positive real axis. The polar form is z = r(cos θ + i sin θ). Multiplication in polar form multiplies moduli and adds arguments.",
-          "For z = 3 + 4i, |z| = 5 and its conjugate is 3 − 4i."
-        ]
+        {
+          title: "Arithmetic and geometric sequences and series",
+          explanation: `An arithmetic sequence has a constant common difference d.
+
+The nth term is:
+uₙ = a + (n − 1)d
+
+The sum of the first n terms is:
+Sₙ = n/2 [2a + (n − 1)d] = n/2 (a + l)
+
+where l is the last term.
+
+A geometric sequence has a constant common ratio r.
+
+The nth term is:
+uₙ = arⁿ⁻¹
+
+The sum of the first n terms is:
+Sₙ = a(1 − rⁿ)/(1 − r), for r ≠ 1.
+
+When |r| < 1, the sum to infinity is:
+S∞ = a/(1 − r).
+
+Sigma notation, Σuᵣ, represents a sum.
+
+Example:
+2, 5, 8, 11, ... has a = 2 and d = 3, so u₁₀ = 2 + 9 × 3 = 29.
+
+HL technique: when a problem mixes arithmetic and geometric conditions, translate each condition into an equation in a and d (or a and r), then solve simultaneously. Always state the first term, common difference or ratio, and the number of terms before substituting.`
+        },
+        {
+          title: "Exponents, logarithms and their laws",
+          explanation: `Index laws:
+
+aᵐ × aⁿ = aᵐ⁺ⁿ
+aᵐ ÷ aⁿ = aᵐ⁻ⁿ
+(aᵐ)ⁿ = aᵐⁿ
+a⁰ = 1, for a ≠ 0
+a⁻ⁿ = 1/aⁿ
+a^(m/n) = ⁿ√(aᵐ)
+
+A logarithm is the inverse of an exponential:
+
+aˣ = b  ⇔  logₐ b = x
+
+Logarithm laws (for positive arguments):
+
+logₐ(xy) = logₐ x + logₐ y
+logₐ(x/y) = logₐ x − logₐ y
+logₐ(xⁿ) = n logₐ x
+logₐ x = log_b x / log_b a  (change of base)
+
+Also:
+logₐ a = 1,  logₐ 1 = 0,  logₐ aˣ = x,  a^(logₐ x) = x
+
+Example:
+2ˣ = 32 ⇒ x = 5, since 2⁵ = 32.
+
+HL requirements: the argument of a logarithm must be strictly positive, and the base must be positive and not equal to 1. When solving exponential equations, take logarithms of both sides and give answers in exact or 3 significant figures form as requested. When solving logarithmic equations, always check that every solution satisfies the domain conditions.`
+        },
+        {
+          title: "Complex numbers",
+          explanation: `A complex number is written z = a + bi, where a, b ∈ ℝ and i² = −1.
+
+The real part is Re(z) = a and the imaginary part is Im(z) = b.
+
+The conjugate is z* = a − bi, and
+z z* = a² + b² = |z|².
+
+The modulus is |z| = √(a² + b²).
+
+Arithmetic:
+(a + bi) + (c + di) = (a + c) + (b + d)i
+(a + bi)(c + di) = (ac − bd) + (ad + bc)i
+
+To divide, multiply numerator and denominator by the conjugate of the denominator.
+
+Polar (modulus–argument) form:
+z = r(cos θ + i sin θ) = re^(iθ)
+where r = |z| > 0 and θ = arg z.
+
+De Moivre's theorem:
+[r(cos θ + i sin θ)]ⁿ = rⁿ(cos nθ + i sin nθ)
+
+Roots of a complex number: the nth roots of z are equally spaced on a circle of radius |z|^(1/n), separated by angle 2π/n.
+
+Example:
+(1 + i)² = 1 + 2i + i² = 2i.
+
+HL technique: when solving zⁿ = w, express w in polar form, then use
+z = |w|^(1/n) [cos((θ + 2kπ)/n) + i sin((θ + 2kπ)/n)], k = 0, 1, ..., n − 1.
+State the principal argument in the interval −π < arg z ≤ π unless told otherwise.`
+        },
+        {
+          title: "Counting principles and the binomial theorem",
+          explanation: `Factorial notation:
+n! = n(n − 1)(n − 2) … 2 × 1,  with 0! = 1.
+
+Permutations (order matters):
+ⁿPᵣ = n!/(n − r)!
+
+Combinations (order does not matter):
+ⁿCᵣ = n!/[r!(n − r)!]
+
+Example:
+The number of ways to choose 2 people from 5 is
+⁵C₂ = 10.
+
+The binomial theorem:
+(a + b)ⁿ = Σ(r=0 to n) ⁿCᵣ aⁿ⁻ʳ bʳ
+
+The general term is ⁿCᵣ aⁿ⁻ʳ bʳ.
+
+Useful results:
+The number of subsets of a set of n elements is 2ⁿ.
+The number of terms in (a + b)ⁿ is n + 1.
+
+HL technique: for "find the coefficient of xᵏ" questions, write the general term, simplify its powers of x, set the exponent equal to k, solve for r, then evaluate the coefficient. Do not expand the whole bracket. When a counting problem involves restrictions, count the unrestricted case first and subtract the excluded cases, or split into disjoint cases and add.`
+        },
+        {
+          title: "Proof and mathematical induction",
+          explanation: `A proof must show that a statement holds for every value in its stated domain, using only valid logical steps.
+
+Methods you must be able to use:
+
+Direct proof: begin from known facts and deduce the result.
+
+Proof by contradiction: assume the negation of the statement and derive a contradiction.
+
+Proof by contrapositive: prove "not Q ⇒ not P" instead of "P ⇒ Q".
+
+Proof by exhaustion: check every possible case.
+
+Counterexample: a single counterexample disproves a general statement.
+
+Mathematical induction (HL):
+To prove a statement P(n) for all n ≥ 1:
+1. Basis: show P(1) is true.
+2. Assumption: assume P(k) is true for some k ≥ 1.
+3. Inductive step: prove P(k + 1) is true, using the assumption.
+4. Conclusion: therefore P(n) is true for all n ≥ 1.
+
+Example:
+Prove 1 + 2 + … + n = n(n + 1)/2.
+Basis: n = 1 gives 1 = 1. ✓
+Assume 1 + … + k = k(k + 1)/2.
+Then 1 + … + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2, which is the statement for k + 1. ∎
+
+HL technique: always write the basis, the assumption and the conclusion explicitly. In the inductive step, start from the expression for n = k + 1 and use the assumption to replace the sum up to k.`
+        }
       ]
     },
+
     {
       id: "B",
       name: "Functions",
-      subtitle: "Function structure, transformations, polynomials and rational models",
+      subtitle: "Functions and graphs, quadratics, rational functions, transformations and modelling",
+      color: "#d8c8ed",
       lessons: [
-        [
-          "Function notation, domain and range",
-          "A function assigns exactly one output to each input in its domain. The range is the set of outputs actually attained. When combining functions, check that the output of the first function is permitted as an input to the second. A graph can reveal intercepts, symmetry, intervals of increase/decrease and restrictions.",
-          "For f(x) = √(x − 2), the real domain is x ≥ 2 and the range is y ≥ 0."
-        ],
-        [
-          "Transformations and symmetry",
-          "For y = f(x) + a the graph shifts vertically by a; y = f(x − a) shifts right by a. The graph y = af(x) is vertically scaled, while y = f(ax) is horizontally scaled by factor 1/|a|. A reflection in the x-axis is y = −f(x), and in the y-axis is y = f(−x).",
-          "y = (x − 3)² + 2 is y = x² translated 3 units right and 2 up."
-        ],
-        [
-          "Polynomial functions and equations",
-          "A polynomial is a sum of terms with non-negative integer powers. Its degree and leading coefficient describe end behaviour. Roots are x-values for which f(x) = 0; repeated roots affect how the graph meets the x-axis. Use factorisation, the factor theorem and algebraic division where appropriate.",
-          "If f(2) = 0, then (x − 2) is a factor of f(x)."
-        ],
-        [
-          "Rational functions and asymptotes",
-          "A rational function is a quotient of polynomials. Values that make the denominator zero are excluded from the domain, although a common factor may create a removable discontinuity. Vertical asymptotes often occur at non-removable denominator zeros; horizontal or oblique asymptotes describe end behaviour.",
-          "For f(x) = 1/(x − 2), x = 2 is a vertical asymptote and y = 0 is a horizontal asymptote."
-        ],
-        [
-          "Composite and inverse functions",
-          "The composite function f∘g is defined by (f∘g)(x) = f(g(x)); order matters. To find an inverse, write y = f(x), rearrange for x, then exchange x and y. A function must be one-to-one on the chosen domain to have an inverse function. The graphs of f and f⁻¹ reflect across y = x.",
-          "If f(x) = 2x + 5, then f⁻¹(x) = (x − 5)/2."
-        ]
+        {
+          title: "Functions, domain, range and composite functions",
+          explanation: `A function maps each permitted input to exactly one output.
+
+The domain is the set of permitted inputs; the range is the set of outputs.
+
+For f(x) = 2x + 3, f(4) = 11.
+
+A composite function is (f ∘ g)(x) = f(g(x)).
+The domain of f ∘ g is the set of x in the domain of g for which g(x) lies in the domain of f.
+
+The inverse function f⁻¹ reverses f.
+To find it: write y = f(x), rearrange to make x the subject, then interchange x and y.
+The graph of y = f⁻¹(x) is the reflection of y = f(x) in the line y = x.
+
+A function has an inverse only if it is one-to-one on its domain. Restricting the domain can make a function one-to-one — for example, f(x) = x² on x ≥ 0 has inverse f⁻¹(x) = √x.
+
+HL technique: state domains and ranges using correct notation (interval or set notation). When a function is defined piecewise, check which branch applies to the given input before substituting.`
+        },
+        {
+          title: "Quadratic functions and equations",
+          explanation: `A quadratic function has the form f(x) = ax² + bx + c, a ≠ 0.
+
+Its graph is a parabola. The vertex is at
+x = −b/(2a),
+and the axis of symmetry is x = −b/(2a).
+
+Completing the square gives vertex form:
+f(x) = a(x − h)² + k, with vertex (h, k).
+
+The roots of ax² + bx + c = 0 are
+x = [−b ± √(b² − 4ac)]/(2a).
+
+The discriminant Δ = b² − 4ac determines the nature of the roots:
+Δ > 0: two distinct real roots
+Δ = 0: one repeated real root
+Δ < 0: no real roots (two complex conjugate roots)
+
+The sum and product of the roots are:
+α + β = −b/a,  αβ = c/a.
+
+The quadratic formula is also valid for complex roots.
+
+HL technique: for "find the range of a quadratic on a restricted domain", find the vertex, then evaluate f at the vertex (if it lies in the domain) and at the endpoints, and compare. For intersecting curves, form a quadratic and use the discriminant to find conditions for tangency.`
+        },
+        {
+          title: "Rational functions and asymptotes",
+          explanation: `A rational function is a quotient of polynomials.
+
+For f(x) = 1/x, the asymptotes are x = 0 and y = 0.
+
+For f(x) = 1/(x − 2) + 3, the asymptotes are x = 2 and y = 3; the graph is translated 2 right and 3 up.
+
+Vertical asymptotes occur where the denominator is zero and the numerator is not zero.
+
+Horizontal asymptotes describe behaviour as x → ±∞. Compare degrees:
+• numerator degree < denominator degree: y = 0
+• degrees equal: y = ratio of leading coefficients
+• numerator degree = denominator degree + 1: an oblique (slant) asymptote
+
+If a factor cancels from numerator and denominator, the graph has a removable discontinuity (a hole) at that x-value, not an asymptote.
+
+Example:
+f(x) = (x² − 1)/(x − 1) = x + 1 for x ≠ 1, so there is a hole at (1, 2).
+
+HL technique: factorise numerator and denominator fully before identifying asymptotes and holes. To find where a graph crosses its horizontal asymptote, solve f(x) = asymptote value.`
+        },
+        {
+          title: "Transformations of graphs",
+          explanation: `For y = f(x) + a: translation a units upwards.
+
+For y = f(x − a): translation a units to the right.
+
+For y = af(x): vertical stretch by factor a.
+
+For y = f(ax): horizontal stretch by factor 1/a.
+
+A negative multiplier outside the function reflects in the x-axis.
+
+A negative multiplier inside the function reflects in the y-axis.
+
+For the general form
+y = af(b(x − c)) + d:
+a gives vertical stretch and possible reflection,
+b gives horizontal stretch by 1/b and possible reflection,
+c gives horizontal translation,
+d gives vertical translation.
+
+Example:
+y = 3f(2(x − 1)) + 4 is f stretched horizontally by factor 1/2, stretched vertically by factor 3, translated 1 right and 4 up.
+
+HL technique: when several transformations are combined, apply them in a consistent order and track key points and asymptotes individually. Remember that horizontal transformations act on x directly, so they behave "inside out".`
+        },
+        {
+          title: "Modelling with functions",
+          explanation: `Functions are used to model real situations. A good model must fit the data and make sense in context.
+
+Key steps:
+1. Identify the variables and their units.
+2. Choose a suitable family of functions (linear, quadratic, exponential, sinusoidal).
+3. Use the given information to determine the parameters.
+4. Interpret the parameters in context.
+5. Check the model against the domain of the problem.
+
+Exponential models have the form
+y = A·bˣ  or  y = A·e^(kx),
+where A is the initial value and b (or k) determines growth or decay.
+
+Sinusoidal models have the form
+y = a sin(b(x − c)) + d,
+where |a| is the amplitude, d is the vertical shift, and the period is 2π/b.
+
+Example:
+A population of 500 grows by 8% per year: P(t) = 500(1.08)ᵗ.
+
+HL technique: in modelling questions, state the model, the meaning of each parameter, and the valid domain. When asked to "find when", solve the equation and reject solutions outside the domain. Round answers to a sensible number of significant figures and include units.`
+        }
       ]
     },
+
     {
       id: "C",
       name: "Geometry and trigonometry",
-      subtitle: "Radians, identities, triangle geometry and vectors",
+      subtitle: "Vectors, trigonometry, circular functions and identities",
+      color: "#c5dce9",
       lessons: [
-        [
-          "Radians, arcs and sectors",
-          "Radians measure angle using arc length divided by radius. In radians, arc length s = rθ and sector area A = ½r²θ. A full turn is 2π radians. Calculus formulas for trigonometric functions assume angles are measured in radians.",
-          "A sector with r = 6 and θ = 0.5 has arc length s = 3."
-        ],
-        [
-          "Trigonometric functions and equations",
-          "Sine, cosine and tangent are periodic functions. Their exact values and graphs help solve equations over a stated interval. General solutions must include the periodic repeats, then be restricted to the interval in the question. Use inverse trigonometric functions carefully because their principal ranges are limited.",
-          "For sin x = ½ on 0 ≤ x < 2π, x = π/6 or 5π/6."
-        ],
-        [
-          "Trigonometric identities",
-          "The Pythagorean identity is sin²x + cos²x = 1. Related identities include 1 + tan²x = sec²x and the double-angle formulas. To prove an identity, work on one side at a time, rewrite using known identities, and avoid assuming the result you are trying to prove.",
-          "1 − cos²x = sin²x follows directly from sin²x + cos²x = 1."
-        ],
-        [
-          "Triangle trigonometry and geometry",
-          "The sine rule relates each side to the sine of its opposite angle. The cosine rule is useful when two sides and the included angle are known, or when all three sides are known. The area of a triangle is ½ab sin C. Sketching and labelling a diagram helps select the correct relationship.",
-          "For a = 5, b = 7 and included angle C = 30°, area = ½(5)(7)sin30° = 8.75."
-        ],
-        [
-          "Vectors and three-dimensional geometry",
-          "A vector has magnitude and direction. In component form, vectors can be added, scaled and dotted. The scalar product a·b = |a||b|cosθ can find angles and test perpendicularity. A line in 3D can be represented as r = a + λd, where a is a position vector and d is a direction vector.",
-          "For a = (1,2,0) and b = (2,−1,0), a·b = 2 − 2 = 0, so they are perpendicular."
-        ]
+        {
+          title: "Vectors in two and three dimensions",
+          explanation: `A vector has magnitude and direction. In component form:
+v = (v₁, v₂, v₃).
+
+The magnitude is
+|v| = √(v₁² + v₂² + v₃²).
+
+The scalar (dot) product is
+a · b = a₁b₁ + a₂b₂ + a₃b₃ = |a||b| cos θ.
+
+Therefore
+cos θ = (a · b)/(|a||b|).
+
+Two non-zero vectors are perpendicular exactly when a · b = 0.
+They are parallel when one is a scalar multiple of the other.
+
+Example:
+a = (1, 2, 2), b = (2, 0, 1).
+a · b = 2 + 0 + 2 = 4.
+|a| = 3, |b| = √5, so cos θ = 4/(3√5).
+
+HL technique: use the dot product to find angles and to prove perpendicularity. For the vector equation of a line, r = a + tb where a is a position vector on the line and b is a direction vector. To find the angle between two lines, use their direction vectors. Do not confuse a position vector with a direction vector.`
+        },
+        {
+          title: "Trigonometric ratios, equations and the sine and cosine rules",
+          explanation: `The sine rule:
+a/sin A = b/sin B = c/sin C.
+
+The cosine rule:
+a² = b² + c² − 2bc cos A,
+or cos A = (b² + c² − a²)/(2bc).
+
+The area of a triangle is
+Area = 1/2 ab sin C.
+
+Angles in a triangle sum to 180° (π radians).
+
+The sine rule can give the ambiguous case: when given two sides and a non-included angle, there may be 0, 1 or 2 possible triangles.
+
+For general trigonometric equations, find all solutions in the required interval. Use the symmetry of the trigonometric functions and the periodic nature of the graphs.
+
+Example:
+Solve sin x = 1/2 for 0 ≤ x ≤ 2π.
+Solutions: x = π/6 and x = 5π/6.
+
+HL technique: always work in radians unless degrees are specified. When solving equations such as sin(kx + c) = d, first solve for the whole argument and then adjust for the range of kx + c. Check whether the question asks for all solutions or only those in a given interval.`
+        },
+        {
+          title: "Circular functions and their graphs",
+          explanation: `For y = sin x and y = cos x:
+• Range: −1 ≤ y ≤ 1
+• Period: 2π radians (360°)
+• sin x = 0 at x = kπ
+• cos x = 0 at x = π/2 + kπ
+
+For y = tan x:
+• Range: all real numbers
+• Period: π radians (180°)
+• Undefined where cos x = 0
+
+For y = a sin(bx) + d:
+• Amplitude = |a|
+• Period = 2π/b
+• Vertical shift = d
+• Maximum value = d + |a|, minimum = d − |a|
+
+The reciprocal functions are sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.
+
+Example:
+y = 3 sin(2x) + 1 has amplitude 3, period π, maximum 4 and minimum −2.
+
+HL technique: sketch one full period using the amplitude, period and shift, and mark the key points (maxima, minima, intercepts). Use the graph to count solutions of an equation in a given interval — the number of solutions is the number of intersections.`
+        },
+        {
+          title: "Trigonometric identities",
+          explanation: `Pythagorean identity:
+sin²θ + cos²θ = 1
+1 + tan²θ = sec²θ
+1 + cot²θ = cosec²θ
+
+Double-angle identities:
+sin 2θ = 2 sin θ cos θ
+cos 2θ = cos²θ − sin²θ = 2cos²θ − 1 = 1 − 2sin²θ
+tan 2θ = 2 tan θ/(1 − tan²θ)
+
+Compound-angle identities:
+sin(A ± B) = sin A cos B ± cos A sin B
+cos(A ± B) = cos A cos B ∓ sin A sin B
+tan(A ± B) = (tan A ± tan B)/(1 ∓ tan A tan B)
+
+Example:
+Simplify sin 2θ/(1 + cos 2θ).
+Using the identities: = 2 sin θ cos θ/(2cos²θ) = tan θ.
+
+HL technique: when proving an identity, work on one side only until it matches the other, and keep the more complicated side for manipulation. Choose the form of cos 2θ that matches the other side of the identity. Do not treat an identity as an equation to be solved — never move terms across the equals sign.`
+        },
+        {
+          title: "Geometry in three dimensions",
+          explanation: `Three-dimensional problems are solved by identifying a suitable right-angled or general triangle within the figure.
+
+Useful results:
+• Volume of a prism = cross-sectional area × length
+• Volume of a pyramid or cone = 1/3 × base area × height
+• Volume of a sphere = 4/3 πr³
+• Surface area of a sphere = 4πr²
+• Volume of a cylinder = πr²h
+• Curved surface area of a cone = πrl, where l is the slant height
+
+The angle between a line and a plane is the angle between the line and its projection on the plane.
+
+The angle between two planes is found using the normals to the planes, or by constructing a perpendicular section.
+
+Example:
+In a cuboid with sides 3, 4 and 12, the space diagonal is
+√(3² + 4² + 12²) = √169 = 13.
+
+HL technique: draw a clear diagram, mark right angles, and identify the triangle containing the required length or angle. Use Pythagoras' theorem repeatedly in 3D. When asked for an angle between a line and a plane, drop a perpendicular from the end of the line to the plane and use the resulting right-angled triangle.`
+        }
       ]
     },
+
     {
       id: "D",
-      name: "Probability and statistics",
-      subtitle: "Distributions, conditional probability and statistical reasoning",
+      name: "Statistics and probability",
+      subtitle: "Data analysis, probability, distributions and hypothesis testing",
+      color: "#f0dcb0",
       lessons: [
-        [
-          "Descriptive statistics and data",
-          "Summarise data using measures of centre and spread. The mean is sensitive to outliers, while the median is more resistant. Standard deviation measures spread around the mean. Interpret statistical summaries in context and distinguish a sample statistic from a population parameter.",
-          "For 2, 4, 4, 10, the mean is 5 and the median is 4."
-        ],
-        [
-          "Probability rules and conditional probability",
-          "For events A and B, P(A∪B) = P(A) + P(B) − P(A∩B). Conditional probability is P(A|B) = P(A∩B)/P(B), when P(B) > 0. Independent events satisfy P(A∩B) = P(A)P(B). Use a tree diagram or table to organise multi-stage situations.",
-          "If P(A∩B) = 0.12 and P(B) = 0.30, then P(A|B) = 0.40."
-        ],
-        [
-          "Discrete random variables",
-          "A discrete random variable takes countable values with an associated probability distribution. The probabilities sum to 1. The expected value is E(X) = ΣxP(X = x), and the variance can be found from E(X²) − [E(X)]². Interpret the expected value as a long-run average, not a guaranteed outcome.",
-          "If X is 0 or 1 with equal probability, E(X) = 0.5."
-        ],
-        [
-          "Binomial and normal distributions",
-          "A binomial model applies when there is a fixed number of independent trials, two outcomes per trial, and constant success probability p. Its mean is np and variance is np(1 − p). A normal model is continuous, symmetric and described by its mean μ and standard deviation σ. Standardise with z = (x − μ)/σ.",
-          "For X ~ B(10, 0.3), E(X) = 3 and Var(X) = 2.1."
-        ],
-        [
-          "Statistical modelling and interpretation",
-          "Choose a probability model only after checking its assumptions. Translate wording such as 'at least', 'more than' and 'no more than' into the correct event. State whether a probability is exact, approximate or model-based, and explain what the result means in the original context.",
-          "For a discrete X, P(X ≥ 3) = 1 − P(X ≤ 2)."
-        ]
+        {
+          title: "Descriptive statistics and data analysis",
+          explanation: `Univariate data can be displayed using histograms, box plots, cumulative frequency graphs and stem-and-leaf diagrams.
+
+Measures of central tendency:
+Mean = Σx/n
+Median = middle value of ordered data
+Mode = most frequent value
+
+For grouped data, estimate the mean using class midpoints:
+Mean ≈ Σ(f × midpoint)/Σf.
+
+Measures of spread:
+Range = max − min
+Interquartile range IQR = Q₃ − Q₁
+Standard deviation s measures spread about the mean.
+
+A box plot shows the minimum, Q₁, median, Q₃ and maximum, and reveals skewness and outliers.
+
+Example:
+Data 2, 4, 4, 6, 9: mean = 5, median = 4, mode = 4.
+
+HL technique: when comparing two distributions, compare both a measure of centre and a measure of spread, and comment on shape. For grouped data, use the class midpoints and state that the mean is an estimate. Use IQR, not range, when outliers may be present.`
+        },
+        {
+          title: "Probability and conditional probability",
+          explanation: `A probability lies between 0 and 1.
+
+Complement: P(A') = 1 − P(A).
+
+Addition rule:
+P(A ∪ B) = P(A) + P(B) − P(A ∩ B).
+
+Mutually exclusive events: P(A ∩ B) = 0.
+
+Independent events: P(A ∩ B) = P(A) × P(B).
+
+Conditional probability:
+P(A | B) = P(A ∩ B)/P(B), for P(B) > 0.
+
+Bayes' theorem:
+P(A | B) = P(B | A)P(A)/P(B).
+
+Example:
+If P(A) = 0.4, P(B) = 0.5 and P(A ∩ B) = 0.2, then
+P(A | B) = 0.2/0.5 = 0.4.
+
+HL technique: use Venn diagrams for two events and tree diagrams for multi-stage problems. In tree diagrams, multiply along branches and add across branches. Do not assume independence — test it by checking whether P(A ∩ B) = P(A)P(B). For conditional probability, restrict the sample space to the given event.`
+        },
+        {
+          title: "Discrete random variables and distributions",
+          explanation: `A discrete random variable takes countable values, each with a probability.
+
+The probabilities must sum to 1.
+
+Expected value:
+E(X) = Σ x P(X = x)
+
+Variance:
+Var(X) = E(X²) − [E(X)]²
+
+Standard deviation is the square root of the variance.
+
+For a linear transformation:
+E(aX + b) = aE(X) + b
+Var(aX + b) = a²Var(X)
+
+The binomial distribution models the number of successes in n independent trials, each with the same probability p of success:
+X ~ B(n, p)
+P(X = r) = ⁿCᵣ pʳ(1 − p)ⁿ⁻ʳ
+E(X) = np,  Var(X) = np(1 − p)
+
+Example:
+For X ~ B(10, 0.3), E(X) = 3 and Var(X) = 2.1.
+
+HL technique: check the binomial conditions (fixed n, independent trials, constant p, two outcomes) before using the model. When asked for "at least" or "at most", use the complement where it is quicker. Remember Var(aX) = a²Var(X), not aVar(X).`
+        },
+        {
+          title: "The normal distribution",
+          explanation: `The normal distribution is continuous, symmetric and bell-shaped, described by mean μ and standard deviation σ:
+X ~ N(μ, σ²).
+
+The standardised variable is
+Z = (X − μ)/σ, with Z ~ N(0, 1).
+
+Approximately:
+68% of values lie within 1σ of the mean,
+95% within 2σ,
+99.7% within 3σ.
+
+The normal distribution is used to model continuous data and to approximate the binomial distribution when n is large and p is not close to 0 or 1.
+
+Example:
+If X ~ N(50, 16), then σ = 4 and
+P(X > 58) = P(Z > 2) ≈ 0.0228.
+
+HL technique: for continuous variables, P(X = a) = 0, so P(X < a) = P(X ≤ a). Use the calculator's normal CDF for probabilities and inverse normal for finding a value given a probability. When approximating a binomial with a normal distribution, use a continuity correction, and check np > 5 and n(1 − p) > 5.`
+        },
+        {
+          title: "Hypothesis testing",
+          explanation: `A hypothesis test assesses evidence against a null hypothesis H₀, using a significance level α.
+
+Steps:
+1. State H₀ and the alternative H₁.
+2. Choose the significance level α (commonly 0.05 or 0.01).
+3. Calculate the test statistic or p-value.
+4. Compare the p-value with α, or the test statistic with the critical value.
+5. State the conclusion in context.
+
+If p-value < α, reject H₀; otherwise do not reject H₀.
+
+A Type I error is rejecting a true H₀; a Type II error is failing to reject a false H₀.
+
+For a binomial test, the test statistic is the observed number of successes, and the p-value is the probability of a result at least as extreme, in the direction of H₁.
+
+Example:
+Testing whether a coin is biased after 20 tosses giving 15 heads, with H₁: p ≠ 0.5, the p-value is the probability of 15 or more heads, or 5 or fewer, under H₀.
+
+HL technique: always define the parameter in words, state H₀ and H₁ in terms of the parameter, and write the conclusion in the context of the problem. Distinguish clearly between one-tailed and two-tailed tests. Never say "accept H₀" — say "do not reject H₀" or "insufficient evidence".`
+        }
       ]
     },
+
     {
       id: "E",
       name: "Calculus",
-      subtitle: "Differentiation, integration, differential equations and series",
+      subtitle: "Differential calculus, integration, kinematics and further techniques",
+      color: "#d3d8b7",
       lessons: [
-        [
-          "Limits and continuity",
-          "A limit describes the value a function approaches as x approaches a point. Continuity at x = a requires f(a) to exist, the limit to exist, and the two values to be equal. Limits support the definition of the derivative and help analyse behaviour near discontinuities and asymptotes.",
-          "For f(x) = x², lim(x→3) f(x) = 9."
-        ],
-        [
-          "Differentiation techniques",
-          "The derivative gives the instantaneous rate of change and the gradient of a tangent. Use the power, product, quotient and chain rules as appropriate. Trigonometric, exponential and logarithmic functions have standard derivatives. Check brackets carefully when applying the chain rule.",
-          "If y = (3x + 1)⁴, then dy/dx = 12(3x + 1)³."
-        ],
-        [
-          "Applications of differentiation",
-          "Stationary points occur where dy/dx = 0 or the derivative is undefined. The second derivative can classify a stationary point when it is non-zero. Optimisation problems require a model, a derivative, a critical point and a contextual check of the result.",
-          "For y = x² − 6x + 4, y′ = 2x − 6, so the stationary point occurs at x = 3."
-        ],
-        [
-          "Integration and area",
-          "Integration reverses differentiation. Indefinite integrals include a constant of integration. Definite integrals give signed area; geometric area may require splitting at axis crossings. Use substitution or integration by parts where appropriate, and verify an antiderivative by differentiating it.",
-          "∫(3x² + 2)dx = x³ + 2x + C."
-        ],
-        [
-          "Differential equations and Maclaurin series",
-          "A differential equation relates a function to one or more derivatives. Separate variables when possible, integrate both sides, and use an initial condition to find the constant. A Maclaurin series expands a function about x = 0; common examples include eˣ, sin x and cos x. Check convergence and the interval where an expansion is valid.",
-          "For dy/dx = 2y, separation gives dy/y = 2dx, so y = Ce²ˣ."
-        ]
+        {
+          title: "Principles of differential calculus",
+          explanation: `The derivative measures the instantaneous rate of change of a function.
+
+It is defined as the limit of the gradient of a secant:
+f'(x) = lim(h→0) [f(x + h) − f(x)]/h
+
+Standard derivatives:
+d/dx (xⁿ) = nxⁿ⁻¹
+d/dx (eˣ) = eˣ
+d/dx (ln x) = 1/x, for x > 0
+d/dx (sin x) = cos x
+d/dx (cos x) = −sin x
+d/dx (tan x) = sec²x
+
+The derivative of a constant is zero.
+
+Example:
+If f(x) = x³, then f'(x) = 3x², so f'(2) = 12.
+
+The derivative gives the gradient of the tangent at a point, and the normal has gradient −1/f'(a).
+
+HL technique: be able to recognise the derivative as a limit and use it to find the gradient at a point. The equation of the tangent at x = a is y − f(a) = f'(a)(x − a). The normal is perpendicular, so its gradient is the negative reciprocal of f'(a).`
+        },
+        {
+          title: "Techniques of differentiation",
+          explanation: `Rules for differentiation:
+
+Product rule:
+d/dx [u(x)v(x)] = u'v + uv'
+
+Quotient rule:
+d/dx [u/v] = (u'v − uv')/v²
+
+Chain rule:
+d/dx f(g(x)) = f'(g(x)) · g'(x)
+
+Example:
+Differentiate y = (3x + 1)⁵.
+Using the chain rule: y' = 5(3x + 1)⁴ × 3 = 15(3x + 1)⁴.
+
+Example:
+Differentiate y = x²eˣ.
+Using the product rule: y' = 2xeˣ + x²eˣ = eˣ(2x + x²).
+
+HL technique: identify which rule applies before differentiating. For nested functions, apply the chain rule repeatedly. Simplify the result, and check that the derivative is consistent with the expected form. When differentiating a quotient with a constant numerator, the result is negative and decreasing.`
+        },
+        {
+          title: "Stationary points, optimisation and curve sketching",
+          explanation: `A stationary point occurs where f'(x) = 0.
+
+To find and classify stationary points:
+1. Solve f'(x) = 0 for x.
+2. Substitute into f(x) to find y.
+3. Use the second derivative:
+   f''(x) > 0 gives a local minimum,
+   f''(x) < 0 gives a local maximum,
+   f''(x) = 0 is inconclusive — use the first-derivative sign change test.
+
+A point of inflexion occurs where the concavity changes; at such a point f''(x) = 0 may hold, but f''(x) = 0 alone is not sufficient.
+
+For optimisation problems:
+1. Define the quantity to be optimised.
+2. Express it as a function of one variable, using any constraint.
+3. Find stationary points and check the domain and endpoints.
+4. Interpret the result in context.
+
+Example:
+f(x) = x³ − 3x has f'(x) = 3x² − 3 = 0 at x = ±1.
+f''(x) = 6x, so x = 1 is a minimum and x = −1 is a maximum.
+
+HL technique: always check the endpoints of a closed domain as well as stationary points. For a point of inflexion, verify that the sign of f'' changes on either side. State the answer in the form the question requires (e.g. "maximum area is 36 m²").`
+        },
+        {
+          title: "Techniques of integration",
+          explanation: `Integration is the reverse of differentiation.
+
+Standard integrals:
+∫xⁿ dx = xⁿ⁺¹/(n + 1) + C, for n ≠ −1
+∫(1/x) dx = ln|x| + C
+∫eˣ dx = eˣ + C
+∫cos x dx = sin x + C
+∫sin x dx = −cos x + C
+
+Integration by substitution:
+∫f(g(x))g'(x) dx = ∫f(u) du, where u = g(x).
+
+Integration by parts:
+∫u dv = uv − ∫v du
+
+For a definite integral:
+∫ₐᵇ f(x) dx = F(b) − F(a), where F'(x) = f(x).
+
+Example:
+∫₀¹ (2x + 1)³ dx. Let u = 2x + 1, du = 2 dx.
+= 1/2 ∫₁³ u³ du = 1/2 × [u⁴/4]₁³ = 1/2 × (81 − 1)/4 = 10.
+
+HL technique: choose substitution when you see a function and its derivative; choose integration by parts when the integrand is a product of different types of functions (e.g. x·eˣ). Always include + C for indefinite integrals. For definite integrals, change the limits when you substitute, or substitute back before evaluating.`
+        },
+        {
+          title: "Kinematics and problem-solving with calculus",
+          explanation: `Kinematics uses calculus to describe motion.
+
+If s(t) is displacement:
+velocity v(t) = ds/dt
+acceleration a(t) = dv/dt = d²s/dt²
+
+Conversely:
+displacement = ∫v dt
+velocity = ∫a dt
+
+The total distance travelled is the integral of |v(t)|, so split the interval wherever v(t) = 0.
+
+The definite integral ∫ₐᵇ f(x) dx gives the signed area between the curve and the x-axis. Geometric area requires splitting at x-intercepts and adding the magnitudes.
+
+Example:
+If v(t) = 6t − 2, then s(t) = 3t² − 2t + C, and C is found from an initial condition such as s(0) = 5.
+
+HL technique: for total distance, find when v(t) = 0 and integrate |v| over each sub-interval. For area between two curves, integrate (upper − lower) between intersection points. Always interpret the final answer in context, with correct units, and check that it is reasonable.`
+        }
       ]
     }
   ];
 
-  const checks = [
-    [
-      {q:"The sequence 4, 7, 10, … has common difference:",o:["2","3","4"],a:1,e:"Subtract consecutive terms: 7 − 4 = 3."},
-      {q:"An infinite geometric series converges when:",o:["r > 1","|r| < 1","r = 0 only"],a:1,e:"The common ratio must have absolute value less than 1."},
-      {q:"If 2ˣ = 32, x equals:",o:["4","5","6"],a:1,e:"2⁵ = 32."},
-      {q:"The coefficient of x² in (1 + x)⁴ is:",o:["4","6","8"],a:1,e:"The coefficient is C(4,2) = 6."},
-      {q:"The modulus of 3 + 4i is:",o:["5","7","25"],a:0,e:"√(3² + 4²) = 5."}
-    ],
-    [
-      {q:"The domain of √(x − 1) over the reals is:",o:["x ≤ 1","x ≥ 1","all real x"],a:1,e:"The expression under the square root must be non-negative."},
-      {q:"y = f(x − 4) shifts y = f(x):",o:["4 left","4 right","4 up"],a:1,e:"Replacing x by x − 4 shifts the graph right."},
-      {q:"If f(2) = 0, which is a factor?",o:["x + 2","x − 2","x"],a:1,e:"The factor theorem gives (x − 2)."},
-      {q:"For 1/(x − 3), the vertical asymptote is:",o:["x = 3","y = 3","y = 0"],a:0,e:"The denominator is zero at x = 3."},
-      {q:"If f(x) = 3x + 6, its inverse is:",o:["(x − 6)/3","3x − 6","(x + 6)/3"],a:0,e:"Set y = 3x + 6 and rearrange for x."}
-    ],
-    [
-      {q:"A full turn in radians is:",o:["π","2π","4π"],a:1,e:"360° equals 2π radians."},
-      {q:"For sin x = 0 on 0 ≤ x < 2π, one solution is:",o:["π/2","π","π/3"],a:1,e:"Sine is zero at 0 and π in this half-open interval."},
-      {q:"Which identity is always true?",o:["sin²x + cos²x = 1","sin x + cos x = 1","tan x = sin x + cos x"],a:0,e:"This is the fundamental Pythagorean identity."},
-      {q:"The area of a triangle with sides a, b and included angle C is:",o:["ab sin C","½ab sin C","½(a + b)sin C"],a:1,e:"The formula is one half times two sides times the sine of the included angle."},
-      {q:"If a·b = 0 for two non-zero vectors, they are:",o:["parallel","perpendicular","equal"],a:1,e:"The scalar product is zero when the angle is 90°."}
-    ],
-    [
-      {q:"Which measure is usually more resistant to outliers?",o:["Mean","Median","Range"],a:1,e:"The median depends on position, not the magnitude of extreme values."},
-      {q:"P(A|B) equals:",o:["P(A∩B)/P(B)","P(A)+P(B)","P(A)P(B) always"],a:0,e:"This is the definition when P(B) > 0."},
-      {q:"The probabilities in a discrete distribution sum to:",o:["0","1","100"],a:1,e:"All possible outcomes together have probability 1."},
-      {q:"For X ~ B(8, 0.25), the mean is:",o:["2","4","6"],a:0,e:"The binomial mean is np = 8 × 0.25 = 2."},
-      {q:"For a standard normal variable, the mean is:",o:["−1","0","1"],a:1,e:"The standard normal distribution has mean 0 and standard deviation 1."}
-    ],
-    [
-      {q:"The derivative of x³ is:",o:["x²","3x²","3x"],a:1,e:"Apply the power rule."},
-      {q:"A stationary point can occur where:",o:["f′(x) = 0","f(x) = 0 only","f′′(x) = 0 only"],a:0,e:"A differentiable stationary point has gradient zero."},
-      {q:"An antiderivative of 2x is:",o:["x² + C","2 + C","x + C"],a:0,e:"Differentiating x² gives 2x."},
-      {q:"The definite integral represents:",o:["always positive area","signed area","the gradient"],a:1,e:"Area below the x-axis contributes negatively."},
-      {q:"Solving dy/dx = 3y by separation gives:",o:["y = Ce³ˣ","y = 3x + C","y = Cx³"],a:0,e:"Separate dy/y = 3dx and integrate."}
-    ]
-  ];
+  const TOTAL_STEPS = topics.reduce(
+    (total, topic) => total + topic.lessons.length * 3 + 1,
+    0
+  );
 
-  const state = {
-    topicIndex: 0,
-    lessonIndex: 0,
-    view: "home",
-    answers: {},
-    completed: {},
-    mistakes: [],
-    quizTopic: null,
-    quizIndex: 0,
-    quizAnswers: [],
-    quizDone: false
-  };
-
-  function load() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (saved && typeof saved === "object") {
-        Object.assign(state, saved);
-      }
-    } catch (_) {}
+  function freshProgress() {
+    return {
+      completed: [],
+      mistakes: [],
+      scores: {},
+      totalCorrect: 0,
+      totalAnswered: 0
+    };
   }
 
-  function save() {
+  function loadProgress() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (_) {
-      const el = document.querySelector("#ib-maths-aa-hl-mount .hl-status");
-      if (el) {
-        el.textContent = "Progress could not be saved in this browser.";
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+      if (!saved || typeof saved !== "object") {
+        return freshProgress();
       }
+
+      return {
+        ...freshProgress(),
+        ...saved,
+        completed: Array.isArray(saved.completed) ? saved.completed : [],
+        mistakes: Array.isArray(saved.mistakes) ? saved.mistakes : [],
+        scores: saved.scores && typeof saved.scores === "object"
+          ? saved.scores
+          : {}
+      };
+    } catch {
+      return freshProgress();
     }
   }
 
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, c => ({
+  let progress = loadProgress();
+  let mountElement = null;
+  let activeNode = null;
+  let quiz = null;
+  let currentView = "path";
+  let currentTopicId = null;
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (error) {
+      console.warn("Could not save pathway progress:", error);
+    }
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
-      "'": "&#39;"
-    }[c]));
+      "'": "&#039;"
+    })[character]);
   }
 
-  function mountNode(target) {
-    return typeof target === "string"
-      ? document.querySelector(target)
-      : target;
+  function formatNumber(value) {
+    if (!Number.isFinite(value)) return String(value);
+    if (Number.isInteger(value)) return String(value);
+    return Number(value.toFixed(3)).toString();
   }
 
-  function progressCount() {
-    return Object.keys(state.completed).filter(k => state.completed[k]).length;
-  }
+  function shuffle(items) {
+    const result = [...items];
 
-  function key(t, l) {
-    return `${t}:${l}`;
-  }
-
-  function unlocked(t, l) {
-    if (t === 0 && l === 0) return true;
-
-    if (l > 0) {
-      return !!state.completed[key(t, l - 1)];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
     }
 
-    return !!state.completed[key(t - 1, topics[t - 1].lessons.length - 1)];
+    return result;
   }
 
-  function render(target) {
-    const root = mountNode(target || state.mount || "#ib-maths-aa-hl-mount");
-    if (!root) return;
+  function makeQuestion(
+    prompt,
+    answer,
+    explanation,
+    unit,
+    tolerance = 0.0001
+  ) {
+    const correct = Number(answer);
+    const offsets = [1, -1, 2, -2, 3, -3, 5, -5, 10, -10, 0.5, -0.5];
+    const options = [correct];
 
-    state.mount = typeof target === "string" ? target : state.mount;
+    for (const offset of shuffle(offsets)) {
+      const candidate = Number((correct + offset).toFixed(3));
 
-    root.innerHTML = `
-      <style>
-        #ib-maths-aa-hl-mount,.ib-maths-aa-hl{
-          --hl-ink:#383447;
-          --hl-muted:#777286;
-          --hl-line:#eee7ed;
-          color:var(--hl-ink);
-          font-family:Nunito,Arial,sans-serif
-        }
-        .hl-shell{
-          background:#fff;
-          border:1px solid var(--hl-line);
-          border-radius:20px;
-          padding:clamp(16px,3vw,26px);
-          box-shadow:0 6px 22px rgba(66,48,75,.06)
-        }
-        .hl-top{
-          display:flex;
-          justify-content:space-between;
-          align-items:flex-start;
-          gap:14px;
-          flex-wrap:wrap
-        }
-        .hl-kicker{
-          font-size:11px;
-          letter-spacing:1.3px;
-          text-transform:uppercase;
-          color:#9b7191;
-          font-weight:900
-        }
-        .hl-title{
-          font:30px 'Patrick Hand',cursive;
-          margin:3px 0 6px
-        }
-        .hl-muted{
-          color:var(--hl-muted);
-          line-height:1.55
-        }
-        .hl-progress{
-          height:8px;
-          background:#f3edf3;
-          border-radius:20px;
-          overflow:hidden;
-          margin:12px 0 18px
-        }
-        .hl-progress span{
-          display:block;
-          height:100%;
-          background:#b88ca9;
-          border-radius:20px
-        }
-        .hl-grid{
-          display:grid;
-          grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-          gap:12px;
-          margin-top:18px
-        }
-        .hl-card{
-          border:1px solid var(--hl-line);
-          border-radius:15px;
-          padding:16px;
-          background:#fff
-        }
-        .hl-card h3{
-          margin:0 0 6px;
-          font-size:16px
-        }
-        .hl-btn{
-          border:1px solid #e8dce8;
-          background:#fff;
-          color:var(--hl-ink);
-          border-radius:999px;
-          padding:9px 14px;
-          font:700 13px Nunito,Arial;
-          cursor:pointer
-        }
-        .hl-btn.primary{
-          background:#876b91;
-          color:#fff;
-          border-color:#876b91
-        }
-        .hl-btn:disabled{
-          opacity:.42;
-          cursor:not-allowed
-        }
-        .hl-actions{
-          display:flex;
-          gap:8px;
-          flex-wrap:wrap;
-          margin-top:16px
-        }
-        .hl-tag{
-          font-size:11px;
-          color:#8d7188;
-          background:#f8eff5;
-          border-radius:99px;
-          padding:4px 8px;
-          display:inline-block
-        }
-        .hl-lesson{
-          padding:14px 0;
-          border-bottom:1px solid var(--hl-line)
-        }
-        .hl-lesson:last-child{
-          border:0
-        }
-        .hl-copy{
-          white-space:pre-line;
-          line-height:1.7
-        }
-        .hl-example{
-          background:#f8f5fa;
-          border-left:3px solid #b88ca9;
-          border-radius:8px;
-          padding:12px 14px;
-          margin-top:12px;
-          line-height:1.6
-        }
-        .hl-option{
-          display:block;
-          width:100%;
-          text-align:left;
-          border:1px solid var(--hl-line);
-          background:#fff;
-          border-radius:11px;
-          padding:12px;
-          margin:8px 0;
-          cursor:pointer;
-          color:var(--hl-ink)
-        }
-        .hl-option.selected{
-          border-color:#9c78a0;
-          background:#f8f1f8
-        }
-        .hl-feedback{
-          background:#f4f8f4;
-          border-radius:10px;
-          padding:12px;
-          margin-top:12px;
-          line-height:1.5
-        }
-        .hl-status{
-          font-size:12px;
-          color:var(--hl-muted);
-          margin-top:12px
-        }
-        @media(max-width:600px){
-          .hl-shell{padding:15px}
-          .hl-title{font-size:26px}
-        }
-      </style>
+      if (
+        !options.some(value =>
+          Math.abs(value - candidate) < tolerance
+        )
+      ) {
+        options.push(candidate);
+      }
 
-      <section class="hl-shell">
-        <div class="hl-top">
+      if (options.length === 4) break;
+    }
+
+    let fallback = 1;
+
+    while (options.length < 4) {
+      const candidate = Number((correct + fallback * 7).toFixed(3));
+
+      if (!options.includes(candidate)) {
+        options.push(candidate);
+      }
+
+      fallback++;
+    }
+
+    const shuffled = shuffle(options);
+
+    return {
+      prompt,
+      answer: correct,
+      explanation,
+      unit,
+      tolerance,
+      choices: shuffled.map(formatNumber),
+      correctIndex: shuffled.findIndex(
+        value => Math.abs(value - correct) <= tolerance
+      )
+    };
+  }
+
+  function factorial(n) {
+    let result = 1;
+
+    for (let i = 2; i <= n; i++) {
+      result *= i;
+    }
+
+    return result;
+  }
+
+  function combination(n, r) {
+    return factorial(n) / (factorial(r) * factorial(n - r));
+  }
+
+  function toSuperscript(number) {
+    const digits = {
+      "-": "⁻",
+      "0": "⁰",
+      "1": "¹",
+      "2": "²",
+      "3": "³",
+      "4": "⁴",
+      "5": "⁵",
+      "6": "⁶",
+      "7": "⁷",
+      "8": "⁸",
+      "9": "⁹"
+    };
+
+    return String(number)
+      .split("")
+      .map(char => digits[char] || char)
+      .join("");
+  }
+
+  /*
+   * Question generator.
+   * Assessments cycle through all five lessons in a topic.
+   */
+
+  function generateQuestion(topicId, lessonIndex, n) {
+    const k = n + 1;
+    const variant = k % 5;
+
+    if (topicId === "A") {
+      if (lessonIndex === 0) {
+        const a = 2 + (k % 7);
+        const d = 2 + (k % 5);
+        const term = 4 + (k % 8);
+        const answer = a + (term - 1) * d;
+
+        return makeQuestion(
+          `An arithmetic sequence has first term ${a} and common difference ${d}. Find its ${term}th term.`,
+          answer,
+          `Use uₙ = a + (n − 1)d.
+
+u${term} = ${a} + (${term} − 1) × ${d} = ${answer}.`,
+          "Arithmetic sequences"
+        );
+      }
+
+      if (lessonIndex === 1) {
+        const a = 2 + (k % 5);
+        const r = 2 + (k % 2);
+        const term = 3 + (k % 4);
+        const answer = a * r ** (term - 1);
+
+        return makeQuestion(
+          `A geometric sequence has first term ${a} and common ratio ${r}. Find its ${term}th term.`,
+          answer,
+          `Use uₙ = arⁿ⁻¹.
+
+u${term} = ${a} × ${r}⁽${term}⁻¹⁾ = ${answer}.`,
+          "Geometric sequences"
+        );
+      }
+
+      if (lessonIndex === 2) {
+        const power = 2 + (k % 6);
+        const base = variant % 2 ? 2 : 3;
+        const answer = power;
+
+        return makeQuestion(
+          `Solve ${base}ˣ = ${base ** power}. Find x.`,
+          answer,
+          `Since ${base}⁽${power}⁾ = ${base ** power}, x = ${power}.`,
+          "Exponents and logarithms"
+        );
+      }
+
+      if (lessonIndex === 3) {
+        const nValue = 5 + (k % 5);
+        const r = 2 + (k % 2);
+        const answer = combination(nValue, r);
+
+        return makeQuestion(
+          `How many ways can ${r} items be selected from ${nValue} different items if order does not matter?`,
+          answer,
+          `Use combinations:
+
+ⁿCᵣ = n!/[r!(n − r)!]
+
+${nValue}C${r} = ${answer}.`,
+          "Counting principles"
+        );
+      }
+
+      const x = 2 + (k % 5);
+      const answer = x * x + 5 * x + 6;
+
+      return makeQuestion(
+        `Expand (x + 2)(x + 3), then evaluate the resulting expression at x = ${x}.`,
+        answer,
+        `(x + 2)(x + 3) = x² + 5x + 6.
+
+Substitute x = ${x}:
+
+${x * x} + ${5 * x} + 6 = ${answer}.`,
+        "Proof and algebra"
+      );
+    }
+
+    if (topicId === "B") {
+      if (lessonIndex === 0) {
+        const a = 2 + (k % 6);
+        const b = 1 + (k % 7);
+        const x = 2 + (k % 5);
+        const answer = a * x + b;
+
+        return makeQuestion(
+          `If f(x) = ${a}x + ${b}, find f(${x}).`,
+          answer,
+          `Substitute x = ${x}:
+
+f(${x}) = ${a} × ${x} + ${b} = ${answer}.`,
+          "Functions"
+        );
+      }
+
+      if (lessonIndex === 1) {
+        const r1 = 1 + (k % 5);
+        const r2 = r1 + 2;
+        const answer = r1 + r2;
+
+        return makeQuestion(
+          `A quadratic has roots ${r1} and ${r2}. What is the sum of its roots?`,
+          answer,
+          `Using α + β = −b/a, add the roots:
+
+${r1} + ${r2} = ${answer}.`,
+          "Quadratic functions"
+        );
+      }
+
+      if (lessonIndex === 2) {
+        const shift = 1 + (k % 6);
+
+        return makeQuestion(
+          `For f(x) = 1/(x − ${shift}) + 3, what is the x-coordinate of its vertical asymptote?`,
+          shift,
+          `The denominator is zero when:
+
+x − ${shift} = 0
+
+Therefore x = ${shift}.`,
+          "Rational functions"
+        );
+      }
+
+      if (lessonIndex === 3) {
+        const shift = 1 + (k % 6);
+
+        return makeQuestion(
+          `The graph y = f(x) is translated ${shift} units to the right. What value of a is used in y = f(x − a)?`,
+          shift,
+          `A translation ${shift} units to the right is represented by:
+
+y = f(x − ${shift}).`,
+          "Transformations"
+        );
+      }
+
+      const initial = 100 + (k % 5) * 10;
+      const rate = 5 + (k % 4);
+      const answer = Number((initial * (1 + rate / 100)).toFixed(2));
+
+      return makeQuestion(
+        `A quantity starts at ${initial} and grows by ${rate}% per year. Find its value after 1 year, to 2 decimal places.`,
+        answer,
+        `Use the exponential model y = A(1 + r)ᵗ.
+
+After 1 year: ${initial} × (1 + ${rate}/100) = ${answer}.`,
+        "Modelling with functions",
+        0.011
+      );
+    }
+
+    if (topicId === "C") {
+      if (lessonIndex === 0) {
+        const a = [1, 2, 3][k % 3];
+        const b = [2, 1, 2][k % 3];
+        const c = [2, 2, 1][k % 3];
+        const answer = a * a + b * b + c * c;
+
+        return makeQuestion(
+          `Find |v|² for the vector v = (${a}, ${b}, ${c}).`,
+          answer,
+          `|v|² = v₁² + v₂² + v₃²
+
+= ${a}² + ${b}² + ${c}² = ${answer}.`,
+          "Vectors"
+        );
+      }
+
+      if (lessonIndex === 1) {
+        const r = 2 + (k % 6);
+        const theta = 2;
+        const answer = r * theta;
+
+        return makeQuestion(
+          `A sector has radius ${r} cm and angle 2 radians. Find its arc length.`,
+          answer,
+          `Use s = rθ.
+
+s = ${r} × 2 = ${answer} cm.`,
+          "Trigonometry"
+        );
+      }
+
+      if (lessonIndex === 2) {
+        const angle = 30 + (k % 4) * 15;
+        const answer = Number(
+          Math.sin(angle * Math.PI / 180).toFixed(3)
+        );
+
+        return makeQuestion(
+          `Find sin(${angle}°), to 3 decimal places.`,
+          answer,
+          `sin(${angle}°) ≈ ${answer}.`,
+          "Circular functions",
+          0.0011
+        );
+      }
+
+      if (lessonIndex === 3) {
+        const theta = 15 + (k % 4) * 10;
+        const answer = Number(
+          (2 * Math.sin(theta * Math.PI / 180) *
+            Math.cos(theta * Math.PI / 180)).toFixed(3)
+        );
+
+        return makeQuestion(
+          `Using sin 2θ = 2 sin θ cos θ, find sin(2 × ${theta}°), to 3 decimal places.`,
+          answer,
+          `sin(2 × ${theta}°) = sin(${2 * theta}°) ≈ ${answer}.`,
+          "Trigonometric identities",
+          0.0011
+        );
+      }
+
+      const a = 3 + (k % 5);
+      const b = 4;
+      const c = 12;
+      const answer = Math.sqrt(a * a + b * b + c * c);
+
+      return makeQuestion(
+        `A cuboid has sides ${a}, ${b} and ${c}. Find its space diagonal, to 3 decimal places.`,
+        Number(answer.toFixed(3)),
+        `Use the 3D Pythagorean theorem:
+
+d = √(${a}² + ${b}² + ${c}²) = √${a * a + b * b + c * c} ≈ ${answer.toFixed(3)}.`,
+        "Geometry in 3D",
+        0.0011
+      );
+    }
+
+    if (topicId === "D") {
+      if (lessonIndex === 0) {
+        const a = 2 + (k % 5);
+        const values = [a, a + 2, a + 4, a + 6];
+        const answer = values.reduce((sum, value) => sum + value, 0) / 4;
+
+        return makeQuestion(
+          `Find the mean of ${values.join(", ")}.`,
+          answer,
+          `Mean = (${values.join(" + ")}) ÷ 4 = ${answer}.`,
+          "Descriptive statistics"
+        );
+      }
+
+      if (lessonIndex === 1) {
+        const pA = 2 + (k % 5);
+        const pB = 3 + (k % 4);
+        const pAB = 1 + (k % 2);
+        const answer = Number(((pA + pB - pAB) / 10).toFixed(2));
+
+        return makeQuestion(
+          `P(A) = ${pA}/10, P(B) = ${pB}/10 and P(A ∩ B) = ${pAB}/10. Find P(A ∪ B).`,
+          answer,
+          `Use the addition rule:
+
+P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+
+= ${pA}/10 + ${pB}/10 − ${pAB}/10 = ${answer}.`,
+          "Probability",
+          0.0011
+        );
+      }
+
+      if (lessonIndex === 2) {
+        const nValue = 4 + (k % 5);
+        const p = 0.5;
+        const r = 2;
+        const answer = combination(nValue, r) * p ** r * (1 - p) ** (nValue - r);
+
+        return makeQuestion(
+          `For X ~ B(${nValue}, 0.5), find P(X = 2), to 3 decimal places.`,
+          Number(answer.toFixed(3)),
+          `Use the binomial formula:
+
+P(X = r) = ⁿCᵣ pʳ(1 − p)ⁿ⁻ʳ
+
+P(X = 2) ≈ ${answer.toFixed(3)}.`,
+          "Discrete distributions",
+          0.0011
+        );
+      }
+
+      if (lessonIndex === 3) {
+        const mean = 10 + (k % 10);
+        const sd = 2;
+        const x = mean + sd;
+
+        return makeQuestion(
+          `A normal distribution has mean ${mean} and standard deviation ${sd}. Find the z-score for x = ${x}.`,
+          1,
+          `z = (x − μ)/σ
+
+z = (${x} − ${mean})/${sd} = 1.`,
+          "Normal distribution"
+        );
+      }
+
+      const nValue = 20;
+      const observed = 15 + (k % 3);
+      const answer = 0.05;
+
+      return makeQuestion(
+        `A hypothesis test uses significance level α = 0.05 and gives p-value 0.03. What is the correct decision value (1 = reject H₀, 0 = do not reject H₀)?`,
+        1,
+        `Since p-value 0.03 < α = 0.05, reject H₀.`,
+        "Hypothesis testing"
+      );
+    }
+
+    if (topicId === "E") {
+      if (lessonIndex === 0) {
+        const power = 2 + (k % 5);
+        const x = 2;
+        const answer = power * x ** (power - 1);
+
+        return makeQuestion(
+          `For f(x) = x${toSuperscript(power)}, find f'(${x}).`,
+          answer,
+          `The power rule gives:
+
+f'(x) = ${power}x${toSuperscript(power - 1)}
+
+At x = ${x}, the answer is ${answer}.`,
+          "Principles of differentiation"
+        );
+      }
+
+      if (lessonIndex === 1) {
+        const a = 2 + (k % 5);
+        const b = 1 + (k % 4);
+        const x = 2;
+        const answer = 2 * a * x + b;
+
+        return makeQuestion(
+          `Differentiate f(x) = ${a}x² + ${b}x and find f'(${x}).`,
+          answer,
+          `f'(x) = ${2 * a}x + ${b}.
+
+Substituting x = ${x} gives ${answer}.`,
+          "Techniques of differentiation"
+        );
+      }
+
+      if (lessonIndex === 2) {
+        const a = 1 + (k % 5);
+
+        return makeQuestion(
+          `For f(x) = x² − ${2 * a}x + ${a * a}, what is the x-coordinate of its stationary point?`,
+          a,
+          `f'(x) = 2x − ${2 * a}.
+
+Set f'(x) = 0:
+
+2x = ${2 * a}
+
+x = ${a}.`,
+          "Stationary points and optimisation"
+        );
+      }
+
+      if (lessonIndex === 3) {
+        const power = 2 + (k % 5);
+
+        return makeQuestion(
+          `Evaluate ∫ ${power}x${toSuperscript(power - 1)} dx. What is the coefficient of x${toSuperscript(power)} in the answer?`,
+          1,
+          `Increase the power by 1 and divide by the new power.
+
+The antiderivative is:
+
+x${toSuperscript(power)} + C
+
+The coefficient is 1.`,
+          "Techniques of integration"
+        );
+      }
+
+      const lower = 1 + (k % 4);
+      const upper = lower + 2;
+      const answer = upper * upper - lower * lower;
+
+      return makeQuestion(
+        `Evaluate ∫ from ${lower} to ${upper} of 2x dx.`,
+        answer,
+        `An antiderivative of 2x is x².
+
+Evaluate:
+
+${upper}² − ${lower}² = ${answer}.`,
+        "Kinematics and calculus"
+      );
+    }
+
+    return makeQuestion(
+      "What is 2 + 2?",
+      4,
+      "2 + 2 = 4.",
+      "Mathematics"
+    );
+  }
+
+  function nodeId(topicId, lessonIndex, type, round) {
+    if (type === "assessment") {
+      return `${topicId}-assessment`;
+    }
+
+    if (type === "lesson") {
+      return `${topicId}-${lessonIndex}-lesson`;
+    }
+
+    return `${topicId}-${lessonIndex}-practice-${round}`;
+  }
+
+  function getTopic(topicId) {
+    return topics.find(topic => topic.id === topicId);
+  }
+
+  function buildNodes() {
+    const result = [];
+
+    topics.forEach(topic => {
+      topic.lessons.forEach((lesson, index) => {
+        result.push({
+          id: nodeId(topic.id, index, "lesson"),
+          topic: topic.id,
+          lessonIndex: index,
+          type: "lesson",
+          title: lesson.title
+        });
+
+        result.push({
+          id: nodeId(topic.id, index, "practice", 1),
+          topic: topic.id,
+          lessonIndex: index,
+          type: "practice",
+          round: 1,
+          title: "Practice round 1"
+        });
+
+        result.push({
+          id: nodeId(topic.id, index, "practice", 2),
+          topic: topic.id,
+          lessonIndex: index,
+          type: "practice",
+          round: 2,
+          title: "Practice round 2"
+        });
+      });
+
+      result.push({
+        id: nodeId(topic.id, 0, "assessment"),
+        topic: topic.id,
+        type: "assessment",
+        title: `${topic.name} assessment`
+      });
+    });
+
+    return result;
+  }
+
+  const allNodes = buildNodes();
+
+  function isComplete(id) {
+    return progress.completed.includes(id);
+  }
+
+  function getNodeIndex(id) {
+    return allNodes.findIndex(node => node.id === id);
+  }
+
+  function isUnlocked(index) {
+    return index === 0 ||
+      (index > 0 && isComplete(allNodes[index - 1].id));
+  }
+
+  function markComplete(id) {
+    if (!isComplete(id)) {
+      progress.completed.push(id);
+      saveProgress();
+    }
+  }
+
+  function topicNodes(topicId) {
+    return allNodes.filter(node => node.topic === topicId);
+  }
+
+  function topicCompletion(topicId) {
+    const nodes = topicNodes(topicId);
+
+    return Math.round(
+      nodes.filter(node => isComplete(node.id)).length /
+      nodes.length * 100
+    );
+  }
+
+  function completionPercentage() {
+    return Math.round(
+      progress.completed.length / allNodes.length * 100
+    );
+  }
+
+  /*
+   * Styles
+   */
+
+  function injectStyles() {
+    if (document.getElementById("ib-maths-aa-styles")) return;
+
+    const style = document.createElement("style");
+    style.id = "ib-maths-aa-styles";
+
+    style.textContent = `
+      #ib-maths-aa-mount {
+        color:#383447;
+        font-family:Nunito,Arial,sans-serif;
+      }
+
+      #ib-maths-aa-mount * {
+        box-sizing:border-box;
+      }
+
+      #ib-maths-aa-mount h1,
+      #ib-maths-aa-mount h2,
+      #ib-maths-aa-mount h3 {
+        font-family:"Patrick Hand",Nunito,cursive;
+        font-weight:400;
+      }
+
+      #ib-maths-aa-mount .math-wrap {
+        max-width:1100px;
+        margin:0 auto;
+        padding:4px 0 24px;
+      }
+
+      #ib-maths-aa-mount .math-topbar {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        flex-wrap:wrap;
+        margin:12px 0 20px;
+      }
+
+      #ib-maths-aa-mount .math-panel,
+      #ib-maths-aa-mount .math-progress-card,
+      #ib-maths-aa-mount .math-topic-card {
+        background:#fff;
+        border:1px solid #eee4ed;
+        border-radius:20px;
+        padding:22px;
+        box-shadow:0 8px 24px rgba(58,45,65,.035);
+      }
+
+      #ib-maths-aa-mount .math-progress-card {
+        margin-bottom:22px;
+      }
+
+      #ib-maths-aa-mount .math-muted {
+        color:#817b91;
+        font-size:.96rem;
+        line-height:1.55;
+      }
+
+      #ib-maths-aa-mount .math-eyebrow {
+        color:#a47798;
+        font-size:.76rem;
+        letter-spacing:.13em;
+        font-weight:900;
+        text-transform:uppercase;
+      }
+
+      #ib-maths-aa-mount .math-path-title {
+        font-size:2rem;
+        line-height:1.1;
+        margin:7px 0 8px;
+      }
+
+      #ib-maths-aa-mount .math-main-title {
+        font-size:2.25rem;
+        margin:6px 0;
+      }
+
+      #ib-maths-aa-mount .math-progress-track {
+        height:9px;
+        border-radius:20px;
+        background:#f1ebf1;
+        overflow:hidden;
+        margin-top:11px;
+      }
+
+      #ib-maths-aa-mount .math-progress-fill {
+        height:100%;
+        background:#bd83a5;
+        border-radius:inherit;
+        transition:width .2s ease;
+      }
+
+      #ib-maths-aa-mount .math-topic-grid {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:14px;
+      }
+
+      #ib-maths-aa-mount .math-topic-card {
+        min-height:235px;
+        display:flex;
+        flex-direction:column;
+        gap:12px;
+      }
+
+      #ib-maths-aa-mount .math-topic-card h3 {
+        font-family:Nunito,Arial,sans-serif;
+        font-size:1.12rem;
+        font-weight:900;
+        margin:0;
+      }
+
+      #ib-maths-aa-mount .math-topic-pill {
+        display:inline-flex;
+        align-items:center;
+        border-radius:30px;
+        padding:5px 11px;
+        background:#f7edf4;
+        color:#a47798;
+        font-size:.78rem;
+        width:max-content;
+      }
+
+      #ib-maths-aa-mount .math-topic-actions {
+        display:flex;
+        gap:8px;
+        flex-wrap:wrap;
+        margin-top:auto;
+      }
+
+      #ib-maths-aa-mount .math-button {
+        border:1px solid #876b91;
+        border-radius:30px;
+        padding:11px 17px;
+        background:#876b91;
+        color:#fff;
+        font:inherit;
+        font-weight:800;
+        cursor:pointer;
+      }
+
+      #ib-maths-aa-mount .math-button.secondary {
+        background:#fff;
+        color:#494456;
+        border-color:#e8dce8;
+      }
+
+      #ib-maths-aa-mount .math-button:disabled {
+        opacity:.45;
+        cursor:not-allowed;
+      }
+
+      #ib-maths-aa-mount .math-topic-heading {
+        display:flex;
+        align-items:flex-start;
+        gap:14px;
+        margin:8px 0 22px;
+      }
+
+      #ib-maths-aa-mount .math-topic-letter {
+        width:46px;
+        height:46px;
+        flex:0 0 46px;
+        border-radius:15px;
+        display:grid;
+        place-items:center;
+        font-weight:900;
+        font-size:1.15rem;
+      }
+
+      #ib-maths-aa-mount .math-topic-heading h2 {
+        font-family:Nunito,Arial,sans-serif;
+        font-size:1.45rem;
+        font-weight:900;
+        margin:2px 0 5px;
+      }
+
+      #ib-maths-aa-mount .math-step-list {
+        display:flex;
+        flex-direction:column;
+        gap:0;
+      }
+
+      #ib-maths-aa-mount .math-step {
+        display:grid;
+        grid-template-columns:minmax(0,1fr) auto;
+        gap:16px;
+        align-items:center;
+        padding:17px 0;
+        border-top:1px solid #eee7ed;
+      }
+
+      #ib-maths-aa-mount .math-step:last-child {
+        border-bottom:1px solid #eee7ed;
+      }
+
+      #ib-maths-aa-mount .math-step h3 {
+        font-family:Nunito,Arial,sans-serif;
+        font-size:1.08rem;
+        font-weight:900;
+        margin:0 0 5px;
+      }
+
+      #ib-maths-aa-mount .math-step p {
+        margin:0;
+        color:#817b91;
+        line-height:1.5;
+      }
+
+      #ib-maths-aa-mount .math-step-actions {
+        display:flex;
+        gap:8px;
+        flex-wrap:wrap;
+        justify-content:flex-end;
+      }
+
+      #ib-maths-aa-mount .math-step-actions .math-button {
+        min-width:118px;
+      }
+
+      #ib-maths-aa-mount .math-step.locked {
+        opacity:.55;
+      }
+
+      #ib-maths-aa-mount .math-assessment-box {
+        border:1px solid #e6d9e8;
+        background:#fbf7fb;
+        border-radius:17px;
+        padding:18px;
+        margin-top:22px;
+      }
+
+      #ib-maths-aa-mount .math-assessment-box h3 {
+        font-family:Nunito,Arial,sans-serif;
+        font-weight:900;
+        margin:6px 0;
+      }
+
+      #ib-maths-aa-mount .math-explanation {
+        white-space:pre-line;
+        line-height:1.85;
+        color:#494456;
+        font-size:1rem;
+      }
+
+      #ib-maths-aa-mount .math-question {
+        font-size:1.12rem;
+        line-height:1.65;
+        font-weight:800;
+        margin:20px 0;
+      }
+
+      #ib-maths-aa-mount .math-choice {
+        display:block;
+        width:100%;
+        text-align:left;
+        padding:14px 16px;
+        margin:9px 0;
+        border:1px solid #eee7ed;
+        background:#fff;
+        border-radius:13px;
+        color:#383447;
+        font:inherit;
+        cursor:pointer;
+      }
+
+      #ib-maths-aa-mount .math-choice:hover:not(:disabled) {
+        border-color:#bd83a5;
+        background:#fcf7fa;
+      }
+
+      #ib-maths-aa-mount .math-choice.correct {
+        border-color:#7d9e89;
+        background:#edf5ef;
+      }
+
+      #ib-maths-aa-mount .math-choice.incorrect {
+        border-color:#d49a9a;
+        background:#fbefef;
+      }
+
+      #ib-maths-aa-mount .math-feedback {
+        border-radius:13px;
+        padding:15px;
+        margin-top:15px;
+        line-height:1.65;
+        background:#f5f0f6;
+      }
+
+      #ib-maths-aa-mount .math-feedback.good {
+        background:#edf5ef;
+      }
+
+      #ib-maths-aa-mount .math-feedback.bad {
+        background:#fbefef;
+      }
+
+      #ib-maths-aa-mount .math-question-count {
+        color:#817b91;
+        font-weight:800;
+        font-size:.9rem;
+      }
+
+      #ib-maths-aa-mount .math-actions {
+        display:flex;
+        gap:9px;
+        flex-wrap:wrap;
+        margin-top:18px;
+      }
+
+      #ib-maths-aa-mount .math-stat-grid {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:10px;
+        margin:16px 0;
+      }
+
+      #ib-maths-aa-mount .math-stat {
+        background:#f8f4f8;
+        border-radius:13px;
+        padding:14px;
+        text-align:center;
+      }
+
+      #ib-maths-aa-mount .math-stat strong {
+        display:block;
+        font-size:1.45rem;
+      }
+
+      #ib-maths-aa-mount .math-small {
+        font-size:.85rem;
+        color:#817b91;
+      }
+
+      #ib-maths-aa-mount .math-mistake {
+        border-bottom:1px solid #eee7ed;
+        padding:14px 0;
+      }
+
+      @media(max-width:850px) {
+        #ib-maths-aa-mount .math-topic-grid {
+          grid-template-columns:repeat(2,minmax(0,1fr));
+        }
+      }
+
+      @media(max-width:560px) {
+        #ib-maths-aa-mount .math-topic-grid {
+          grid-template-columns:1fr;
+        }
+
+        #ib-maths-aa-mount .math-panel,
+        #ib-maths-aa-mount .math-progress-card,
+        #ib-maths-aa-mount .math-topic-card {
+          padding:17px;
+        }
+
+        #ib-maths-aa-mount .math-step {
+          grid-template-columns:1fr;
+          gap:10px;
+        }
+
+        #ib-maths-aa-mount .math-step-actions {
+          justify-content:flex-start;
+        }
+
+        #ib-maths-aa-mount .math-stat-grid {
+          grid-template-columns:1fr;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  /*
+   * Main pathway screen
+   */
+
+  function renderPath() {
+    currentView = "path";
+    activeNode = null;
+    quiz = null;
+    currentTopicId = null;
+
+    const percent = completionPercentage();
+
+    const cards = topics.map(topic => {
+      const done = topicCompletion(topic.id);
+      const nodes = topicNodes(topic.id);
+      const completed = nodes.filter(node => isComplete(node.id)).length;
+
+      return `
+        <article class="math-topic-card">
+          <span class="math-topic-pill">Topic ${topic.id}</span>
+          <h3>${escapeHTML(topic.name)}</h3>
+          <p class="math-muted">${escapeHTML(topic.subtitle)}</p>
+          <div class="math-muted">${completed}/${nodes.length} steps completed</div>
+
+          <div class="math-progress-track">
+            <div class="math-progress-fill" style="width:${done}%"></div>
+          </div>
+
+          <div class="math-topic-actions">
+            <button class="math-button"
+              data-action="open-topic"
+              data-topic="${topic.id}">
+              Open topic
+            </button>
+
+            <button class="math-button secondary"
+              data-action="topic-check"
+              data-topic="${topic.id}">
+              Topic check
+            </button>
+          </div>
+        </article>`;
+    }).join("");
+
+    mountElement.innerHTML = `
+      <div class="math-wrap">
+
+        <div class="math-topbar">
           <div>
-            <div class="hl-kicker">IB Mathematics · Analysis and Approaches · HL</div>
-            <div class="hl-title">2029 Learning Pathway</div>
-            <div class="hl-muted">
+            <div class="math-eyebrow">
+              IB Mathematics · Analysis and Approaches · HL
+            </div>
+
+            <h1 class="math-main-title">2029 Learning Pathway</h1>
+
+            <div class="math-muted">
               Build understanding topic by topic, practise, and track your progress on this device.
             </div>
           </div>
-          <span class="hl-tag">Higher Level</span>
+
+          <span class="math-topic-pill">Higher Level</span>
         </div>
 
-        <div class="hl-progress">
-          <span style="width:${progressCount() / 25 * 100}%"></span>
-        </div>
+        <div class="math-progress-card">
+          <strong>Overall pathway progress</strong>
 
-        <div class="hl-muted">${progressCount()} of 25 lessons completed</div>
+          <span style="float:right;font-weight:900">
+            ${percent}%
+          </span>
 
-        <div class="hl-actions">
-          <button class="hl-btn" data-action="home">Pathway overview</button>
-          <button class="hl-btn" data-action="mistakes">
-            Review mistakes (${state.mistakes.length})
-          </button>
-          <button class="hl-btn" data-action="reset">Reset HL progress</button>
-        </div>
+          <div class="math-progress-track">
+            <div class="math-progress-fill" style="width:${percent}%"></div>
+          </div>
 
-        <div class="hl-status" aria-live="polite"></div>
-        <div class="hl-content">${renderView()}</div>
-      </section>
-    `;
+          <div class="math-muted" style="margin-top:9px">
+            ${progress.completed.length} of ${TOTAL_STEPS} learning steps completed
+          </div>
 
-    root.querySelectorAll("[data-action]").forEach(button => {
-      button.addEventListener("click", () => action(button.dataset.action));
-    });
+          <div class="math-actions">
+            <button class="math-button secondary" data-action="mistakes">
+              Review mistakes (${progress.mistakes.length})
+            </button>
 
-    root.querySelectorAll("[data-topic]").forEach(button => {
-      button.addEventListener("click", () => openTopic(+button.dataset.topic));
-    });
-
-    root.querySelectorAll("[data-lesson]").forEach(button => {
-      button.addEventListener("click", () => {
-        openLesson(+button.dataset.topic, +button.dataset.lesson);
-      });
-    });
-
-    root.querySelectorAll("[data-answer]").forEach(button => {
-      button.addEventListener("click", () => answer(+button.dataset.answer));
-    });
-
-    root.querySelectorAll("[data-quiz]").forEach(button => {
-      button.addEventListener("click", () => startQuiz(+button.dataset.quiz));
-    });
-
-    root.querySelectorAll("[data-next]").forEach(button => {
-      button.addEventListener("click", nextQuestion);
-    });
-
-    root.querySelectorAll("[data-finish]").forEach(button => {
-      button.addEventListener("click", finishLesson);
-    });
-  }
-
-  function renderView() {
-    if (state.view === "lesson") return renderLesson();
-    if (state.view === "quiz") return renderQuiz();
-    if (state.view === "mistakes") return renderMistakes();
-    if (state.view === "topic") return renderTopic();
-
-    return renderHome();
-  }
-
-  function renderHome() {
-    return `
-      <div class="hl-grid">
-        ${topics.map((topic, index) => {
-          const done = topic.lessons.filter((_, lessonIndex) => {
-            return state.completed[key(index, lessonIndex)];
-          }).length;
-
-          return `
-            <article class="hl-card">
-              <span class="hl-tag">Topic ${topic.id}</span>
-              <h3>${esc(topic.name)}</h3>
-              <p class="hl-muted">${esc(topic.subtitle)}</p>
-              <div class="hl-muted">${done}/5 lessons completed</div>
-
-              <div class="hl-actions">
-                <button class="hl-btn primary" data-topic="${index}">
-                  Open topic
-                </button>
-                <button class="hl-btn" data-quiz="${index}">
-                  Topic check
-                </button>
-              </div>
-            </article>
-          `;
-        }).join("")}
-      </div>
-    `;
-  }
-
-  function renderTopic() {
-    const topic = topics[state.topicIndex];
-
-    return `
-      <div class="hl-lesson">
-        <span class="hl-tag">Topic ${topic.id}</span>
-        <h3>${esc(topic.name)}</h3>
-        <p class="hl-muted">${esc(topic.subtitle)}</p>
-      </div>
-
-      ${topic.lessons.map((lesson, index) => `
-        <div class="hl-lesson">
-          <div class="hl-top">
-            <div>
-              <h3>${index + 1}. ${esc(lesson[0])}</h3>
-              <div class="hl-muted">
-                ${
-                  state.completed[key(state.topicIndex, index)]
-                    ? "Completed"
-                    : unlocked(state.topicIndex, index)
-                      ? "Ready to study"
-                      : "Complete the previous lesson to unlock"
-                }
-              </div>
-            </div>
-
-            <button
-              class="hl-btn ${unlocked(state.topicIndex, index) ? "primary" : ""}"
-              data-lesson="${index}"
-              data-topic="${state.topicIndex}"
-              ${unlocked(state.topicIndex, index) ? "" : "disabled"}
-            >
-              ${state.completed[key(state.topicIndex, index)] ? "Review" : "Study lesson"}
+            <button class="math-button secondary" data-action="reset-confirm">
+              Reset HL progress
             </button>
           </div>
         </div>
-      `).join("")}
 
-      <div class="hl-actions">
-        <button class="hl-btn" data-action="home">← All topics</button>
-        <button class="hl-btn primary" data-quiz="${state.topicIndex}">
-          Start topic check
-        </button>
-      </div>
-    `;
-  }
-
-  function renderLesson() {
-    const topic = topics[state.topicIndex];
-    const lesson = topic.lessons[state.lessonIndex];
-    const question = checks[state.topicIndex][state.lessonIndex];
-    const selected = state.answers[key(state.topicIndex, state.lessonIndex)];
-
-    return `
-      <div class="hl-lesson">
-        <span class="hl-tag">
-          Topic ${topic.id} · Lesson ${state.lessonIndex + 1} of 5
-        </span>
-
-        <h3>${esc(lesson[0])}</h3>
-        <p class="hl-copy">${esc(lesson[1])}</p>
-
-        <div class="hl-example">
-          <strong>Worked example</strong><br>
-          ${esc(lesson[2])}
+        <div class="math-topic-grid">
+          ${cards}
         </div>
-      </div>
 
-      <div class="hl-lesson">
-        <h3>Knowledge check</h3>
-        <p>${esc(question.q)}</p>
-
-        ${question.o.map((option, index) => `
-          <button
-            class="hl-option ${selected === index ? "selected" : ""}"
-            data-answer="${index}"
-          >
-            ${String.fromCharCode(65 + index)}. ${esc(option)}
-          </button>
-        `).join("")}
-
-        ${
-          selected !== undefined
-            ? `
-              <div class="hl-feedback">
-                <strong>${selected === question.a ? "Correct." : "Not quite."}</strong>
-                ${esc(question.e)}
-              </div>
-            `
-            : ""
-        }
-
-        <div class="hl-actions">
-          <button class="hl-btn primary" data-finish ${selected === undefined ? "disabled" : ""}>
-            Mark lesson complete
-          </button>
-          <button class="hl-btn" data-action="topic">Back to topic</button>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderQuiz() {
-    const topic = topics[state.quizTopic];
-    const questions = checks[state.quizTopic];
-
-    if (state.quizDone) {
-      const score = state.quizAnswers.filter((answer, index) => {
-        return answer === questions[index].a;
-      }).length;
-
-      return `
-        <h3>${esc(topic.name)} · Topic check complete</h3>
-        <p class="hl-title">${score} / ${questions.length}</p>
-
-        <p class="hl-muted">
-          ${
-            score === 5
-              ? "Excellent work."
-              : score >= 3
-                ? "Good progress. Review any missed ideas."
-                : "Use the lesson notes to revisit the key ideas, then try again."
-          }
+        <p class="math-muted" style="text-align:center;margin:24px 0 0">
+          IB Mathematics AA HL · Your progress is saved on this device.
         </p>
 
-        <div class="hl-actions">
-          <button class="hl-btn primary" data-action="topic">Back to topic</button>
-          <button class="hl-btn" data-action="home">All topics</button>
-        </div>
-      `;
+      </div>`;
+  }
+
+  /*
+   * Topic screen
+   */
+
+  function renderTopic(topicId) {
+    currentView = "topic";
+    activeNode = null;
+    quiz = null;
+    currentTopicId = topicId;
+
+    const topic = getTopic(topicId);
+
+    if (!topic) {
+      return renderPath();
     }
 
-    const index = state.quizIndex;
-    const question = questions[index];
-    const selected = state.quizAnswers[index];
+    const done = topicCompletion(topicId);
+    let lessonRows = "";
 
-    return `
-      <span class="hl-tag">
-        Topic ${topic.id} · Question ${index + 1} of ${questions.length}
-      </span>
+    topic.lessons.forEach((lesson, index) => {
+      const lessonId = nodeId(topicId, index, "lesson");
+      const p1Id = nodeId(topicId, index, "practice", 1);
+      const p2Id = nodeId(topicId, index, "practice", 2);
 
-      <div class="hl-progress">
-        <span style="width:${index / questions.length * 100}%"></span>
-      </div>
+      const lessonUnlocked = isUnlocked(getNodeIndex(lessonId));
+      const p1Unlocked = isUnlocked(getNodeIndex(p1Id));
+      const p2Unlocked = isUnlocked(getNodeIndex(p2Id));
 
-      <h3>${esc(question.q)}</h3>
+      lessonRows += `
+        <section class="math-panel" style="margin-bottom:14px">
 
-      ${question.o.map((option, optionIndex) => `
-        <button
-          class="hl-option ${selected === optionIndex ? "selected" : ""}"
-          data-answer="${optionIndex}"
-        >
-          ${String.fromCharCode(65 + optionIndex)}. ${esc(option)}
-        </button>
-      `).join("")}
-
-      ${
-        selected !== undefined
-          ? `
-            <div class="hl-feedback">
-              ${selected === question.a ? "Correct." : "Review this one."}
-              ${esc(question.e)}
+          <div class="math-step">
+            <div>
+              <h3>${index + 1}. ${escapeHTML(lesson.title)}</h3>
+              <p>
+                ${isComplete(lessonId)
+                  ? "Explanation completed"
+                  : "Study the explanation and key ideas"}
+              </p>
             </div>
 
-            <div class="hl-actions">
-              <button class="hl-btn primary" data-next>
-                ${index === questions.length - 1 ? "Finish check" : "Next question"}
+            <div class="math-step-actions">
+              <button class="math-button"
+                data-action="open-node"
+                data-node="${lessonId}"
+                ${lessonUnlocked ? "" : "disabled"}>
+                ${isComplete(lessonId) ? "Review lesson" : "Study lesson"}
               </button>
             </div>
-          `
-          : ""
-      }
-    `;
-  }
+          </div>
 
-  function renderMistakes() {
-    if (!state.mistakes.length) {
-      return `
-        <h3>No saved mistakes yet</h3>
-        <p class="hl-muted">
-          Incorrect knowledge-check answers will appear here for review.
-        </p>
-      `;
-    }
+          <div class="math-step ${p1Unlocked ? "" : "locked"}">
+            <div>
+              <h3>Practice round 1</h3>
+              <p>
+                ${isComplete(p1Id)
+                  ? "Completed"
+                  : "20 questions · Instant feedback and explanations"}
+              </p>
+            </div>
 
-    return `
-      <h3>Mistake review</h3>
+            <div class="math-step-actions">
+              <button class="math-button secondary"
+                data-action="open-node"
+                data-node="${p1Id}"
+                ${p1Unlocked ? "" : "disabled"}>
+                ${isComplete(p1Id) ? "Practise again" : "Start practice"}
+              </button>
+            </div>
+          </div>
 
-      ${state.mistakes.slice().reverse().map(mistake => `
-        <div class="hl-lesson">
-          <strong>${esc(mistake.topic)} · ${esc(mistake.lesson)}</strong>
-          <p>${esc(mistake.question)}</p>
-          <p class="hl-muted">
-            Your answer: ${esc(mistake.chosen)}
-            · Correct answer: ${esc(mistake.correct)}
-          </p>
-          <div class="hl-feedback">${esc(mistake.explanation)}</div>
+          <div class="math-step ${p2Unlocked ? "" : "locked"}">
+            <div>
+              <h3>Practice round 2</h3>
+              <p>
+                ${isComplete(p2Id)
+                  ? "Completed"
+                  : "20 questions · A second round to strengthen understanding"}
+              </p>
+            </div>
+
+            <div class="math-step-actions">
+              <button class="math-button secondary"
+                data-action="open-node"
+                data-node="${p2Id}"
+                ${p2Unlocked ? "" : "disabled"}>
+                ${isComplete(p2Id) ? "Practise again" : "Start practice"}
+              </button>
+            </div>
+          </div>
+
+        </section>`;
+    });
+
+    const assessmentId = nodeId(topicId, 0, "assessment");
+    const assessmentUnlocked = isUnlocked(getNodeIndex(assessmentId));
+    const assessmentDone = isComplete(assessmentId);
+
+    mountElement.innerHTML = `
+      <div class="math-wrap">
+
+        <div class="math-topbar">
+          <button class="math-button secondary" data-action="back">
+            ← All topics
+          </button>
+
+          <button class="math-button secondary" data-action="mistakes">
+            Review mistakes (${progress.mistakes.length})
+          </button>
         </div>
-      `).join("")}
-    `;
+
+        <div class="math-panel">
+          <div class="math-topic-heading">
+            <div class="math-topic-letter" style="background:${topic.color}">
+              ${topic.id}
+            </div>
+
+            <div style="flex:1">
+              <span class="math-topic-pill">Topic ${topic.id}</span>
+              <h2>${escapeHTML(topic.name)}</h2>
+              <p class="math-muted">${escapeHTML(topic.subtitle)}</p>
+            </div>
+
+            <strong>${done}%</strong>
+          </div>
+
+          <div class="math-progress-track">
+            <div class="math-progress-fill" style="width:${done}%"></div>
+          </div>
+
+          <p class="math-muted" style="margin-top:8px">
+            ${topicNodes(topicId).filter(node => isComplete(node.id)).length}/${topicNodes(topicId).length} steps completed
+          </p>
+        </div>
+
+        <div class="math-step-list">
+          ${lessonRows}
+        </div>
+
+        <section class="math-assessment-box">
+          <span class="math-topic-pill">End of topic</span>
+
+          <h3>Final ${escapeHTML(topic.name)} assessment</h3>
+
+          <p class="math-muted">
+            30 questions sampled across all five lessons in this topic.
+            Complete all lessons and practice rounds to unlock the assessment.
+          </p>
+
+          <div class="math-actions">
+            <button class="math-button"
+              data-action="open-node"
+              data-node="${assessmentId}"
+              ${assessmentUnlocked ? "" : "disabled"}>
+              ${assessmentDone ? "Review assessment" : "Start topic assessment"}
+            </button>
+
+            <span class="math-small">
+              ${assessmentDone
+                ? "Assessment completed"
+                : assessmentUnlocked
+                  ? "Ready when you are"
+                  : "Complete the previous steps to unlock"}
+            </span>
+          </div>
+        </section>
+
+      </div>`;
   }
 
-  function action(name) {
-    if (name === "home") {
-      state.view = "home";
-    }
+  /*
+   * Lesson screen
+   */
 
-    if (name === "topic") {
-      state.view = "topic";
-    }
+  function renderLesson(node) {
+    currentView = "lesson";
+    activeNode = node;
+    quiz = null;
 
-    if (name === "mistakes") {
-      state.view = "mistakes";
-    }
+    const topic = getTopic(node.topic);
+    const lesson = topic.lessons[node.lessonIndex];
 
-    if (name === "reset") {
-      if (!confirm("Reset all Mathematics AA HL pathway progress on this device?")) {
-        return;
-      }
+    mountElement.innerHTML = `
+      <div class="math-wrap">
 
-      state.topicIndex = 0;
-      state.lessonIndex = 0;
-      state.view = "home";
-      state.answers = {};
-      state.completed = {};
-      state.mistakes = [];
-      state.quizTopic = null;
-      state.quizAnswers = [];
-      state.quizDone = false;
-    }
+        <div class="math-topbar">
+          <button class="math-button secondary" data-action="topic-back">
+            ← ${escapeHTML(topic.name)}
+          </button>
 
-    save();
-    render();
+          <span class="math-muted">
+            Topic ${topic.id} · Lesson ${node.lessonIndex + 1} of ${topic.lessons.length}
+          </span>
+        </div>
+
+        <div class="math-panel">
+          <span class="math-topic-pill">Lesson explanation</span>
+
+          <h2 class="math-path-title">
+            ${escapeHTML(lesson.title)}
+          </h2>
+
+          <div class="math-explanation">
+            ${escapeHTML(lesson.explanation)}
+          </div>
+
+          <div class="math-feedback">
+            <strong>Learning tip</strong>
+
+            <p style="margin:5px 0 0">
+              Write down the key formulas and try a worked example yourself before moving on to the practice questions.
+            </p>
+          </div>
+
+          <div class="math-actions">
+            <button class="math-button" data-action="complete-lesson">
+              I've studied this lesson →
+            </button>
+          </div>
+        </div>
+
+      </div>`;
   }
 
-  function openTopic(index) {
-    state.topicIndex = index;
-    state.view = "topic";
-    save();
-    render();
-  }
+  /*
+   * Quiz engine
+   */
 
-  function openLesson(topicIndex, lessonIndex) {
-    if (!unlocked(topicIndex, lessonIndex)) return;
+  function startQuiz(
+    node,
+    count,
+    isAssessment = false,
+    questionsOverride = null,
+    isMistakeReview = false
+  ) {
+    currentView = "quiz";
+    activeNode = node;
 
-    state.topicIndex = topicIndex;
-    state.lessonIndex = lessonIndex;
-    state.view = "lesson";
+    const topic = getTopic(node.topic);
 
-    save();
-    render();
-  }
+    const questions = questionsOverride ||
+      Array.from({ length: count }, (_, index) => {
+        const lessonIndex = isAssessment
+          ? index % topic.lessons.length
+          : (node.lessonIndex || 0);
 
-  function answer(index) {
-    if (state.view === "lesson") {
-      const answerKey = key(state.topicIndex, state.lessonIndex);
-      const question = checks[state.topicIndex][state.lessonIndex];
+        const questionNumber =
+          index +
+          (node.round || 1) * 11 +
+          (isAssessment ? 23 : 0);
 
-      state.answers[answerKey] = index;
-
-      const alreadyRecorded = state.mistakes.some(mistake => {
-        return (
-          mistake.topic === topics[state.topicIndex].name &&
-          mistake.lesson === topics[state.topicIndex].lessons[state.lessonIndex][0]
+        return generateQuestion(
+          node.topic,
+          lessonIndex,
+          questionNumber
         );
       });
 
-      if (index !== question.a && !alreadyRecorded) {
-        state.mistakes.push({
-          topic: topics[state.topicIndex].name,
-          lesson: topics[state.topicIndex].lessons[state.lessonIndex][0],
-          question: question.q,
-          chosen: question.o[index],
-          correct: question.o[question.a],
-          explanation: question.e
-        });
-      }
-    } else if (state.view === "quiz") {
-      state.quizAnswers[state.quizIndex] = index;
+    quiz = {
+      node,
+      questions,
+      index: 0,
+      correct: 0,
+      answered: false,
+      isAssessment,
+      isMistakeReview,
+      selected: null
+    };
+
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    if (!quiz) return;
+
+    if (quiz.index >= quiz.questions.length) {
+      return finishQuiz();
     }
 
-    save();
-    render();
+    const question = quiz.questions[quiz.index];
+    const topic = getTopic(activeNode.topic);
+
+    mountElement.innerHTML = `
+      <div class="math-wrap">
+
+        <div class="math-topbar">
+          <button class="math-button secondary" data-action="topic-back">
+            ← ${escapeHTML(topic.name)}
+          </button>
+
+          <span class="math-question-count">
+            Question ${quiz.index + 1} of ${quiz.questions.length}
+          </span>
+        </div>
+
+        <div class="math-panel">
+
+          <span class="math-topic-pill">
+            ${escapeHTML(question.unit)}
+          </span>
+
+          <div class="math-progress-track">
+            <div class="math-progress-fill"
+              style="width:${(quiz.index / quiz.questions.length) * 100}%">
+            </div>
+          </div>
+
+          <div class="math-question">
+            ${escapeHTML(question.prompt)}
+          </div>
+
+          <div id="math-choices">
+            ${question.choices.map((choice, index) => `
+              <button class="math-choice"
+                data-action="answer"
+                data-choice="${index}"
+                ${quiz.answered ? "disabled" : ""}>
+                ${String.fromCharCode(65 + index)}. ${escapeHTML(choice)}
+              </button>
+            `).join("")}
+          </div>
+
+          <div id="math-feedback-area"></div>
+
+        </div>
+      </div>`;
   }
 
-  function finishLesson() {
-    const answerKey = key(state.topicIndex, state.lessonIndex);
+  function addMistake(question, selectedAnswer) {
+    progress.mistakes.unshift({
+      id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+      prompt: question.prompt,
+      answer: question.answer,
+      explanation: question.explanation,
+      selectedAnswer,
+      unit: question.unit,
+      topic: activeNode?.topic || "A",
+      date: new Date().toISOString()
+    });
 
-    if (state.answers[answerKey] === undefined) return;
-
-    state.completed[answerKey] = true;
-    state.view = "topic";
-
-    save();
-    render();
+    progress.mistakes = progress.mistakes.slice(0, 300);
   }
 
-  function startQuiz(index) {
-    state.quizTopic = index;
-    state.quizIndex = 0;
-    state.quizAnswers = [];
-    state.quizDone = false;
-    state.view = "quiz";
+  function answerQuestion(choiceIndex) {
+    if (!quiz || quiz.answered) return;
 
-    save();
-    render();
-  }
+    const question = quiz.questions[quiz.index];
+    const selected = Number(question.choices[choiceIndex]);
 
-  function nextQuestion() {
-    if (state.quizAnswers[state.quizIndex] === undefined) return;
+    const correct =
+      Math.abs(selected - question.answer) <=
+      (question.tolerance || 0.0001);
 
-    if (state.quizIndex === checks[state.quizTopic].length - 1) {
-      state.quizDone = true;
+    quiz.answered = true;
+    quiz.selected = choiceIndex;
+
+    progress.totalAnswered++;
+
+    if (correct) {
+      quiz.correct++;
+      progress.totalCorrect++;
     } else {
-      state.quizIndex++;
+      addMistake(question, selected);
     }
 
-    save();
-    render();
+    saveProgress();
+
+    mountElement.querySelectorAll(".math-choice").forEach(
+      (button, index) => {
+        button.disabled = true;
+
+        if (index === question.correctIndex) {
+          button.classList.add("correct");
+        } else if (index === choiceIndex) {
+          button.classList.add("incorrect");
+        }
+      }
+    );
+
+    const feedback = mountElement.querySelector("#math-feedback-area");
+
+    feedback.innerHTML = `
+      <div class="math-feedback ${correct ? "good" : "bad"}">
+
+        <strong>
+          ${correct ? "Correct!" : "Not quite — let's learn from it."}
+        </strong>
+
+        <p style="margin:7px 0">
+          ${correct
+            ? "Good work."
+            : `The correct answer is ${formatNumber(question.answer)}.`}
+        </p>
+
+        <p style="margin:0">
+          ${escapeHTML(question.explanation)}
+        </p>
+
+      </div>
+
+      <div class="math-actions">
+        <button class="math-button" data-action="next-question">
+          ${quiz.index + 1 === quiz.questions.length
+            ? "See results"
+            : "Continue →"}
+        </button>
+      </div>`;
   }
 
-  function open(target) {
-    load();
+  function finishQuiz() {
+    const node = quiz.node;
+    const score = quiz.correct;
+    const total = quiz.questions.length;
+    const percent = Math.round(score / total * 100);
 
-    state.mount = typeof target === "string"
-      ? target
-      : "#ib-maths-aa-hl-mount";
+    if (!quiz.isMistakeReview) {
+      markComplete(node.id);
 
-    render(state.mount);
+      progress.scores[node.id] = {
+        correct: score,
+        total,
+        percent,
+        date: new Date().toISOString()
+      };
+
+      saveProgress();
+    }
+
+    currentView = "result";
+
+    const isReview = quiz.isMistakeReview;
+
+    mountElement.innerHTML = `
+      <div class="math-wrap">
+
+        <div class="math-panel" style="text-align:center">
+
+          <div style="font-size:2.8rem">
+            ${percent >= 70 ? "✓" : "✎"}
+          </div>
+
+          <h2 class="math-path-title">
+            ${isReview ? "Review complete!" : "Activity complete!"}
+          </h2>
+
+          <p class="math-muted">
+            ${isReview
+              ? "You've finished reviewing these questions."
+              : "You've reached the end of this activity."}
+          </p>
+
+          <div class="math-stat-grid">
+
+            <div class="math-stat">
+              <strong>${score}/${total}</strong>
+              <span class="math-small">Correct</span>
+            </div>
+
+            <div class="math-stat">
+              <strong>${percent}%</strong>
+              <span class="math-small">Score</span>
+            </div>
+
+            <div class="math-stat">
+              <strong>${total - score}</strong>
+              <span class="math-small">To revisit</span>
+            </div>
+
+          </div>
+
+          <p class="math-muted">
+            ${percent >= 70
+              ? "Good progress. Keep practising to strengthen your understanding."
+              : "Review the explanations and try the activity again when you're ready."}
+          </p>
+
+          <div class="math-actions" style="justify-content:center">
+
+            <button class="math-button" data-action="topic-back">
+              Return to topic
+            </button>
+
+            ${!isReview
+              ? `<button class="math-button secondary" data-action="retry">
+                   Try again
+                 </button>`
+              : ""}
+
+          </div>
+
+        </div>
+      </div>`;
   }
 
-  window.IBMathsAAHL = { open };
+  /*
+   * Mistakes notebook
+   */
+
+  function renderMistakes() {
+    currentView = "mistakes";
+    activeNode = null;
+    quiz = null;
+
+    const mistakes = progress.mistakes;
+
+    let html = `
+      <div class="math-wrap">
+
+        <div class="math-topbar">
+          <button class="math-button secondary" data-action="back">
+            ← Pathway
+          </button>
+
+          <span class="math-muted">
+            ${mistakes.length} saved mistakes
+          </span>
+        </div>
+
+        <div class="math-panel">
+
+          <h2 class="math-path-title">Mistakes notebook</h2>
+
+          <p class="math-muted">
+            Questions answered incorrectly are collected here.
+            Review the explanation and practise the concept again.
+          </p>
+
+          ${mistakes.length
+            ? `<div class="math-actions">
+                 <button class="math-button" data-action="review-mistakes">
+                   Practise saved mistakes
+                 </button>
+
+                 <button class="math-button secondary" data-action="clear-mistakes">
+                   Clear mistakes
+                 </button>
+               </div>`
+            : `<div class="math-feedback good">
+                 <strong>No mistakes saved yet.</strong>
+                 <p style="margin:5px 0 0">
+                   When you answer a question incorrectly, it will appear here.
+                 </p>
+               </div>`}
+
+        </div>`;
+
+    mistakes.slice(0, 30).forEach((mistake, index) => {
+      html += `
+        <div class="math-panel math-mistake">
+
+          <div class="math-small">
+            ${escapeHTML(mistake.unit || "Mathematics")} · Mistake ${index + 1}
+          </div>
+
+          <p>
+            <strong>${escapeHTML(mistake.prompt)}</strong>
+          </p>
+
+          <p class="math-small">
+            Your answer: ${escapeHTML(mistake.selectedAnswer)}
+          </p>
+
+          <p>
+            <strong>
+              Correct answer: ${escapeHTML(formatNumber(mistake.answer))}
+            </strong>
+          </p>
+
+          <p class="math-muted">
+            ${escapeHTML(mistake.explanation)}
+          </p>
+
+        </div>`;
+    });
+
+    html += `</div>`;
+
+    mountElement.innerHTML = html;
+  }
+
+  function startMistakeReview() {
+    const selected = progress.mistakes.slice(0, 20);
+
+    if (!selected.length) return;
+
+    const questions = selected.map(mistake => {
+      return makeQuestion(
+        mistake.prompt,
+        mistake.answer,
+        mistake.explanation,
+        mistake.unit
+      );
+    });
+
+    const firstTopic = selected[0].topic || "A";
+
+    const fakeNode = {
+      id: "mistakes-review",
+      topic: firstTopic,
+      lessonIndex: 0,
+      title: "Mistakes review"
+    };
+
+    startQuiz(
+      fakeNode,
+      questions.length,
+      false,
+      questions,
+      true
+    );
+  }
+
+  /*
+   * Navigation
+   */
+
+  function openNode(id) {
+    const node = allNodes.find(item => item.id === id);
+
+    if (!node) return;
+
+    const index = getNodeIndex(id);
+
+    if (!isUnlocked(index)) return;
+
+    if (node.type === "lesson") {
+      renderLesson(node);
+    } else if (node.type === "practice") {
+      startQuiz(node, 20, false);
+    } else if (node.type === "assessment") {
+      startQuiz(node, 30, true);
+    }
+  }
+
+  function handleAction(action, target) {
+    switch (action) {
+      case "back":
+        renderPath();
+        break;
+
+      case "topic-back":
+        if (currentTopicId) {
+          renderTopic(currentTopicId);
+        } else {
+          renderPath();
+        }
+        break;
+
+      case "open-topic":
+        renderTopic(target.dataset.topic);
+        break;
+
+      case "topic-check": {
+        const topic = getTopic(target.dataset.topic);
+        const assessmentId = nodeId(topic.id, 0, "assessment");
+
+        if (isUnlocked(getNodeIndex(assessmentId))) {
+          openNode(assessmentId);
+        } else {
+          renderTopic(topic.id);
+        }
+
+        break;
+      }
+
+      case "open-node":
+        openNode(target.dataset.node);
+        break;
+
+      case "complete-lesson": {
+        if (!activeNode) return;
+
+        markComplete(activeNode.id);
+
+        const nextId = nodeId(
+          activeNode.topic,
+          activeNode.lessonIndex,
+          "practice",
+          1
+        );
+
+        openNode(nextId);
+        break;
+      }
+
+      case "answer":
+        answerQuestion(Number(target.dataset.choice));
+        break;
+
+      case "next-question":
+        if (!quiz) return;
+
+        quiz.index++;
+        quiz.answered = false;
+        quiz.selected = null;
+
+        renderQuestion();
+        break;
+
+      case "mistakes":
+        renderMistakes();
+        break;
+
+      case "review-mistakes":
+        startMistakeReview();
+        break;
+
+      case "clear-mistakes":
+        if (confirm("Clear all saved mistakes? This cannot be undone.")) {
+          progress.mistakes = [];
+          saveProgress();
+          renderMistakes();
+        }
+        break;
+
+      case "retry":
+        if (activeNode) {
+          const node = activeNode;
+
+          if (node.type === "assessment") {
+            startQuiz(node, 30, true);
+          } else if (node.type === "practice") {
+            startQuiz(node, 20, false);
+          }
+        }
+        break;
+
+      case "reset-confirm":
+        if (confirm(
+          "Reset all Mathematics AA HL progress, scores and saved mistakes?"
+        )) {
+          progress = freshProgress();
+          saveProgress();
+          renderPath();
+        }
+        break;
+    }
+  }
+
+  /*
+   * Event handling
+   */
+
+  function attachEvents() {
+    if (mountElement.dataset.mathEventsAttached === "true") return;
+
+    mountElement.dataset.mathEventsAttached = "true";
+
+    mountElement.addEventListener("click", event => {
+      const target = event.target.closest("[data-action]");
+
+      if (!target || !mountElement.contains(target)) return;
+
+      handleAction(target.dataset.action, target);
+    });
+  }
+
+  /*
+   * Public API
+   */
+
+  function open(selector) {
+    const element = typeof selector === "string"
+      ? document.querySelector(selector)
+      : selector;
+
+    if (!element) {
+      console.error(
+        "IB Mathematics AA HL mount element was not found."
+      );
+      return;
+    }
+
+    mountElement = element;
+
+    injectStyles();
+    attachEvents();
+    renderPath();
+  }
+
+  window.IBMathsAAHL = {
+    open,
+
+    getProgress() {
+      return JSON.parse(JSON.stringify(progress));
+    },
+
+    reset() {
+      if (!confirm("Reset all Mathematics AA HL pathway progress?")) {
+        return;
+      }
+
+      progress = freshProgress();
+      saveProgress();
+
+      if (mountElement) {
+        renderPath();
+      }
+    }
+  };
+
+  /*
+   * Automatic initialisation
+   */
+
+  function initialiseIfMounted() {
+    const existing = document.querySelector("#ib-maths-aa-mount");
+
+    if (existing) {
+      open(existing);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initialiseIfMounted
+    );
+  } else {
+    initialiseIfMounted();
+  }
+
 })();

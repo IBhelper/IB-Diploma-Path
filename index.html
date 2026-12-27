@@ -362,13 +362,13 @@ async function openCategory(categoryId) {
       <div class="breadcrumb">
         <button onclick="renderCategories()">← Back to categories</button>
       </div>
-      <div id="ib-maths-aa-hl-mount"></div>
+      <div id="ib-maths-aa-mount"></div>
     `;
 
     if (window.IBMathsAAHL && typeof window.IBMathsAAHL.open === "function") {
-      window.IBMathsAAHL.open("#ib-maths-aa-hl-mount");
+      window.IBMathsAAHL.open("#ib-maths-aa-mount");
     } else {
-      document.getElementById("ib-maths-aa-hl-mount").innerHTML = `
+      document.getElementById("ib-maths-aa-mount").innerHTML = `
         <div class="notice">
           <strong>The Mathematics AA HL pathway could not be loaded.</strong><br>
           Check that <code>maths-aa-hl.js</code> is in the same folder as
@@ -556,7 +556,7 @@ start();
 <script src="./maths-aa-sl.js"></script>
 
 <!-- Mathematics AA HL pathway — 2029 -->
-<script src="./maths-aa-hl.js?v=20261223-1"></script>
+<script src="./maths-aa-hl.js?v=049d3c7"></script>
 
 </body>
 </html>

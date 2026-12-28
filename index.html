@@ -380,6 +380,39 @@ async function openCategory(categoryId) {
     return;
   }
 
+  // Special pathway for Mathematics AI SL — 2029
+  if (
+    selectedSubject === "mathematics-ai" &&
+    selectedLevel === "SL" &&
+    categoryId === "pathway"
+  ) {
+    setHeading(
+      "Mathematics AI SL · 2029 Learning Pathway",
+      "Your step-by-step journey through IB Mathematics Applications and Interpretation."
+    );
+
+    document.getElementById("appContent").innerHTML = `
+      <div class="breadcrumb">
+        <button onclick="renderCategories()">← Back to categories</button>
+      </div>
+      <div id="ib-maths-ai-mount"></div>
+    `;
+
+    if (window.IBMathsAISL && typeof window.IBMathsAISL.open === "function") {
+      window.IBMathsAISL.open("#ib-maths-ai-mount");
+    } else {
+      document.getElementById("ib-maths-ai-mount").innerHTML = `
+        <div class="notice">
+          <strong>The Mathematics AI SL pathway could not be loaded.</strong><br>
+          Check that <code>maths-ai-sl.js</code> is in the same folder as
+          <code>index.html</code>, and that the file defines
+          <code>window.IBMathsAISL.open()</code>.
+        </div>`;
+    }
+
+    return;
+  }
+
   const cat = getCategories().find(c => c.id === categoryId);
   setHeading(
     cat?.title || "Study category",
@@ -557,6 +590,9 @@ start();
 
 <!-- Mathematics AA HL pathway — 2029 -->
 <script src="./maths-aa-hl.js?v=049d3c7"></script>
+
+<!-- Mathematics AI SL pathway — 2029 -->
+<script src="./maths-ai-sl.js?v=a255da2"></script>
 
 </body>
 </html>
